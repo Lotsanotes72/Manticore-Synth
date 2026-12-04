@@ -176,13 +176,19 @@ void ReverbUnit::process (const P& p, double sr, float* L, float* R, int n)
     const float hpA = OnePole::coef (p (rvb::lowCut), sr);
     const float mix = clampf (p (rvb::mix), 0, 1);
     const float sizeMul = (0.35f + size * 1.25f) * (lush ? 1.3f : 1.0f);
+    // damping: one-pole low-pass in each line, same tone at any sample rate (pole defined at 48 kHz)
+    const float dampPole = std::pow (damp * 0.85f, (float) (48000.0 / sr));
+    const float dampA = 1.0f - dampPole;
+    // The Decay time is the time to fall 60 dB at 1 kHz: the line gains make up what the damping filter takes at 1 kHz
+    // (lows ring a little longer, highs die sooner, as in a real room)
+    const float w1k = kTwoPi * 1000.0f / (float) sr;
+    const float lpAt1k = dampA / std::sqrt (juce::square (1.0f - dampPole * std::cos (w1k)) + juce::square (dampPole * std::sin (w1k)));
     float len[N], g[N];
     for (int i = 0; i < N; ++i)
     {
         len[i] = juce::jmin ((float) line[i].mask - modD - 4.0f, kLineMs[i] * 0.001f * (float) sr * sizeMul);
-        g[i] = std::pow (10.0f, -3.0f * len[i] / (decay * (float) sr));
+        g[i] = juce::jmin (0.9995f, std::pow (10.0f, -3.0f * len[i] / (decay * (float) sr)) / lpAt1k);
     }
-    const float dampA = 1.0f - damp * 0.85f;
     const int nDiff = lush ? 6 : 4;
     const double lfoInc = (lush ? 0.31 : 0.17) / sr;
     for (int s = 0; s < n; ++s)

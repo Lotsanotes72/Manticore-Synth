@@ -72,6 +72,7 @@ void ManticoreProcessor::prepareToPlay (double sr, int block)
 
 void ManticoreProcessor::processBlock (juce::AudioBuffer<float>& buffer, juce::MidiBuffer& midi)
 {
+    engine.setNonRealtime (isNonRealtime());
     engine.process (buffer, midi, getPlayHead());
 }
 
@@ -174,13 +175,41 @@ juce::ValueTree ManticoreProcessor::makeStateTree()
     state.appendChild (shapesToTree(), nullptr);
     state.setProperty ("presetName", presetName, nullptr);
     state.setProperty ("presetKey", presetKey, nullptr);
+    state.setProperty ("engine", 12, nullptr);          // 1.2 engine (Classic table frame layout)
     return state;
+}
+
+namespace
+{
+// 1.1's Classic table morphed sine > triangle > saw > square in three equal thirds; 1.2 puts the four shapes on
+// frames 0, 2, 4 and 7. Moves a 1.1 Wave setting to the position that gives the same blend.
+float classicWaveFrom11 (float t)
+{
+    const float p = juce::jlimit (0.0f, 3.0f, t * 3.0f);
+    const int seg = juce::jmin (2, (int) p);
+    const float f = p - (float) seg;
+    const float u = seg == 0 ? 2.0f * f : (seg == 1 ? 2.0f + 2.0f * f : 4.0f + 3.0f * f);
+    return u / 7.0f;
+}
+
+void migrateFrom11 (juce::ValueTree& t)
+{
+    for (int o = 1; o <= 4; ++o)
+    {
+        const juce::String tableId = "osc" + juce::String (o) + "_table", waveId = "osc" + juce::String (o) + "_wave";
+        auto table = t.getChildWithProperty ("id", tableId);
+        if (table.isValid() && (int) table.getProperty ("value", 0) != 0) continue;   // not the Classic table
+        auto wave = t.getChildWithProperty ("id", waveId);
+        if (wave.isValid()) wave.setProperty ("value", classicWaveFrom11 ((float) wave.getProperty ("value", 0.0f)), nullptr);
+    }
+}
 }
 
 void ManticoreProcessor::restoreStateTree (const juce::ValueTree& t, bool keepPerform)
 {
     if (! t.isValid()) return;
     auto copy = t.createCopy();
+    if (! copy.hasProperty ("engine")) migrateFrom11 (copy);
     shapesFromTree (copy.getChildWithName ("Shapes"), mseg, map);
     pushShapes();
     presetName = copy.getProperty ("presetName", "Init").toString();

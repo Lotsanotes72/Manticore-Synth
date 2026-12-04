@@ -2,6 +2,7 @@
 #include "Voice.h"
 #include "Effects.h"
 #include "Arp.h"
+#include "Oversampling.h"
 
 namespace mc::dsp
 {
@@ -26,6 +27,10 @@ public:
     // for the offline tests
     const Shared& shared() const { return sh; }
 
+    // Offline renders (Reaper's render/freeze) get the highest-quality oversampling
+    void setNonRealtime (bool b) { nonRealtime.store (b, std::memory_order_relaxed); }
+    int oversampling() const { return osFactor; }      // factor the voices are running at (1, 2 or 4)
+
     // ---- Haunt
     std::atomic<uint32_t> locks { 0 };                 // padlock bits (see Evolve.h): locked sections don't drift
     void snapHauntHome() { hauntSnap = true; }         // after Capture: drop the drift at once instead of gliding home
@@ -38,6 +43,8 @@ private:
     void computeGlobalMod (const float* lfo);
     void advanceGlobalLfos (int n);
     void renderVoices (int from, int to);
+    int wantedOversampling() const;
+    void applyOversampling (int factor);
     void updateHaunt (int numSamples);
     void noteOn (int note, float vel);
     void noteOff (int note);
@@ -67,6 +74,12 @@ private:
     std::vector<GSlot> gSlots;
     juce::AudioBuffer<float> bus;
     float* busPtr[8] {};
+    // voice-rate bus and its decimators (used when osFactor > 1)
+    juce::AudioBuffer<float> osBus;
+    float* voicePtr[8] {};
+    BusDecimator decim[8];
+    int osFactor = 1, decimBlock = 0;
+    std::atomic<bool> nonRealtime { false };
     std::vector<Chunk> chunks;
 
     juce::SpinLock dataLock;

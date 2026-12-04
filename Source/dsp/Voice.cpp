@@ -120,9 +120,16 @@ float lfoShape (int wave, double phase, LfoState& st, bool wrapped, Rng& rng)
     }
 }
 
+void Voice::setRate (double hostRate, int factor)
+{
+    os = juce::jmax (1, factor);
+    sr = hostRate * os;
+}
+
 void Voice::prepare (double sampleRate)
 {
     sr = sampleRate;
+    os = 1;
     for (auto& c : comb) c.allocate();
     mod.assign ((size_t) destParams().size() + 2, 0.0f);
     active = false;
@@ -201,7 +208,7 @@ void Voice::render (const Shared& sh, float* const* bus, int n)
     int done = 0;
     while (done < n && active)
     {
-        const int len = juce::jmin (kBlock, n - done);
+        const int len = juce::jmin (kBlock * os, n - done);
         renderBlock (sh, bus, done, len);
         done += len;
     }
@@ -367,7 +374,7 @@ void Voice::renderBlock (const Shared& sh, float* const* bus, int offset, int n)
         }
     }
 
-    float env1[kBlock];
+    float env1[kVoiceBlock];
     computeModulators (sh, n, env1);
 
     // modulation matrix
@@ -382,7 +389,7 @@ void Voice::renderBlock (const Shared& sh, float* const* bus, int offset, int n)
 
     const float bendSemis = sh.bend >= 0 ? sh.bend * sh.bendUp : sh.bend * sh.bendDown;
     VoiceCtx ctx { sh, mod.data(), curNote + sh.transpose + bendSemis, velocity, noteTime, gate, trigger,
-                   laneOut, 0, seed };
+                   laneOut, 0, seed, sr, os };
 
     for (int l = 0; l < kNumLanes; ++l)
     {

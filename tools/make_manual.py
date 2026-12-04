@@ -86,12 +86,18 @@ s += tipbox('NEW IN 1.1', 'Mutate (whole patch or one module), Breed (including 
             'Capture, padlocks on every section including the grid layout, 48-step Undo, the XY Vector Mixer page, and clearer names '
             'for 40 factory presets whose instrument word did not match their sound. Presets you had starred keep their stars.',
             PALE_AMBER, AMBER)
+s += tipbox('NEW IN 1.2', 'A sound-quality update. Saturating filters, shapers, FM and the waveform-bending Wave FX now run '
+            'oversampled, chosen automatically per patch, so high notes and hard drive stay clean. The Ladder, Cascade and Diode '
+            'filters were rebuilt and now self-oscillate exactly in tune. Oscillators keep the same brightness on every note and at '
+            'every sample rate, the Classic table lands exactly on sine, triangle, saw and square, and patches sound the same at '
+            '44.1, 48 and 96 kHz. Reverb Decay is now accurate. All 500 presets were moved to the new engine and level-matched again.',
+            PALE_AMBER, AMBER)
 s += img('main.png', caption='The SYNTH page with the Wyrmglass Cathedral preset: OSC 1 selected in the grid, ENV 1 in the modulation rack.')
 
 # ------------------------------------------------------------------ 2 Installation
 s.append(PageBreak())
 s.append(P('2. Installation', 'h1'))
-s.append(P('Run <b>Manticore-1.1.0-Setup.exe</b>. The installer has three parts. The VST3 plug-in always goes to '
+s.append(P('Run <b>Manticore-1.2.0-Setup.exe</b>. The installer has three parts. The VST3 plug-in always goes to '
            '<b>C:\\Program Files\\Common Files\\VST3</b>, the standard folder REAPER scans. The standalone app is optional and '
            'can put a Manticore shortcut on your desktop. This manual is copied alongside it.'))
 s.append(P('Then, in REAPER:'))
@@ -154,9 +160,11 @@ s.append(P('Every module\'s editor has a live display on the left: the oscillato
 s.append(P('OSC: wavetable and additive oscillator', 'h2'))
 s.append(P('Each oscillator plays one of 24 built-in tables. Every table has eight frames and <b>Wave</b> morphs smoothly '
            'between them; sweep it with an envelope, LFO or MSEG for evolving tones. The tables are band-limited, so high '
-           'notes stay clean.'))
+           'notes stay clean: every note keeps its harmonics up to between 14.5 and 20 kHz, whatever the sample rate, and '
+           'nothing folds back below.'))
 rows = [['Tables', 'What they are'],
-        ['Classic', 'Sine to triangle to saw to square: the analogue basics in one table.'],
+        ['Classic', 'The analogue basics in one table: pure sine at Wave 0%, triangle at 29%, saw at 57% and square at 100%, '
+                    'with smooth blends in between.'],
         ['Pulse Width', 'Square narrowing to a thin pulse. Sweep it with an LFO for PWM.'],
         ['Formant Vox, Choir', 'Vowels (A-E-I-O-U) and soft choir formants.'],
         ['Hollow Odd, Reed', 'Odd-harmonic, clarinet-like tones, Reed adding even harmonics as it morphs.'],
@@ -178,7 +186,8 @@ s.append(P('<b>Wave FX.</b> Two FX slots reshape the waveform. Sync, Phase Dist,
            'attack. <b>Keytrack</b> at 0% gives a fixed pitch for drones and effects.'))
 s.append(P('FM: two-operator FM oscillator', 'h2'))
 s.append(P('A sine modulator at <b>Ratio</b> times the carrier frequency bends the carrier\'s phase by <b>Depth</b>. Whole-number '
-           'ratios are harmonic; in-between values clang. <b>Feedback</b> lets the modulator modulate itself, from sine to saw to noise. '
+           'ratios are harmonic; in-between values clang. Patches with an FM module run at four times the sample rate inside the '
+           'voice, so even deep modulation on high notes stays free of aliasing. <b>Feedback</b> lets the modulator modulate itself, from sine to saw to noise. '
            '<b>Carrier</b> offers sine and three classic alternative shapes. <b>Input FM</b> uses whatever is already in the lane as a '
            'third operator, so an OSC above an FM module can modulate it.'))
 s.append(P('NOISE', 'h2'))
@@ -199,10 +208,10 @@ s.append(P('A tuned delay that rings at the played pitch. Fed by a short Burst e
            'hollow, square-wave character. Diffuse mode spreads it across four delay lines into a small metallic room.'))
 s.append(P('VCF: thirteen filter models', 'h2'))
 rows = [['Model', 'Character'],
-        ['Ladder', 'Fat, creamy four-pole ladder. Self-oscillates at high Reso.'],
-        ['Cascade', 'Four clean one-pole stages with a gentler resonance.'],
+        ['Ladder', 'Fat, creamy four-pole ladder with a touch of warmth even at Drive 0. Self-oscillates in tune at high Reso.'],
+        ['Cascade', 'Four clean one-pole stages with a gentler resonance. Self-oscillates in tune.'],
         ['SVF', 'Clean state-variable filter; resonant on both stages in 24 dB modes.'],
-        ['Diode', 'Squelchy, slightly gritty diode ladder.'],
+        ['Diode', 'Squelchy, slightly gritty diode ladder. Self-oscillates in tune.'],
         ['Sallen-Key', 'Aggressive, screaming resonance.'],
         ['OTA', 'Smooth, warm two-stage filter.'],
         ['Steiner', 'Saturating integrators: dirty and lively.'],
@@ -217,10 +226,29 @@ s.append(P('<b>Response</b> chooses LP 24/18/12/6, BP 12/6, HP 24/12/6, Notch, P
            'responses). <b>Drive</b> pushes the filter\'s saturation, <b>Keytrack</b> makes the cutoff follow the keyboard (100% = '
            'one octave per octave), <b>Spread</b> offsets the left and right cutoffs for stereo movement, and <b>Mix</b> blends the '
            'dry signal back in.'))
+s.append(P('Ladder, Cascade and Diode are zero-delay-feedback designs: at full Reso they whistle at exactly the Cutoff '
+           'frequency on every note and at every sample rate, so a self-oscillating filter can be played as a tuned sine with '
+           'Keytrack at 100%. Their resonance also stays the same strength from the bottom of the range to the top.'))
 s.append(P('SHAPE, RING and EQ', 'h2'))
 s.append(P('<b>SHAPE</b> distorts with eight curves: Tube, Hard Clip, Wavefold, Asym Fold, Sine Shaper, Rectify, Bitcrush and '
            'Decimate, followed by a Tone low-pass. <b>RING</b> multiplies the lane by an internal sine, triangle or square (tuned '
            'relative to the note) or by an earlier lane. <b>EQ</b> is a per-voice low shelf, mid peak and high shelf.'))
+s.append(P('Oversampling', 'h2'))
+s.append(P('Distortion creates harmonics above the top of the audio band, and in digital audio those fold back down as '
+           'harsh, unrelated tones. Manticore avoids this by running the voices at a higher internal rate whenever the patch '
+           'holds something that distorts, then filtering back down to your session rate. There is no switch: it is decided '
+           'from the patch itself.'))
+rows = [['The patch contains', 'Voices run at'],
+        ['Only clean parts (SVF and similar filters at Drive 0, oscillators, noise, resonators, combs, EQ)', 'The session rate'],
+        ['A Ladder, Cascade, Diode, Sallen-Key, OTA, Steiner or Bite filter, any filter with Drive, a SHAPE or RING module, '
+         'or the Squash or Ring Wave FX', 'About 96 kHz (2x at 44.1 or 48 kHz)'],
+        ['An FM module, or the Sync, Mirror, Formant, Quantize or Fold Wave FX', 'About 192 kHz (4x at 44.1 or 48 kHz, 2x at 96 kHz)'],
+        ['Anything that distorts, while REAPER renders or freezes the track', 'About 192 kHz']]
+s += table(rows, [4.6 * inch, 2.4 * inch])
+s.append(P('Because the internal rate is the same whatever the session rate, a patch sounds the same at 44.1, 48 and 96 kHz. '
+           'The Crush Wave FX and the Bitcrush and Decimate shaper curves are meant to sound digital and keep their aliasing on '
+           'purpose. Oversampling costs CPU: a patch running at 2x uses roughly twice the processing, at 4x roughly four times. '
+           'Freezing finished tracks in REAPER, as usual, gives it all back.'))
 
 # ------------------------------------------------------------------ 6 Modulation
 s.append(PageBreak())
@@ -281,7 +309,8 @@ rows = [['Effect', 'Pool', 'What it does'],
         ['Mod FX', '3', 'Chorus (2-8 voices), Flanger or Phaser (2-24 stages), digital or analogue character.'],
         ['Delay', '2', 'Mono, stereo or ping-pong, synced or free, filtered and tape-wobbled repeats, diffusion, analogue saturation. '
                        'Feedback above 100% builds into a self-oscillating wall.'],
-        ['Reverb', '2', 'Classic (focused hall) or Lush (dense, modulated cathedral) from an 8-line feedback network, up to 30 s.'],
+        ['Reverb', '2', 'Classic (focused hall) or Lush (dense, modulated cathedral) from an 8-line feedback network, up to 30 s. '
+                        'Decay is the time to fall 60 dB at 1 kHz; lows ring a little longer and highs fade sooner, as in a real room.'],
         ['TextureVerb', '2', 'A granular cloud: grains of the input, pitched, scattered, reversed and fed back. Freeze holds the cloud.'],
         ['Compressor', '2', 'Threshold, ratio, attack, release, knee, makeup and parallel mix.'],
         ['Master EQ', '2', 'Low shelf, two mid peaks and a high shelf.'],
@@ -473,7 +502,8 @@ rows = [['Item', 'Detail'],
         ['XY mixer', '4 pads, 4 targets per axis, automatable, also global modulation sources'],
         ['Sound tools', 'Mutate (patch or module), Breed (A/B or with a favourite), Haunt with Follow and Capture, 10 padlocks, 48-step undo'],
         ['Polyphony', '1 to 32 voices; Poly, Mono and Legato modes with glide'],
-        ['Sample rates', 'Tested at 44.1, 48, 96 and 192 kHz'],
+        ['Oversampling', 'Automatic per patch: about 96 kHz for saturating parts, about 192 kHz for FM, sync-style Wave FX and offline renders'],
+        ['Sample rates', 'Tested at 44.1, 48, 96 and 192 kHz; patches sound the same at each'],
         ['Presets', '500 factory presets, unlimited user presets, favourites'],
         ['Fonts', 'Cinzel and Rajdhani, SIL Open Font License (licence texts installed with the app)']]
 s += table(rows, [1.6 * inch, 5.4 * inch])
@@ -484,21 +514,25 @@ s += bullets([
     '<b>A module does nothing:</b> it may not be in the grid (the editor title says NOT IN THE GRID) or it may be a red Duplicate.',
     '<b>An effect does not react to modulation:</b> effects only follow global sources. Set the LFO to Global, or use a macro or the mod wheel.',
     '<b>The arpeggiator is silent:</b> make sure some steps are on and Steps is at least 1; with the transport stopped it runs at the session tempo.',
-    '<b>High CPU:</b> unison above 8 voices, many additive partials and long polyphonic releases cost the most. Lower Voices, '
-    'Unison or Partials, or freeze the track in REAPER.',
+    '<b>High CPU:</b> unison above 8 voices, many additive partials, long polyphonic releases and oversampled patches (FM, '
+    'saturating filters and shapers, see Oversampling in chapter 5) cost the most. Lower Voices, Unison or Partials, use the SVF '
+    'filter at Drive 0 for clean sounds, or freeze the track in REAPER.',
     '<b>Plug-in missing after install:</b> clear the cache and re-scan in REAPER\'s VST preferences.',
     '<b>Mutate or Breed says it couldn\'t find a playable result:</b> lower the Strength, or open a padlock or two. Breed also needs two '
     'different sounds in A and B.',
     '<b>The sound keeps moving on its own:</b> Haunt is on (the HAUNT button is lit). Turn it off, or press CAPTURE to keep the current state.',
     '<b>A preset name changed after updating:</b> 40 factory presets were renamed in 1.1 so their names match their sound '
-    '(for example Kingsbane Glockenspiel is now Kingsbane Mallets). Stars and saved projects follow the new names automatically.'])
+    '(for example Kingsbane Glockenspiel is now Kingsbane Mallets). Stars and saved projects follow the new names automatically.',
+    '<b>A 1.1 project sounds a little different in 1.2:</b> the filters, oscillators and oversampling were rebuilt for cleaner '
+    'sound. Classic table settings are moved automatically so a saw stays a saw. Some bright arps and leads are smoother at the '
+    'top, because 1.1 added aliasing and over-strong filter resonance on high notes. Raise Cutoff or Reso a little if you miss the bite.'])
 
 # ------------------------------------------------------------------ appendix
 s.append(P('Appendix: Building from GitHub', 'h1'))
 s.append(P('Manticore builds the same way as the other Fellowship plug-ins. Upload the project folder to a GitHub repository; '
            'the included workflow (.github/workflows/build.yml) runs automatically on every push to main, or by hand from the '
            '<b>Actions</b> tab with <b>Run workflow</b>. When it finishes (about 15-25 minutes), open the run and download '
-           '<b>Manticore-Setup</b>: inside is Manticore-1.1.0-Setup.exe. A second download, Manticore-VST3, holds the bare plug-in.'))
+           '<b>Manticore-Setup</b>: inside is Manticore-1.2.0-Setup.exe. A second download, Manticore-VST3, holds the bare plug-in.'))
 s.append(P('The factory presets are generated by tools/make_presets.py and level-matched by tools/normalize_presets.py; the icons '
            'come from tools/make_icons.py and this manual from tools/make_manual.py. You only need these if you want to change '
            'them. The built-in presets are read from Resources/factory_presets.json.gz.'))

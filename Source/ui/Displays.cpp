@@ -169,7 +169,7 @@ void ModuleDisplay::paint (juce::Graphics& g)
             for (int f = 0; f < Wavetable::F; ++f)
             {
                 std::vector<float> y (128);
-                for (int i = 0; i < 128; ++i) y[(size_t) i] = readTable (T, (float) f, 2, (float) i / 128.0f);
+                for (int i = 0; i < 128; ++i) y[(size_t) i] = readTable (T, (float) f, WavetableBank::mipFor (64.0f), (float) i / 128.0f);
                 const float off = ((float) f - 3.5f) * r.getHeight() * 0.035f;
                 auto rr = r.translated (((float) f - 3.5f) * r.getWidth() * 0.012f, -off).reduced (r.getWidth() * 0.06f, r.getHeight() * 0.18f);
                 juce::Path p;

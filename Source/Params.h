@@ -14,6 +14,7 @@ constexpr int kArpSteps = 16;
 constexpr int kMsegMaxPoints = 16;
 constexpr int kMapSteps = 32;
 constexpr int kBlock = 32;                            // control-rate block (samples)
+constexpr int kVoiceBlock = kBlock * 4;               // a voice's block at up to 4x oversampling (same control rate in host time)
 constexpr int kNumXY = 4, kXYTargets = 4;             // XY vector mixer: 4 pads, 4 targets per axis
 constexpr int kNumXYRows = kNumXY * 2 * kXYTargets;   // 32 XY target rows
 

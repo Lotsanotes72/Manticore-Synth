@@ -81,9 +81,12 @@ class Patch:
         return self
 
     # ---------------------------------------------------------- modules
-    def osc(self, i, table='Classic', wave=0.66, tune=0, fine=0, vol=0.7, pan=0, uni=1, det=0.2, width=0.7,
+    def osc(self, i, table='Classic', wave=2 / 3, tune=0, fine=0, vol=0.7, pan=0, uni=1, det=0.2, width=0.7,
             fx1='Off', fx1amt=0, fx2='Off', fx2amt=0, engine='Wavetable', free=False, phase=0, kt=1.0,
             partials=48, bright=0, oddeven=0, stretch=0, pdecay=0):
+        if table == 'Classic':      # archetypes give Classic positions in 1.1 terms (thirds); 1.2 frames: sine 0, tri 2, saw 4, square 7
+            p3 = min(3.0, max(0.0, wave * 3.0)); seg = min(2, int(p3)); f = p3 - seg
+            wave = round((2 * f, 2 + 2 * f, 4 + 3 * f)[seg] / 7.0, 5)
         return self.many(f'osc{i}', engine=engine, table=table, wave=wave, tune=tune, fine=fine, vol=vol, pan=pan,
                          univoices=uni, unidetune=det, uniwidth=width, fx1=fx1, fx1amt=fx1amt, fx2=fx2, fx2amt=fx2amt,
                          free=free, phase=phase, keytrack=kt, partials=partials, bright=bright, oddeven=oddeven,

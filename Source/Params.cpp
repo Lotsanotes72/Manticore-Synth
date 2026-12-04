@@ -114,7 +114,8 @@ juce::NormalisableRange<float> ParamDef::range() const
 
 static juce::String num (float v, int dp)
 {
-    return juce::String (v, dp);
+    // juce::String (float, 0) means "as many decimals as needed", so whole numbers are rounded here
+    return dp <= 0 ? juce::String (juce::roundToInt (v)) : juce::String (v, dp);
 }
 
 juce::String ParamDef::format (float v) const
@@ -630,7 +631,7 @@ void globalParams (Builder& B)
     for (int m = 0; m < 4; ++m)
         B.gf (id::macro (m), juce::String ("Macro ") + (char) ('A' + m), juce::String ("Ctrl ") + (char) ('A' + m), 0, 1, 0, "%",
               "Performance macro. Route it to anything in the Mod Matrix, or right-click any knob and choose Modulate.", -1e9f, false);
-    B.gf (id::master, "Master Volume", "Master", -60, 6, -6, "dB", "Final output level.", -12.0f, false);
+    B.gf (id::master, "Master Volume", "Master", -60, 6, -12, "dB", "Final output level.", -12.0f, false);
     B.gf (id::voices, "Polyphony", "Voices", 1, 32, 16, "int", "Maximum simultaneous notes.", -1e9f, false, 1.0f);
     B.gc (id::vmode, "Voice Mode", "Mode", { "Poly", "Mono", "Legato" }, 0, "Poly plays chords. Mono plays one note; Legato only retriggers envelopes when you lift between notes.");
     B.gf (id::glide, "Glide", "Glide", 0, 2, 0, "s", "Portamento time.", 0.3f, false);

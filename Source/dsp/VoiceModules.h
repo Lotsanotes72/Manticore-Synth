@@ -13,10 +13,16 @@ struct VoiceCtx
     float noteTime;            // seconds since note-on
     bool gate;
     bool trigger;              // true for the first block after a (re)trigger
-    const float (*laneOut)[2][kBlock];
+    const float (*laneOut)[2][kVoiceBlock];
     int lane;
     uint32_t seed;
+    double sr;                 // the voice's own sample rate (host rate x oversampling)
+    int os;                    // oversampling factor (1, 2 or 4)
 };
+
+// Highest frequency the oscillators generate, whatever the sample rate: keeps the sound the same at every rate and
+// oversampling factor, and leaves room for interpolation and decimation filters.
+inline float oscCeilingHz (double sr) { return juce::jmin (20000.0f, (float) sr * 0.45f); }
 
 inline float keyedHz (float note, float keytrack, float semis)
 {
@@ -29,6 +35,7 @@ struct OscState
     double ph[16] {};
     float c[64] {}, s[64] {};
     float volPrev = 0;
+    int mipPrev = -1;           // for crossfading when the mip level changes
     bool started = false;
     void reset() { started = false; }
 };
@@ -40,6 +47,8 @@ struct NoiseState
     Rng rng { 7 };
     float pink[2][7] {}, brown[2] {}, blue[2] {}, tilt[2] {}, hold[2] {}, crackle[2] {};
     float holdCnt = 0;
+    float zoh[2] {};          // generator output held for one host sample when the voice is oversampled
+    int zc = 0;
 };
 
 struct ExcState
@@ -47,6 +56,8 @@ struct ExcState
     Rng rng { 3 };
     float env = 0, t = 0, patT = 0, lp[2] {}, low[2] {}, fade = 0;
     bool fired = false;
+    float zoh[2] {};
+    int zc = 0;
 };
 
 struct ResState
@@ -59,7 +70,7 @@ struct ResState
 
 struct CombState
 {
-    static constexpr int L = 8192;
+    static constexpr int L = 32768;   // long enough for 4x oversampled low notes
     std::vector<float> buf;   // 4 lines * L
     int w = 0;
     float lp[4] {};
@@ -71,7 +82,7 @@ struct CombState
 struct VcfState
 {
     Svf s1[2], s2[2], f[2][3];
-    float lad[2][4] {}, ladOut[2] {};
+    float lad[2][4] {};
     float one[2] {}, one2[2] {};
     float ap[2][12] {}, apFb[2] {};
     float gPrev[2] { -1, -1 };

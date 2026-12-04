@@ -126,6 +126,166 @@ static void dumpParams (const juce::File& f)
     std::cout << "wrote " << params().size() << " parameters, " << destParams().size() << " mod destinations\n";
 }
 
+// ------------------------------------------------------------------ 1.2 engine
+static juce::AudioBuffer<float> renderNote (ManticoreProcessor& p, double sr, int note, double secs, bool offline = false)
+{
+    p.setNonRealtime (offline);
+    p.prepareToPlay (sr, 256);
+    const int total = (int) (sr * secs);
+    juce::AudioBuffer<float> out (2, total), buf (2, 256);
+    for (int pos = 0; pos < total; pos += 256)
+    {
+        const int n = juce::jmin (256, total - pos);
+        buf.setSize (2, n, false, false, true);
+        buf.clear();
+        juce::MidiBuffer midi;
+        if (pos == 0) midi.addEvent (juce::MidiMessage::noteOn (1, note, (juce::uint8) 100), 0);
+        p.processBlock (buf, midi);
+        for (int c = 0; c < 2; ++c) out.copyFrom (c, pos, buf, c, 0, n);
+    }
+    return out;
+}
+
+// frequency of the strongest partial between from and to seconds (DFT scan with parabolic refinement)
+static double peakHz (const juce::AudioBuffer<float>& b, double sr, double lo, double hi)
+{
+    const int start = (int) (sr * 0.3), len = (int) (sr * 0.5);
+    auto mag = [&] (double f)
+    {
+        double re = 0, im = 0;
+        for (int i = 0; i < len; ++i)
+        {
+            const double w = 0.5 - 0.5 * std::cos (2.0 * juce::MathConstants<double>::pi * i / (len - 1));
+            const double ph = 2.0 * juce::MathConstants<double>::pi * f * i / sr;
+            re += w * b.getSample (0, start + i) * std::cos (ph);
+            im -= w * b.getSample (0, start + i) * std::sin (ph);
+        }
+        return std::sqrt (re * re + im * im);
+    };
+    double best = lo, bm = 0;
+    for (double f = lo; f <= hi; f *= std::pow (2.0, 2.0 / 1200.0)) { const double m = mag (f); if (m > bm) { bm = m; best = f; } }
+    double step = best * (std::pow (2.0, 2.0 / 1200.0) - 1.0);
+    for (int k = 0; k < 20; ++k)
+    {
+        const double a = mag (best - step), c = mag (best + step);
+        if (a > bm) { best -= step; bm = a; } else if (c > bm) { best += step; bm = c; } else step *= 0.5;
+    }
+    return best;
+}
+
+static void engine12Tests()
+{
+    auto E = [] (Kind k, int i) { return (float) gridEntryOf (k, i); };
+    {
+        std::cout << "Voice oversampling\n";
+        struct Case { const char* name; std::function<void (ManticoreProcessor&)> set; int at48, at96; };
+        std::vector<Case> cases {
+            { "Init (Ladder)", [] (ManticoreProcessor&) {}, 2, 1 },
+            { "clean SVF", [] (ManticoreProcessor& p) { setP (p, pid (Kind::Vcf, 0, vp::model), 2.0f); }, 1, 1 },
+            { "SVF with Drive", [] (ManticoreProcessor& p) { setP (p, pid (Kind::Vcf, 0, vp::model), 2.0f); setP (p, pid (Kind::Vcf, 0, vp::drive), 0.3f); }, 2, 1 },
+            { "FM", [&] (ManticoreProcessor& p) { setP (p, id::slot (1, 0), E (Kind::FM, 0)); }, 4, 2 },
+            { "Sync", [] (ManticoreProcessor& p) { setP (p, pid (Kind::Vcf, 0, vp::model), 2.0f); setP (p, pid (Kind::Osc, 0, op::fx1Type), 1.0f); setP (p, pid (Kind::Osc, 0, op::fx1Amt), 0.5f); }, 4, 2 },
+            { "Shape", [&] (ManticoreProcessor& p) { setP (p, pid (Kind::Vcf, 0, vp::model), 2.0f); setP (p, id::slot (0, 3), E (Kind::Shape, 0)); }, 2, 1 },
+        };
+        for (auto& c : cases)
+            for (double r : { 48000.0, 96000.0 })
+            {
+                ManticoreProcessor p;
+                p.loadInit();
+                c.set (p);
+                renderNote (p, r, 60, 0.1);
+                const int want = r < 60000 ? c.at48 : c.at96;
+                CHECK (p.engine.oversampling() == want, juce::String (c.name) + " at " + juce::String (r / 1000.0, 0) + " kHz runs at " + juce::String (p.engine.oversampling()) + "x");
+            }
+        ManticoreProcessor p;
+        p.loadInit();
+        renderNote (p, 48000.0, 60, 0.1, true);
+        CHECK (p.engine.oversampling() == 4, "offline render (freeze) uses 4x");
+        // switching factor while a note plays: no blow-up, no big jump
+        p.loadInit();
+        p.setNonRealtime (false);
+        p.prepareToPlay (48000.0, 256);
+        juce::AudioBuffer<float> buf (2, 256);
+        float worst = 0, prev = 0;
+        bool fin = true;
+        for (int b = 0; b < 200; ++b)
+        {
+            buf.clear();
+            juce::MidiBuffer midi;
+            if (b == 0) midi.addEvent (juce::MidiMessage::noteOn (1, 48, (juce::uint8) 100), 0);
+            if (b == 60) setP (p, id::slot (1, 0), E (Kind::FM, 0));
+            if (b == 120) setP (p, id::slot (1, 0), 0.0f);
+            p.processBlock (buf, midi);
+            for (int i = 0; i < 256; ++i) { const float x = buf.getSample (0, i); fin = fin && std::isfinite (x); if (b > 2) worst = juce::jmax (worst, std::abs (x - prev)); prev = x; }
+        }
+        CHECK (fin && worst < 0.5f, "switching 2x/4x/2x mid-note stays smooth (largest step " + juce::String (worst, 3) + ")");
+    }
+    {
+        std::cout << "Ladder filters\n";
+        for (int model : { 0, 1, 3 })
+            for (double r : { 44100.0, 48000.0, 96000.0 })
+                for (float fc : { 1000.0f, 4000.0f })
+                {
+                    ManticoreProcessor p;
+                    p.loadInit();
+                    setP (p, id::slot (0, 0), E (Kind::Exc, 0)); setP (p, pid (Kind::Exc, 0, xp::mode), 0.0f);
+                    setP (p, pid (Kind::Vcf, 0, vp::model), (float) model); setP (p, pid (Kind::Vcf, 0, vp::cutoff), fc);
+                    setP (p, pid (Kind::Vcf, 0, vp::reso), 1.0f); setP (p, pid (Kind::Vcf, 0, vp::keytrack), 0.0f);
+                    auto out = renderNote (p, r, 60, 0.9);
+                    const double f = peakHz (out, r, fc * 0.7, fc * 1.3);
+                    const double cents = 1200.0 * std::log2 (f / fc);
+                    CHECK (std::abs (cents) < 15.0, juce::String (model == 0 ? "Ladder" : model == 1 ? "Cascade" : "Diode") + " self-oscillates in tune at "
+                           + juce::String ((int) fc) + " Hz, " + juce::String (r / 1000.0, 1) + " kHz (" + juce::String (cents, 1) + " cents)");
+                }
+    }
+    {
+        std::cout << "Classic table\n";
+        const auto& T = mc::dsp::WavetableBank::get().table (0);
+        // frame 4 is an exact saw: harmonic k at 1/k
+        const float* c = T.cycle (4, 0);
+        const int N = mc::dsp::Wavetable::N;
+        double worst = 0;
+        double a1 = 0;
+        for (int k = 1; k <= 16; ++k)
+        {
+            double re = 0, im = 0;
+            for (int i = 0; i < N; ++i) { re += c[i] * std::cos (2.0 * juce::MathConstants<double>::pi * k * i / N); im += c[i] * std::sin (2.0 * juce::MathConstants<double>::pi * k * i / N); }
+            const double a = std::sqrt (re * re + im * im);
+            if (k == 1) a1 = a;
+            worst = juce::jmax (worst, std::abs (20.0 * std::log10 (a / a1 * k)));
+        }
+        CHECK (worst < 0.05, "frame 4 is a true saw (worst harmonic " + juce::String (worst, 3) + " dB off 1/k)");
+        float lo = 1e9f, hi = 0;
+        for (int note = 36; note <= 96; ++note)
+        {
+            const float f0 = 440.0f * std::exp2 ((note - 69) / 12.0f);
+            const float top = f0 * (float) mc::dsp::Wavetable::harmonics (mc::dsp::WavetableBank::mipFor (20000.0f / f0));
+            lo = juce::jmin (lo, top); hi = juce::jmax (hi, top);
+        }
+        CHECK (hi <= 20000.0f && lo >= 13900.0f, "highest harmonic stays between " + juce::String (lo / 1000.0f, 1) + " and " + juce::String (hi / 1000.0f, 1) + " kHz (C2-C7)");
+        CHECK (mc::dsp::Wavetable::harmonics (0) == 512 && mc::dsp::Wavetable::harmonics (2) == 256 && mc::dsp::Wavetable::harmonics (17) >= 1, "half-octave mip ladder");
+    }
+    {
+        std::cout << "1.1 sessions\n";
+        ManticoreProcessor a;
+        a.loadInit();
+        setP (a, pid (Kind::Osc, 0, op::wave), 2.0f / 3.0f);     // 1.1's saw position
+        auto st = a.apvts.copyState();
+        st.setProperty ("presetName", "Old", nullptr);
+        juce::MemoryBlock mb;
+        if (auto xml = st.createXml()) juce::AudioProcessor::copyXmlToBinary (*xml, mb);   // no "engine" tag, like a 1.1 session
+        ManticoreProcessor b;
+        b.setStateInformation (mb.getData(), (int) mb.getSize());
+        const float w = b.apvts.getRawParameterValue (pid (Kind::Osc, 0, op::wave))->load();
+        CHECK (std::abs (w - 4.0f / 7.0f) < 1e-3f, "a 1.1 Classic saw (0.667) loads as the 1.2 saw (" + juce::String (w, 4) + ")");
+        juce::MemoryBlock mb2;
+        b.getStateInformation (mb2);
+        ManticoreProcessor c2;
+        c2.setStateInformation (mb2.getData(), (int) mb2.getSize());
+        CHECK (std::abs (c2.apvts.getRawParameterValue (pid (Kind::Osc, 0, op::wave))->load() - w) < 1e-5f, "a 1.2 session is not migrated twice");
+    }
+}
+
 static void unitTests()
 {
     const double sr = 48000.0;
@@ -276,6 +436,7 @@ static void unitTests()
             CHECK (st.finite && st.peak > 0.05f, juce::String (r, 0) + " Hz renders");
         }
     }
+    engine12Tests();
 }
 
 
@@ -681,6 +842,208 @@ int main (int argc, char** argv)
             std::cout << bank.factory()[(size_t) idx].name << ": base " << m1.loud << " / " << m2.loud << "  cand " << lc.loud << " pk " << lc.peak
                       << "  matched " << l2.loud << " master " << c2.v[(size_t) paramIndex (id::master)] << "\n";
         }
+    }
+    else if (cmd == "probe")
+    {
+        // held single notes through specific signal paths, for aliasing analysis (tools: numpy)
+        juce::File dir (argv[2]); dir.createDirectory();
+        const double sr = argc > 3 ? juce::String (argv[3]).getDoubleValue() : 48000.0;
+        struct Case { const char* name; std::function<void (ManticoreProcessor&)> set; };
+        auto open = [] (ManticoreProcessor& p) { setP (p, pid (Kind::Vcf, 0, vp::cutoff), 20000.0f); setP (p, pid (Kind::Vcf, 0, vp::reso), 0.0f); };
+        std::vector<Case> cases {
+            { "saw", [&] (ManticoreProcessor& p) { open (p); } },
+            { "sync", [&] (ManticoreProcessor& p) { open (p); setP (p, pid (Kind::Osc, 0, op::fx1Type), 1); setP (p, pid (Kind::Osc, 0, op::fx1Amt), 0.6f); } },
+            { "fold", [&] (ManticoreProcessor& p) { open (p); setP (p, pid (Kind::Osc, 0, op::fx1Type), 9); setP (p, pid (Kind::Osc, 0, op::fx1Amt), 0.8f); } },
+            { "ladder_drive", [&] (ManticoreProcessor& p) { setP (p, pid (Kind::Vcf, 0, vp::cutoff), 6000.0f); setP (p, pid (Kind::Vcf, 0, vp::reso), 0.5f); setP (p, pid (Kind::Vcf, 0, vp::drive), 1.0f); } },
+            { "shaper", [&] (ManticoreProcessor& p) { open (p); setP (p, id::slot (0, 2), (float) gridEntryOf (Kind::Shape, 0));
+                                                      setP (p, pid (Kind::Shape, 0, sp::drive), 0.8f); setP (p, pid (Kind::Shape, 0, sp::mix), 1.0f); } },
+            { "fm", [&] (ManticoreProcessor& p) { open (p); setP (p, id::slot (0, 0), (float) gridEntryOf (Kind::FM, 0));
+                                                  setP (p, pid (Kind::FM, 0, fmp::ratio), 3.0f); setP (p, pid (Kind::FM, 0, fmp::depth), 0.9f); } },
+        };
+        for (auto& c : cases)
+            for (int note : { 81, 93, 105 })
+            {
+                ManticoreProcessor p;
+                p.loadInit();
+                c.set (p);
+                p.prepareToPlay (sr, 512);
+                const int total = (int) (sr * 1.5);
+                juce::AudioBuffer<float> out (2, total), blk (2, 512);
+                for (int pos = 0; pos < total; pos += 512)
+                {
+                    const int n = juce::jmin (512, total - pos);
+                    blk.setSize (2, n, false, false, true); blk.clear();
+                    juce::MidiBuffer m;
+                    if (pos == 0) m.addEvent (juce::MidiMessage::noteOn (1, note, (juce::uint8) 100), 0);
+                    p.processBlock (blk, m);
+                    for (int ch = 0; ch < 2; ++ch) out.copyFrom (ch, pos, blk, ch, 0, n);
+                }
+                writeWav (out, sr, dir.getChildFile (juce::String (c.name) + "_" + juce::String (note) + ".wav"));
+            }
+    }
+    else if (cmd == "review")
+    {
+        // Technical review renders: held notes / chords / impulses through chosen signal paths, at a given sample rate.
+        // Writes <dir>/<case>.wav and appends CPU timings to <dir>/cpu.csv. Analysis: tools/review_analysis.py
+        juce::File dir (argv[2]); dir.createDirectory();
+        const double sr = juce::String (argv[3]).getDoubleValue();
+        const juce::String only = argc > 4 ? juce::String (argv[4]) : juce::String();
+        juce::FileOutputStream cpu (dir.getChildFile ("cpu.csv"));
+        cpu.setPosition (0); cpu.truncate();
+        cpu << "case,voices,seconds_audio,seconds_cpu\n";
+        auto E = [] (Kind k, int i) { return (float) gridEntryOf (k, i); };
+        auto open = [] (ManticoreProcessor& p) { setP (p, pid (Kind::Vcf, 0, vp::cutoff), 20000.0f); setP (p, pid (Kind::Vcf, 0, vp::reso), 0.0f);
+                                                 setP (p, pid (Kind::Osc, 0, op::wave), 4.0f / 7.0f); };   // Classic at its saw point (presets use 0.66)
+        auto render = [&] (const juce::String& name, std::function<void (ManticoreProcessor&)> set, std::vector<int> notes, double secs,
+                           double offAt = -1, int vel = 100, bool time = false)
+        {
+            if (only.isNotEmpty() && ! name.startsWith (only)) return;
+            ManticoreProcessor p;
+            p.loadInit();
+            set (p);
+            p.prepareToPlay (sr, 512);
+            const int total = (int) (sr * secs), off = offAt < 0 ? -1 : (int) (sr * offAt);
+            juce::AudioBuffer<float> out (2, total), blk (2, 512);
+            const auto t0 = juce::Time::getMillisecondCounterHiRes();
+            for (int pos = 0; pos < total; pos += 512)
+            {
+                const int n = juce::jmin (512, total - pos);
+                blk.setSize (2, n, false, false, true); blk.clear();
+                juce::MidiBuffer m;
+                if (pos == 0) for (int nt : notes) m.addEvent (juce::MidiMessage::noteOn (1, nt, (juce::uint8) vel), 0);
+                if (off >= pos && off < pos + n) for (int nt : notes) m.addEvent (juce::MidiMessage::noteOff (1, nt), off - pos);
+                p.processBlock (blk, m);
+                for (int ch = 0; ch < 2; ++ch) out.copyFrom (ch, pos, blk, ch, 0, n);
+            }
+            const double ms = juce::Time::getMillisecondCounterHiRes() - t0;
+            if (time) cpu << name << "," << (int) notes.size() << "," << secs << "," << ms * 0.001 << "\n";
+            writeWav (out, sr, dir.getChildFile (name + ".wav"));
+        };
+        const std::vector<int> keys { 36, 48, 60, 72, 81, 84, 96, 108 };
+        // 1. plain saw across the keyboard, and the additive engine
+        for (int k : keys) render ("saw_" + juce::String (k), open, { k }, 1.0);
+        for (int k : keys) render ("raw_" + juce::String (k), [&] (ManticoreProcessor& p) { open (p); setP (p, id::slot (0, 1), 0.0f); }, { k }, 1.0);
+        for (int k : keys) render ("svf_" + juce::String (k), [&] (ManticoreProcessor& p) { open (p); setP (p, pid (Kind::Vcf, 0, vp::model), 2.0f); }, { k }, 1.0);
+        for (int k : keys) render ("add_" + juce::String (k), [&] (ManticoreProcessor& p) { open (p); setP (p, pid (Kind::Osc, 0, op::engine), 1); }, { k }, 1.0);
+        // 2. wave FX at amount 0.7, three pitches
+        for (int fx = 1; fx <= 12; ++fx)
+            for (int k : { 69, 81, 93 })
+                render ("wfx" + juce::String (fx) + "_" + juce::String (k), [&] (ManticoreProcessor& p) {
+                    open (p); setP (p, pid (Kind::Osc, 0, op::fx1Type), (float) fx); setP (p, pid (Kind::Osc, 0, op::fx1Amt), 0.7f); }, { k }, 1.0);
+        // wavetable frame sweep with an LFO (all tables, frame morph smoothness)
+        for (int t : { 0, 6, 7, 12 })
+            render ("morph_t" + juce::String (t), [&] (ManticoreProcessor& p) { open (p); setP (p, pid (Kind::Osc, 0, op::table), (float) t);
+                setP (p, id::mtx (0, "src"), (float) sLfo1); setP (p, id::mtx (0, "dst"), (float) destOfParam (pidx (Kind::Osc, 0, op::wave)));
+                setP (p, id::mtx (0, "amt"), 1.0f); setP (p, pid (Kind::Lfo, 0, lfop::rate), 3.0f); }, { 81 }, 1.0);
+        // 3. FM: ratio x depth x pitch
+        for (float ratio : { 1.0f, 2.0f, 3.5f })
+            for (float depth : { 0.3f, 0.6f, 0.9f })
+                for (int k : { 57, 69, 81 })
+                    render ("fm_r" + juce::String (ratio, 1) + "_d" + juce::String (depth, 1) + "_" + juce::String (k), [&] (ManticoreProcessor& p) {
+                        open (p); setP (p, id::slot (0, 0), E (Kind::FM, 0)); setP (p, pid (Kind::FM, 0, fmp::ratio), ratio); setP (p, pid (Kind::FM, 0, fmp::depth), depth); }, { k }, 1.0);
+        // ring mod module (sine carrier at +7 semitones) on a saw
+        for (int k : { 69, 81 })
+            render ("ring_" + juce::String (k), [&] (ManticoreProcessor& p) { open (p); setP (p, id::slot (0, 2), E (Kind::Ring, 0));
+                setP (p, pid (Kind::Ring, 0, gp::tune), 7.0f); setP (p, pid (Kind::Ring, 0, gp::mix), 1.0f); }, { k }, 1.0);
+        // 4. filters: 13 models, LP24, cutoff 3 kHz, reso 0.5, drive 0 / 0.5 / 1, saw at A5
+        for (int m = 0; m < 13; ++m)
+            for (float dr : { 0.0f, 0.5f, 1.0f })
+                render ("vcf" + juce::String (m) + "_dr" + juce::String (dr, 1), [&] (ManticoreProcessor& p) {
+                    setP (p, pid (Kind::Osc, 0, op::wave), 4.0f / 7.0f);
+                    setP (p, pid (Kind::Vcf, 0, vp::model), (float) m); setP (p, pid (Kind::Vcf, 0, vp::cutoff), 3000.0f);
+                    setP (p, pid (Kind::Vcf, 0, vp::reso), 0.5f); setP (p, pid (Kind::Vcf, 0, vp::drive), dr); }, { 81 }, 1.0);
+        // pure frames: Classic frames 4 and 5, and wave 0.6667, for the saw purity check
+        for (int f : { 4, 5 })
+            render ("frame" + juce::String (f), [&] (ManticoreProcessor& p) { open (p); setP (p, pid (Kind::Osc, 0, op::wave), (float) f / 7.0f); }, { 48 }, 1.0);
+        // self-oscillation: reso 1, cutoff 1 kHz, saw at A2 held
+        for (int m = 0; m < 13; ++m)
+            render ("selfosc" + juce::String (m), [&] (ManticoreProcessor& p) { setP (p, pid (Kind::Osc, 0, op::wave), 4.0f / 7.0f);
+                setP (p, pid (Kind::Vcf, 0, vp::model), (float) m); setP (p, pid (Kind::Vcf, 0, vp::cutoff), 1000.0f);
+                setP (p, pid (Kind::Vcf, 0, vp::reso), 1.0f); setP (p, pid (Kind::Vcf, 0, vp::keytrack), 0.0f); }, { 45 }, 4.0);
+        // self-oscillation from a single impulse (no input afterwards): pitch accuracy at 1 kHz and 4 kHz
+        for (int m = 0; m < 13; ++m)
+            for (float fc : { 1000.0f, 4000.0f })
+                render ("ring" + juce::String (m) + "_" + juce::String ((int) fc), [&] (ManticoreProcessor& p) {
+                    setP (p, id::slot (0, 0), E (Kind::Exc, 0)); setP (p, pid (Kind::Exc, 0, xp::mode), 0.0f);
+                    setP (p, pid (Kind::Vcf, 0, vp::model), (float) m); setP (p, pid (Kind::Vcf, 0, vp::cutoff), fc);
+                    setP (p, pid (Kind::Vcf, 0, vp::reso), 1.0f); setP (p, pid (Kind::Vcf, 0, vp::keytrack), 0.0f); }, { 60 }, 2.0);
+        // frequency response: white noise through each model, LP24 cutoff 1 kHz reso 0.3
+        for (int m = 0; m < 13; ++m)
+            render ("fresp" + juce::String (m), [&] (ManticoreProcessor& p) {
+                setP (p, id::slot (0, 0), E (Kind::Noise, 0)); setP (p, pid (Kind::Noise, 0, np::type), 0.0f);
+                setP (p, pid (Kind::Vcf, 0, vp::model), (float) m); setP (p, pid (Kind::Vcf, 0, vp::cutoff), 1000.0f);
+                setP (p, pid (Kind::Vcf, 0, vp::reso), 0.3f); setP (p, pid (Kind::Vcf, 0, vp::keytrack), 0.0f); }, { 60 }, 3.0);
+        // fast cutoff sweeps (env 2 -> cutoff, 20 ms decay), for clicks / zipper
+        render ("sweep", [&] (ManticoreProcessor& p) {
+                    setP (p, pid (Kind::Osc, 0, op::wave), 4.0f / 7.0f);
+            setP (p, pid (Kind::Vcf, 0, vp::cutoff), 150.0f); setP (p, pid (Kind::Vcf, 0, vp::reso), 0.7f);
+            setP (p, id::mtx (0, "src"), (float) (sEnv1 + 1)); setP (p, id::mtx (0, "dst"), (float) destOfParam (pidx (Kind::Vcf, 0, vp::cutoff)));
+            setP (p, id::mtx (0, "amt"), 1.0f); setP (p, pid (Kind::Env, 1, envp::attack), 0.001f); setP (p, pid (Kind::Env, 1, envp::decay), 0.02f);
+            setP (p, pid (Kind::Env, 1, envp::sustain), 0.0f); }, { 45 }, 0.5);
+        // 5. shaper modes, drive 0.8, saw at A5 / A6
+        for (int m = 0; m < 8; ++m)
+            for (int k : { 69, 81 })
+                render ("shape" + juce::String (m) + "_" + juce::String (k), [&] (ManticoreProcessor& p) { open (p);
+                    setP (p, id::slot (0, 2), E (Kind::Shape, 0)); setP (p, pid (Kind::Shape, 0, sp::mode), (float) m);
+                    setP (p, pid (Kind::Shape, 0, sp::drive), 0.8f); setP (p, pid (Kind::Shape, 0, sp::mix), 1.0f); }, { k }, 1.0);
+        // 6. polyphony and unison
+        render ("chord16", [&] (ManticoreProcessor& p) { setP (p, pid (Kind::Osc, 0, op::wave), 4.0f / 7.0f); }, { 36, 40, 43, 48, 52, 55, 60, 64, 67, 72, 76, 79, 84, 88, 91, 96 }, 1.0, -1, 127);
+        render ("chord16_drive", [&] (ManticoreProcessor& p) { setP (p, pid (Kind::Osc, 0, op::wave), 4.0f / 7.0f); setP (p, pid (Kind::Vcf, 0, vp::drive), 1.0f); setP (p, pid (Kind::Vcf, 0, vp::cutoff), 4000.0f); },
+                { 36, 40, 43, 48, 52, 55, 60, 64, 67, 72, 76, 79, 84, 88, 91, 96 }, 1.0, -1, 127);
+        render ("unison16", [&] (ManticoreProcessor& p) { open (p); setP (p, pid (Kind::Osc, 0, op::uniVoices), 16.0f);
+            setP (p, pid (Kind::Osc, 0, op::uniDetune), 0.4f); setP (p, pid (Kind::Osc, 0, op::uniWidth), 1.0f); }, { 48 }, 2.0);
+        render ("repeat8", open, { 60 }, 0.25);         // single note; voice-to-voice identity checked by rendering twice
+        render ("repeat8b", open, { 60 }, 0.25);
+        // 7. effects on the main bus, fed by a single impulse (exciter Impulse mode, filter open)
+        auto impulse = [&] (ManticoreProcessor& p) { open (p); setP (p, id::slot (0, 0), E (Kind::Exc, 0)); setP (p, pid (Kind::Exc, 0, xp::mode), 0.0f);
+                                                      setP (p, pid (Kind::Exc, 0, xp::level), 1.0f); setP (p, pid (Kind::Exc, 0, xp::width), 0.0f); };
+        for (int model : { 0, 1 })
+            render ("rvb" + juce::String (model), [&] (ManticoreProcessor& p) { impulse (p); setP (p, id::fxSlot (0, 0), (float) fxEntryOf (Kind::Reverb, 0));
+                setP (p, pid (Kind::Reverb, 0, rvb::model), (float) model); setP (p, pid (Kind::Reverb, 0, rvb::mix), 1.0f);
+                setP (p, pid (Kind::Reverb, 0, rvb::decay), 2.5f); setP (p, pid (Kind::Reverb, 0, rvb::predelay), 0.0f); setP (p, pid (Kind::Reverb, 0, rvb::lowCut), 20.0f); }, { 60 }, 5.0, 0.05);
+        render ("dly", [&] (ManticoreProcessor& p) { impulse (p); setP (p, id::fxSlot (0, 0), (float) fxEntryOf (Kind::Delay, 0));
+            setP (p, pid (Kind::Delay, 0, dly::sync), 0.0f); setP (p, pid (Kind::Delay, 0, dly::timeMs), 250.0f); setP (p, pid (Kind::Delay, 0, dly::mix), 1.0f);
+            setP (p, pid (Kind::Delay, 0, dly::feedback), 0.6f); setP (p, pid (Kind::Delay, 0, dly::modDepth), 0.0f); }, { 60 }, 3.0, 0.05);
+        // chorus on a sine (sidebands = pitch modulation)
+        render ("chorus", [&] (ManticoreProcessor& p) { open (p); setP (p, pid (Kind::Osc, 0, op::table), 19.0f);
+            setP (p, id::fxSlot (0, 0), (float) fxEntryOf (Kind::ModFx, 0)); setP (p, pid (Kind::ModFx, 0, mfx::mix), 0.5f); }, { 81 }, 3.0);
+        render ("chorus_dry", [&] (ManticoreProcessor& p) { open (p); setP (p, pid (Kind::Osc, 0, op::table), 19.0f); }, { 81 }, 3.0);
+        // 8. long-run stability: max comb feedback, delay 105%, reso 1 Ladder, Texture feedback, 60 s
+        render ("long_comb", [&] (ManticoreProcessor& p) { setP (p, pid (Kind::Osc, 0, op::wave), 4.0f / 7.0f); setP (p, id::slot (0, 2), E (Kind::Comb, 0)); setP (p, pid (Kind::Comb, 0, cp::feedback), 1.0f);
+            setP (p, pid (Kind::Comb, 0, cp::damping), 0.0f); }, { 48 }, 60.0, 0.5);
+        render ("long_dly", [&] (ManticoreProcessor& p) { open (p); setP (p, id::fxSlot (0, 0), (float) fxEntryOf (Kind::Delay, 0));
+            setP (p, pid (Kind::Delay, 0, dly::feedback), 1.05f); setP (p, pid (Kind::Delay, 0, dly::mix), 0.5f); }, { 48 }, 60.0, 0.5);
+        render ("long_tex", [&] (ManticoreProcessor& p) { open (p); setP (p, id::fxSlot (0, 0), (float) fxEntryOf (Kind::Texture, 0));
+            setP (p, pid (Kind::Texture, 0, txp::feedback), 1.0f); setP (p, pid (Kind::Texture, 0, txp::mix), 1.0f); }, { 48 }, 60.0, 0.5);
+        // 9. CPU: 8 voices x 4 s per module
+        const std::vector<int> eight { 48, 52, 55, 60, 64, 67, 72, 76 };
+        render ("cpu_init", [&] (ManticoreProcessor& p) { setP (p, pid (Kind::Osc, 0, op::wave), 4.0f / 7.0f); }, eight, 4.0, -1, 100, true);
+        render ("cpu_uni8", [&] (ManticoreProcessor& p) { setP (p, pid (Kind::Osc, 0, op::uniVoices), 8.0f); }, eight, 4.0, -1, 100, true);
+        render ("cpu_add", [&] (ManticoreProcessor& p) { setP (p, pid (Kind::Osc, 0, op::engine), 1.0f); }, eight, 4.0, -1, 100, true);
+        render ("cpu_fm", [&] (ManticoreProcessor& p) { setP (p, id::slot (0, 0), E (Kind::FM, 0)); }, eight, 4.0, -1, 100, true);
+        render ("cpu_shape", [&] (ManticoreProcessor& p) { setP (p, id::slot (0, 2), E (Kind::Shape, 0)); }, eight, 4.0, -1, 100, true);
+        render ("cpu_res", [&] (ManticoreProcessor& p) { setP (p, id::slot (0, 0), E (Kind::Exc, 0)); setP (p, id::slot (0, 2), E (Kind::Res, 0)); }, eight, 4.0, -1, 100, true);
+        render ("cpu_full", [&] (ManticoreProcessor& p) {
+            for (int l = 0; l < 4; ++l) { setP (p, id::slot (l, 0), E (Kind::Osc, l)); setP (p, id::slot (l, 1), E (Kind::Vcf, l)); setP (p, id::slot (l, 2), E (Kind::Shape, l));
+                                          setP (p, pid (Kind::Osc, l, op::uniVoices), 4.0f); }
+            setP (p, id::fxSlot (0, 0), (float) fxEntryOf (Kind::ModFx, 0)); setP (p, id::fxSlot (0, 1), (float) fxEntryOf (Kind::Reverb, 0)); }, eight, 4.0, -1, 100, true);
+        render ("cpu_fx", [&] (ManticoreProcessor& p) { setP (p, id::fxSlot (0, 0), (float) fxEntryOf (Kind::ModFx, 0)); setP (p, id::fxSlot (0, 1), (float) fxEntryOf (Kind::Delay, 0));
+            setP (p, id::fxSlot (0, 2), (float) fxEntryOf (Kind::Reverb, 0)); setP (p, id::fxSlot (0, 3), (float) fxEntryOf (Kind::Texture, 0)); }, { 60 }, 4.0, -1, 100, true);
+        cpu.flush();
+    }
+    else if (cmd == "srcheck")
+    {
+        juce::File dir (argv[2]); dir.createDirectory();
+        auto& bank = PresetBank::get();
+        for (int i = 0; i < bank.numFactory(); i += 10)
+            for (double sr : { 44100.0, 48000.0, 96000.0 })
+            {
+                ManticoreProcessor p;
+                p.loadFactoryPreset (i);
+                juce::AudioBuffer<float> b;
+                renderPhrase (p, sr, &b, false);
+                writeWav (b, sr, dir.getChildFile (juce::String (i).paddedLeft ('0', 3) + "_" + juce::String ((int) sr) + ".wav"));
+            }
     }
     else if (cmd == "one")
     {

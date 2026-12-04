@@ -6,6 +6,20 @@ Four lanes of four slots, filled from a pool of 28 modules (wavetable/additive O
 13-model VCF, shaper, ring mod, EQ), a modulation rack (4 ENV, 4 LFO, 4 MSEG, 4 mappers, 4 mod math, 24-slot matrix,
 4 macros), an FX grid (Main + 3 aux buses), a 16-step arpeggiator, an XY vector mixer (4 pads) and 500 factory presets with favourites.
 
+## What's new in 1.2 (sound quality)
+
+- **Automatic voice oversampling**, decided from the patch: about 96 kHz for saturating filters (Ladder family, Sallen-Key,
+  OTA, Steiner, Bite, any Drive), SHAPE, RING and the Squash/Ring Wave FX; about 192 kHz for FM, the Sync/Mirror/Formant/
+  Quantize/Fold Wave FX and every offline render (freeze). Linear-phase Kaiser halfband decimators (`dsp/Oversampling.h`).
+  The internal rate is the same at 44.1, 48 and 96 kHz sessions, so patches sound the same at each.
+- **Zero-delay-feedback Ladder, Cascade and Diode**: self-oscillation exactly in tune at any cutoff and rate, resonance
+  the same strength across the range; the Ladder keeps its gentle warmth at Drive 0.
+- **Wavetables**: 2048-sample cycles, half-octave mip levels capped at 20 kHz, cubic interpolation, crossfade on mip
+  changes. The Classic table now lands exactly on sine (0), triangle (2/7), saw (4/7) and square (7/7); 1.1 sessions and
+  presets are moved automatically.
+- Noise and exciters generate at ~48 kHz at any voice rate; resonator, comb damping and the Decimate shaper are rate-independent.
+- Reverb Decay is the true RT60 at 1 kHz. Init master trimmed to -12 dB. All 500 presets migrated and level-matched again.
+
 ## What's new in 1.1
 
 - **Mutate** (whole patch, or one module from its editor), **Breed** (A x B, or with a random favourite) and **Haunt**

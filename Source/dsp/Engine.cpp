@@ -81,6 +81,10 @@ void Engine::prepare (double sampleRate, int maxBlock)
     for (auto& v : voices) v.prepare (sampleRate);
     fx.prepare (sampleRate);
     bus.setSize (8, juce::jmax (64, maxBlock), false, true, false);
+    decimBlock = juce::jmax (64, maxBlock);
+    osBus.setSize (8, decimBlock * 4, false, true, false);
+    for (auto& d : decim) d.prepare (sampleRate, decimBlock);
+    osFactor = 1;
     chunks.reserve ((size_t) maxBlock / 4 + 64);
     arpEvents.reserve (512);
     evs.reserve (1024);
@@ -367,11 +371,73 @@ void Engine::renderVoices (int from, int to)
         for (int i = 0; i < 4; ++i) c.lfo[i] = sh.globalLfo[i];
         chunks.push_back (c);
         float* p[8];
-        for (int k = 0; k < 8; ++k) p[k] = busPtr[k] + pos;
+        for (int k = 0; k < 8; ++k) p[k] = voicePtr[k] + pos * osFactor;
         for (auto& v : voices)
-            if (v.isActive()) v.render (sh, p, len);
+            if (v.isActive()) v.render (sh, p, len * osFactor);
         pos += len;
     }
+}
+
+// ------------------------------------------------------------------ Oversampling
+// The voices run oversampled only when the patch holds something that creates harmonics above the audio band:
+// saturating filters, shapers, ring modulation, FM and the oscillator FX that bend the waveform. Decided from the
+// stored settings (not Haunt's drift), so a drifting patch never flips between factors.
+int Engine::wantedOversampling() const
+{
+    const auto& entries = gridEntries();
+    auto rv = [this] (int p) { return rawVal[(size_t) p]; };
+    auto rc = [this] (int p) { return (int) (rawVal[(size_t) p] + 0.5f); };
+    int need = 1;
+    for (int l = 0; l < kNumLanes; ++l)
+        for (int s = 0; s < kNumSlots; ++s)
+        {
+            const int e = rc (ix.slot[l][s]);
+            if (e <= 0 || e >= (int) entries.size()) continue;
+            const auto& ge = entries[(size_t) e];
+            const int base = ge.inst < 0 ? -1 : moduleBase (ge.kind, ge.inst);
+            if (base < 0) continue;
+            switch (ge.kind)
+            {
+                case Kind::FM: need = 4; break;
+                case Kind::Shape: case Kind::Ring: need = juce::jmax (need, 2); break;
+                case Kind::Vcf:
+                {
+                    const int model = rc (base + vp::model);
+                    // Ladder, Cascade, Diode, Sallen-Key, OTA, Steiner, Bite always saturate; the rest only with Drive
+                    const bool alwaysSat = model == 0 || model == 1 || model == 3 || model == 4 || model == 5 || model == 6 || model == 7;
+                    if (alwaysSat || rv (base + vp::drive) > 0.0005f) need = juce::jmax (need, 2);
+                    break;
+                }
+                case Kind::Osc:
+                    for (int f = 0; f < 2; ++f)
+                    {
+                        const int t = rc (base + (f ? op::fx2Type : op::fx1Type));
+                        const float a = rv (base + (f ? op::fx2Amt : op::fx1Amt));
+                        if (t <= 0 || a <= 0.0005f) continue;
+                        if (t == 1 || t == 5 || t == 7 || t == 8 || t == 9) need = 4;           // Sync, Mirror, Formant, Quantize, Fold
+                        else if (t == 10 || t == 12) need = juce::jmax (need, 2);              // Squash, Ring
+                    }
+                    break;
+                default: break;
+            }
+        }
+    if (need > 1 && nonRealtime.load (std::memory_order_relaxed)) need = 4;
+    // 'need' is a class: 2 = the voices should run at about 88-96 kHz, 4 = about 176-192 kHz. Whatever the host
+    // rate, the voices end up at the same rate for the same patch, so a patch sounds the same at 44.1, 48 or 96 kHz
+    // (a 96 kHz session runs saturating patches without oversampling and FM at 2x).
+    if (need == 1) return 1;
+    const double target = need == 4 ? 176000.0 : 88000.0;
+    int f = 1;
+    while (f < 4 && sh.sr * f < target) f *= 2;
+    return f;
+}
+
+void Engine::applyOversampling (int factor)
+{
+    if (factor == osFactor) return;
+    osFactor = factor;
+    for (auto& v : voices) v.setRate (sh.sr, factor);
+    for (auto& d : decim) d.reset();
 }
 
 // ------------------------------------------------------------------ Haunt
@@ -482,8 +548,15 @@ void Engine::process (juce::AudioBuffer<float>& buffer, juce::MidiBuffer& midi, 
     // voice count changes
     for (int i = maxVoices; i < kMaxVoices; ++i) if (voices[(size_t) i].isActive()) voices[(size_t) i].kill();
 
+    applyOversampling (wantedOversampling());
     bus.clear();
     for (int k = 0; k < 8; ++k) busPtr[k] = bus.getWritePointer (k);
+    if (osFactor > 1)
+    {
+        if (osBus.getNumSamples() < n * osFactor) osBus.setSize (8, n * osFactor, false, true, true);
+        for (int k = 0; k < 8; ++k) { osBus.clear (k, 0, n * osFactor); voicePtr[k] = osBus.getWritePointer (k); }
+    }
+    else for (int k = 0; k < 8; ++k) voicePtr[k] = busPtr[k];
     chunks.clear();
 
     const bool arpOn = sh.on (ix.arpOn);
@@ -550,6 +623,16 @@ void Engine::process (juce::AudioBuffer<float>& buffer, juce::MidiBuffer& midi, 
         }
     }
     if (cursor < n) renderVoices (cursor, n);
+
+    // back to the host rate
+    if (osFactor > 1)
+        for (int k = 0; k < 8; ++k)
+            for (int done = 0; done < n;)
+            {
+                const int len = juce::jmin (decimBlock, n - done);
+                decim[k].process (osFactor, voicePtr[k] + done * osFactor, busPtr[k] + done, len);
+                done += len;
+            }
 
     // effects, in the same control-rate chunks so global LFOs stay smooth
     for (const auto& c : chunks)

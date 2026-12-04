@@ -50,11 +50,13 @@ std::vector<std::pair<juce::String, Gen>> definitions()
     int k = 0;
     auto add = [&] (Gen g) { d.push_back ({ names[k++], std::move (g) }); };
 
-    add ([] (double t, int, std::vector<double>& o)       // Classic: sine > tri > saw > square
+    add ([] (double t, int, std::vector<double>& o)       // Classic: frames land exactly on sine (0), triangle (2), saw (4), square (7)
     {
-        const double p = t * 3.0;
-        const int seg = juce::jmin (2, (int) p);
-        const double f = p - seg;
+        const double u = t * 7.0;
+        int seg; double f;
+        if (u <= 2.0) { seg = 0; f = u / 2.0; }
+        else if (u <= 4.0) { seg = 1; f = (u - 2.0) / 2.0; }
+        else { seg = 2; f = (u - 4.0) / 3.0; }
         timeDomain (o, [&] (double x)
         {
             const double s[] { std::sin (twoPi * x), tri (x), saw (x + 0.5), sq (x) };
@@ -217,8 +219,8 @@ std::vector<std::pair<juce::String, Gen>> definitions()
 
 WavetableBank::WavetableBank()
 {
-    juce::dsp::FFT fwd (11), inv (10);
-    const int N = Wavetable::N;
+    juce::dsp::FFT fwd (11), inv (11);
+    const int N = Wavetable::N, S = Wavetable::Stride;
     std::vector<double> cycle ((size_t) A);
     std::vector<float> spec ((size_t) A * 2), syn ((size_t) N * 2);
 
@@ -226,7 +228,7 @@ WavetableBank::WavetableBank()
     {
         Wavetable w;
         w.name = name;
-        w.data.assign ((size_t) Wavetable::F * Wavetable::M * (N + 1), 0.0f);
+        w.data.assign ((size_t) Wavetable::F * Wavetable::M * S, 0.0f);
         for (int f = 0; f < Wavetable::F; ++f)
         {
             gen ((double) f / (Wavetable::F - 1), f, cycle);
@@ -237,25 +239,28 @@ WavetableBank::WavetableBank()
             float peak0 = 0;
             for (int m = 0; m < Wavetable::M; ++m)
             {
-                const int limit = 512 >> m;
+                const int limit = Wavetable::harmonics (m);
                 std::fill (syn.begin(), syn.end(), 0.0f);
-                for (int k = 1; k <= limit && k < N / 2; ++k)
+                for (int k = 1; k <= limit && k < A / 2; ++k)
                 {
                     syn[(size_t) 2 * k] = spec[(size_t) 2 * k];
                     syn[(size_t) 2 * k + 1] = spec[(size_t) 2 * k + 1];
                 }
                 inv.performRealOnlyInverseTransform (syn.data());
-                float* dst = w.data.data() + ((size_t) f * Wavetable::M + (size_t) m) * (N + 1);
+                float* base = w.data.data() + ((size_t) f * Wavetable::M + (size_t) m) * S;
+                float* dst = base + 1;
                 for (int i = 0; i < N; ++i) dst[i] = syn[(size_t) i];
+                base[0] = dst[N - 1];
                 dst[N] = dst[0];
+                dst[N + 1] = dst[1];
                 if (m == 0)
                     for (int i = 0; i < N; ++i) peak0 = juce::jmax (peak0, std::abs (dst[i]));
             }
             const float g = peak0 > 1e-9f ? 1.0f / peak0 : 0.0f;
             for (int m = 0; m < Wavetable::M; ++m)
             {
-                float* dst = w.data.data() + ((size_t) f * Wavetable::M + (size_t) m) * (N + 1);
-                for (int i = 0; i <= N; ++i) dst[i] *= g;
+                float* base = w.data.data() + ((size_t) f * Wavetable::M + (size_t) m) * S;
+                for (int i = 0; i < S; ++i) base[i] *= g;
             }
             float mx = 0;
             for (int h = 1; h <= Wavetable::H; ++h)

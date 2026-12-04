@@ -69,7 +69,7 @@ static void additiveAmps (const Wavetable& T, const P& p, float fpos, float note
 
 void processOsc (OscState& st, const P& p, const VoiceCtx& v, float* L, float* R, int n)
 {
-    const double sr = v.sh.sr;
+    const double sr = v.sr;
     const auto& T = WavetableBank::get().table (p.ch (op::table));
     const float fpos = clampf (p (op::wave), 0.0f, 1.0f) * (float) (Wavetable::F - 1);
     const float hz = keyedHz (v.note, p (op::keytrack), p (op::tune) + p (op::fine) * 0.01f);
@@ -110,7 +110,7 @@ void processOsc (OscState& st, const P& p, const VoiceCtx& v, float* L, float* R
         for (int h = 1; h <= np; ++h)
         {
             const float fh = hz * (stretch == 0.0f ? (float) h : std::pow ((float) h, expo));
-            if (fh >= (float) sr * 0.46f) { amp[h - 1] = 0; continue; }
+            if (fh >= oscCeilingHz (sr)) { amp[h - 1] = 0; continue; }
             const float w = kTwoPi * fh / (float) sr;
             cw[h - 1] = std::cos (w); sw[h - 1] = std::sin (w);
             const float side = h == 1 ? 0.0f : ((h & 1) ? -0.7f : 0.7f) * width;
@@ -170,13 +170,20 @@ void processOsc (OscState& st, const P& p, const VoiceCtx& v, float* L, float* R
     const float norm = 1.0f / std::sqrt ((float) uni);
     const float fxMul = oscFxMipMul (fx1, a1) * oscFxMipMul (fx2, a2);
     const float maxHz = hz * std::exp2 (spreadCents / 1200.0f) * fxMul;
-    const int mip = WavetableBank::mipFor (0.5f * (float) sr / juce::jmax (1.0f, maxHz));
+    // Mips are half an octave apart and capped at 20 kHz, so the harmonic content is the same at every sample rate.
+    // When the mip changes (pitch moves) the block crossfades from the old one to the new one.
+    const int mip = WavetableBank::mipFor (oscCeilingHz (sr) / juce::jmax (1.0f, maxHz));
+    const int mipOld = (st.mipPrev < 0 || v.trigger) ? mip : st.mipPrev;
+    st.mipPrev = mip;
+    const float xStep = mipOld != mip ? 1.0f / (float) n : 0.0f;
+    float xf = 0.0f;
     const bool phaseFx = (fx1 >= 1 && fx1 <= 8) || (fx2 >= 1 && fx2 <= 8);
     const bool outFx = fx1 >= 9 || fx2 >= 9;
 
     for (int i = 0; i < n; ++i)
     {
         g += gStep;
+        xf += xStep;
         float sl = 0, sr_ = 0;
         for (int k = 0; k < uni; ++k)
         {
@@ -187,7 +194,9 @@ void processOsc (OscState& st, const P& p, const VoiceCtx& v, float* L, float* R
                 if (fx1 >= 1 && fx1 <= 8) q = oscPhaseFx (fx1, a1, q, win);
                 if (fx2 >= 1 && fx2 <= 8) q = oscPhaseFx (fx2, a2, q, win);
             }
-            float y = readTable (T, fpos, mip, q) * win;
+            float y = readTable (T, fpos, mip, q);
+            if (mipOld != mip) { const float yo = readTable (T, fpos, mipOld, q); y = yo + xf * (y - yo); }
+            y *= win;
             if (outFx)
             {
                 if (fx1 >= 9) y = oscOutFx (fx1, a1, y, pp);
@@ -244,7 +253,7 @@ void renderOscCycle (const Shared& sh, int inst, float* out, int n)
 // ======================================================================= FM
 void processFm (FmState& st, const P& p, const VoiceCtx& v, float* L, float* R, int n)
 {
-    const double sr = v.sh.sr;
+    const double sr = v.sr;
     const float hz = keyedHz (v.note, p (fmp::keytrack), p (fmp::tune) + p (fmp::fine) * 0.01f);
     const float ratio = p (fmp::ratio), depth = clampf (p (fmp::depth), 0, 1), fb = clampf (p (fmp::feedback), 0, 1);
     const float inFm = p (fmp::inputFm);
@@ -288,22 +297,29 @@ void processNoise (NoiseState& st, const P& p, const VoiceCtx& v, float* L, floa
     const float vol = juce::jmax (0.0f, p (np::vol));
     float pl, pr;
     panGains (p (np::pan), pl, pr);
-    const float tiltA = color < 0 ? OnePole::coef (18000.0f * std::exp2 (color * 7.0f), v.sh.sr)
-                                  : OnePole::coef (30.0f * std::exp2 (color * 8.0f), v.sh.sr);
+    const float tiltA = color < 0 ? OnePole::coef (18000.0f * std::exp2 (color * 7.0f), v.sr)
+                                  : OnePole::coef (30.0f * std::exp2 (color * 8.0f), v.sr);
     const float crackP = 0.0001f + dens * dens * 0.01f;
-    const float holdInc = 50.0f * std::exp2 (dens * 8.5f) / (float) v.sh.sr;
+    // generators run at about 48 kHz whatever the voice rate (host rate x oversampling) and are held in between,
+    // so colour and level are the same at every host rate and oversampling factor
+    const int os = juce::jmax (1, (int) std::lround (v.sr / 48000.0));
+    const float holdInc = 50.0f * std::exp2 (dens * 8.5f) / (float) (v.sr / os);
     for (int i = 0; i < n; ++i)
     {
         float x[2];
-        if (type == 5)
+        const bool gen = st.zc == 0;
+        st.zc = st.zc + 1 >= os ? 0 : st.zc + 1;
+        if (gen && type == 5)
         {
             st.holdCnt -= holdInc;
             if (st.holdCnt <= 0) { st.holdCnt += 1.0f; st.hold[0] = st.rng.bi(); st.hold[1] = st.rng.bi(); }
         }
         for (int c = 0; c < 2; ++c)
         {
+            float y = st.zoh[c];
+            if (gen)
+            {
             const float w = st.rng.bi();
-            float y;
             switch (type)
             {
                 case 1:
@@ -325,6 +341,8 @@ void processNoise (NoiseState& st, const P& p, const VoiceCtx& v, float* L, floa
                 case 5: y = st.hold[c] * 0.7f; break;
                 default: y = w * 0.7f; break;
             }
+            st.zoh[c] = y;
+            }
             st.tilt[c] += tiltA * (y - st.tilt[c]);
             x[c] = color < 0 ? st.tilt[c] : (color > 0 ? y - st.tilt[c] : y);
         }
@@ -337,21 +355,27 @@ void processNoise (NoiseState& st, const P& p, const VoiceCtx& v, float* L, floa
 // ======================================================================= EXCITER
 void processExc (ExcState& st, const P& p, const VoiceCtx& v, float* L, float* R, int n)
 {
-    const double sr = v.sh.sr;
+    const double sr = v.sr;
     const int mode = p.ch (xp::mode);
     const float decayMs = juce::jmax (1.0f, p (xp::decay)), color = p (xp::color), rate = p (xp::rate);
     const float level = juce::jmax (0.0f, p (xp::level)), width = p (xp::width);
-    if (v.trigger) { st.env = 1.0f; st.t = 0; st.patT = 0; st.fired = false; st.fade = 0; st.rng = Rng (v.seed + 11); }
-    const float dt = 1.0f / (float) sr;
+    if (v.trigger) { st.env = 1.0f; st.t = 0; st.patT = 0; st.fired = false; st.fade = 0; st.rng = Rng (v.seed + 11); st.zc = 0; }
+    // the excitation itself is generated at the host rate (held when oversampled); the tone filters run at the voice rate
+    const int os = juce::jmax (1, (int) std::lround (sr / 48000.0));   // excitation generated at about 48 kHz (see Noise)
+    const float dt = (float) os / (float) sr;
     const float k = std::exp (-dt * 4.6f / (decayMs * 0.001f));
-    const float aLp = OnePole::coef (juce::jmin (300.0f * std::exp2 ((1.0f + color) * 4.0f), (float) sr * 0.45f), sr);
+    const float aLp = OnePole::coef (juce::jmin (300.0f * std::exp2 ((1.0f + color) * 4.0f), oscCeilingHz (sr)), sr);
     const float hpAmt = color > 0 ? color * 0.9f : 0.0f;
     const float lowA = OnePole::coef (600.0f, sr);
     const float malletT = juce::jlimit (0.0003f, 0.02f, decayMs * 0.001f * 0.15f);
     const float bowA = 1.0f - std::exp (-dt / (decayMs * 0.001f));
     for (int i = 0; i < n; ++i)
     {
-        float x = 0, xr = 0;
+        float x = st.zoh[0], xr = st.zoh[1];
+        const bool gen = st.zc == 0;
+        st.zc = st.zc + 1 >= os ? 0 : st.zc + 1;
+        if (gen)
+        {
         switch (mode)
         {
             case 0: x = st.fired ? 0.0f : 6.0f; xr = x; st.fired = true; break;
@@ -376,6 +400,8 @@ void processExc (ExcState& st, const P& p, const VoiceCtx& v, float* L, float* R
                 break;
         }
         st.t += dt;
+        st.zoh[0] = x; st.zoh[1] = xr;
+        }
         st.lp[0] += aLp * (x - st.lp[0]);
         st.lp[1] += aLp * (xr - st.lp[1]);
         float yl = st.lp[0], yr = st.lp[1];
@@ -418,7 +444,7 @@ const float* resonatorGains (int profile) { return kResGain[juce::jlimit (0, 7, 
 void processRes (ResState& st, const P& p, const VoiceCtx& v, float* L, float* R, int n)
 {
     constexpr int M = ResState::M;
-    const double sr = v.sh.sr;
+    const double sr = v.sr;
     const int prof = juce::jlimit (0, 7, p.ch (rp::profile));
     const float f = keyedHz (v.note, 1.0f, p (rp::tune) + p (rp::fine) * 0.01f);
     const float decay = juce::jmax (0.02f, p (rp::decay)), damp = clampf (p (rp::damping), 0, 1);
@@ -435,11 +461,13 @@ void processRes (ResState& st, const P& p, const VoiceCtx& v, float* L, float* R
             const float ratio = kResRatio[prof][m];
             const float det = 1.0f + spread * 0.012f * (float) ((m * 7) % 5 - 2) * (c ? -1.0f : 1.0f) + (c ? spread * 0.004f : 0.0f);
             const float fm = f * ratio * det;
-            if (ratio <= 0 || fm >= (float) sr * 0.45f || fm < 10.0f) { st.a[c][m] = 0; st.b1[c][m] = 0; st.b2[c][m] = 0; continue; }
+            if (ratio <= 0 || fm >= oscCeilingHz (sr) || fm < 10.0f) { st.a[c][m] = 0; st.b1[c][m] = 0; st.b2[c][m] = 0; continue; }
             const float T = decay * std::pow (juce::jmax (0.5f, ratio), -damp * 1.3f);
             const float r = std::exp (-6.9078f / (T * (float) sr));
             const float w = kTwoPi * fm / (float) sr;
-            st.a[c][m] = 0.2f * std::sin (w) * kResGain[prof][m] * gNorm * std::pow (juce::jmax (0.5f, ratio), bright * 0.7f);
+            // a mode's peak gain grows with the sample rate (its pole sits closer to the unit circle): scale it back
+            // to the 48 kHz level so the resonator rings equally loud at every rate
+            st.a[c][m] = 0.2f * std::sin (w) * (float) (48000.0 / sr) * kResGain[prof][m] * gNorm * std::pow (juce::jmax (0.5f, ratio), bright * 0.7f);
             st.b1[c][m] = 2.0f * r * std::cos (w);
             st.b2[c][m] = -r * r;
         }
@@ -468,11 +496,13 @@ void processComb (CombState& st, const P& p, const VoiceCtx& v, float* L, float*
 {
     if (st.buf.empty()) return;
     constexpr int Lm = CombState::L - 1;
-    const double sr = v.sh.sr;
+    const double sr = v.sr;
     const int mode = p.ch (cp::mode);
     const float f = keyedHz (v.note, 1.0f, p (cp::tune) + p (cp::fine) * 0.01f);
     const float fb = clampf (p (cp::feedback), -0.999f, 0.999f), damp = clampf (p (cp::damping), 0, 1) * 0.92f;
     const float inG = p (cp::input), mix = clampf (p (cp::mix), 0, 1), vol = p (cp::vol);
+    const float rr = (float) (48000.0 / sr);
+    const float dampPole = std::pow (damp, rr), glideA = 1.0f - std::pow (0.98f, rr);   // same damping tone and glide at any rate
     const float D = clampf ((float) sr / f, 2.0f, (float) CombState::L - 4.0f);
     static const float diff[4] { 1.0f, 1.137f, 1.283f, 1.414f };
     float d[4];
@@ -493,14 +523,14 @@ void processComb (CombState& st, const P& p, const VoiceCtx& v, float* L, float*
     const float lines = mode == 0 ? 2 : 4;
     for (int i = 0; i < n; ++i)
     {
-        for (int k = 0; k < (int) lines; ++k) st.dLen[k] += 0.02f * (d[k] - st.dLen[k]);
+        for (int k = 0; k < (int) lines; ++k) st.dLen[k] += glideA * (d[k] - st.dLen[k]);
         const float xl = L[i], xr = R[i];
         if (mode == 0)
         {
             for (int c = 0; c < 2; ++c)
             {
                 const float rd = read (c, st.dLen[c]);
-                st.lp[c] += (1.0f - damp) * (rd - st.lp[c]);
+                st.lp[c] += (1.0f - dampPole) * (rd - st.lp[c]);
                 float y = (c ? xr : xl) * inG + fb * st.lp[c];
                 y = 2.0f * fastTanh (0.5f * y);
                 buf[c * CombState::L + st.w] = y;
@@ -511,7 +541,7 @@ void processComb (CombState& st, const P& p, const VoiceCtx& v, float* L, float*
         else
         {
             float rd[4], s = 0;
-            for (int k = 0; k < 4; ++k) { rd[k] = read (k, st.dLen[k]); st.lp[k] += (1.0f - damp) * (rd[k] - st.lp[k]); s += st.lp[k]; }
+            for (int k = 0; k < 4; ++k) { rd[k] = read (k, st.dLen[k]); st.lp[k] += (1.0f - dampPole) * (rd[k] - st.lp[k]); s += st.lp[k]; }
             s *= 0.5f;
             for (int k = 0; k < 4; ++k)
             {
@@ -539,13 +569,13 @@ inline float soft (float x, float k) { return fastTanh (x * k) / k; }
 
 void processVcf (VcfState& st, const P& p, const VoiceCtx& v, float* L, float* R, int n)
 {
-    const double sr = v.sh.sr;
+    const double sr = v.sr;
     const int model = p.ch (vp::model), resp = p.ch (vp::response);
     const float res = clampf (p (vp::reso), 0, 1), drive = clampf (p (vp::drive), 0, 1);
     const float mix = clampf (p (vp::mix), 0, 1);
     const float fc = p (vp::cutoff) * std::exp2 (p (vp::keytrack) * (v.note - 60.0f) / 12.0f);
     const float spread = p (vp::spread);
-    const float nyq = (float) sr * 0.45f;
+    const float nyq = juce::jmin ((float) sr * 0.45f, 20000.0f);   // same ceiling at every rate and oversampling factor
     float gT[2];
     for (int c = 0; c < 2; ++c)
     {
@@ -559,9 +589,10 @@ void processVcf (VcfState& st, const P& p, const VoiceCtx& v, float* L, float* R
     if (model == mSmooth) k = 2.0f - res * 1.8f;
     if (model == mBite) k = 2.0f - 2.08f * res;
     const float kB = (model == mSvf || model == mSteiner || model == mBite) ? k : 1.41421f;
+    // zero-delay-feedback ladder: the loop gain is exact, so 4 is the self-oscillation threshold at every sample rate
     float ladK = res * 4.1f;
-    if (model == mCascade) ladK = res * 3.7f;
-    if (model == mDiode) ladK = res * 5.2f;
+    if (model == mCascade) ladK = res * 4.2f;
+    if (model == mDiode) ladK = res * 4.6f;
     const float ladComp = 1.0f + res * (model == mDiode ? 2.0f : 1.4f);
     // formant / phaser / twin peak coefficients (per block)
     float formG[2][3] {}, formK = juce::jmax (0.05f, 0.4f - res * 0.34f), formAmp[3] { 1.0f, 0.6f, 0.35f };
@@ -618,18 +649,25 @@ void processVcf (VcfState& st, const P& p, const VoiceCtx& v, float* L, float* R
             {
                 case mLadder: case mCascade: case mDiode:
                 {
+                    // Zero-delay feedback (Zavalishin): solve the linear loop for this sample, then apply the
+                    // saturation to the solved feedback. Keeps resonance and self-oscillation in tune at any rate.
+                    auto& z = st.lad[c];
+                    const float G2 = G * G, G4 = G2 * G2, b = 1.0f - G;
+                    const float S = G2 * G * b * z[0] + G2 * b * z[1] + G * b * z[2] + b * z[3];
+                    const float xin = model == mDiode ? x * dg * 1.3f : x * dg;
+                    const float uLin = (xin - ladK * S) / (1.0f + ladK * G4);        // input the linear loop settles on
+                    const float y4 = G4 * uLin + S;                                  // and its output
                     float u;
-                    if (model == mLadder) u = fastTanh (x * dg - ladK * st.ladOut[c]);
-                    else if (model == mCascade) u = x * dg - ladK * fastTanh (st.ladOut[c]);
-                    else u = fastTanh (x * dg * 1.3f - ladK * st.ladOut[c] + 0.1f * st.ladOut[c] * st.ladOut[c]);
+                    if (model == mLadder) u = fastTanh (uLin);
+                    else if (model == mCascade) u = xin - ladK * fastTanh (y4);
+                    else u = fastTanh (uLin + 0.1f * y4 * y4);
                     float in = u, ys[4];
                     for (int s = 0; s < 4; ++s)
                     {
-                        ys[s] = tptOnePole (st.lad[c][s], in, G);
+                        ys[s] = tptOnePole (z[s], in, G);
                         if (model == mDiode && s == 0) ys[s] = soft (ys[s], 1.2f);
                         in = ys[s];
                     }
-                    st.ladOut[c] = ys[3];
                     switch (resp)
                     {
                         case rLP24: y = ys[3]; break;
@@ -736,9 +774,9 @@ void processShape (ShapeState& st, const P& p, const VoiceCtx& v, float* L, floa
     const float drive = clampf (p (sp::drive), 0, 1), bias = p (sp::bias), mix = clampf (p (sp::mix), 0, 1);
     const float outG = dbToGain (p (sp::out), -100.0f);
     const float dg = 1.0f + drive * drive * 24.0f;
-    const float toneA = OnePole::coef (400.0f * std::exp2 (clampf (p (sp::tone), 0, 1) * 5.6f), v.sh.sr);
+    const float toneA = OnePole::coef (400.0f * std::exp2 (clampf (p (sp::tone), 0, 1) * 5.6f), v.sr);
     const float levels = std::exp2 (1.0f + (1.0f - drive) * 11.0f);
-    const float holdInc = 1.0f / (1.0f + drive * drive * 48.0f);
+    const float holdInc = (float) (48000.0 / v.sr) / (1.0f + drive * drive * 48.0f);   // same crush rate at any sample rate
     const bool dc = mode == 0 || mode == 3 || mode == 5 || bias != 0.0f;
     const float tb = fastTanh (bias * 0.5f);
     for (int i = 0; i < n; ++i)
@@ -786,7 +824,7 @@ void processRing (RingState& st, const P& p, const VoiceCtx& v, float* L, float*
         return;
     }
     if (v.trigger) st.ph = 0;
-    const double inc = keyedHz (v.note, p (gp::keytrack), p (gp::tune) + p (gp::fine) * 0.01f) / v.sh.sr;
+    const double inc = keyedHz (v.note, p (gp::keytrack), p (gp::tune) + p (gp::fine) * 0.01f) / v.sr;
     for (int i = 0; i < n; ++i)
     {
         const float ph = (float) st.ph;
@@ -810,9 +848,9 @@ void processEq (EqState& st, const P& p, const VoiceCtx& v, float* L, float* R, 
     for (int k = 0; k < 7; ++k) if (c[k] != st.cache[k]) { changed = true; st.cache[k] = c[k]; }
     if (changed)
     {
-        st.lo.lowShelf (v.sh.sr, c[ep::lowFreq], c[ep::lowGain]);
-        st.mid.peak (v.sh.sr, c[ep::midFreq], c[ep::midGain], c[ep::midQ]);
-        st.hi.highShelf (v.sh.sr, c[ep::highFreq], c[ep::highGain]);
+        st.lo.lowShelf (v.sr, c[ep::lowFreq], c[ep::lowGain]);
+        st.mid.peak (v.sr, c[ep::midFreq], c[ep::midGain], c[ep::midQ]);
+        st.hi.highShelf (v.sr, c[ep::highFreq], c[ep::highGain]);
     }
     for (int i = 0; i < n; ++i)
     {

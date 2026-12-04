@@ -1,6 +1,6 @@
 {
 "Wyrmglass Cathedral": {
-"master": -6.0,
+"master": -5.31,
 "lane1_vol": -3.42
 },
 "Starheart Cloak": {
@@ -8,7 +8,7 @@
 "lane1_vol": -4.07
 },
 "Ironthorn Halo": {
-"master": -6.0,
+"master": -5.46,
 "lane1_vol": -5.58
 },
 "Phantom Tapestry": {
@@ -24,7 +24,8 @@
 "lane1_vol": -5.72
 },
 "Whispering Fields": {
-"master": -2.45
+"master": -2.45,
+"lane1_vol": -0.82
 },
 "Bastion of Titan": {
 "master": -6.0,
@@ -36,7 +37,7 @@
 },
 "Leech Tapestry": {
 "master": -6.0,
-"lane1_vol": -2.05
+"lane1_vol": -2.32
 },
 "Shadowwake Firmament": {
 "master": -3.46,
@@ -93,23 +94,23 @@
 },
 "Veiled Firmament": {
 "master": -6.0,
-"lane1_vol": -5.3
+"lane1_vol": -5.63
 },
 "Reverie of the Void": {
 "master": -6.0,
-"lane1_vol": -5.2
+"lane1_vol": -5.56
 },
 "Wolf Mantle": {
 "master": -6.0,
 "lane1_vol": -3.43
 },
 "Ionwake Dawn": {
-"master": -6.0,
+"master": -5.73,
 "lane1_vol": -3.58
 },
 "Mire Cloak": {
 "master": -6.0,
-"lane1_vol": -4.94
+"lane1_vol": -5.42
 },
 "Rotten Dawn": {
 "master": -6.0,
@@ -154,7 +155,7 @@
 },
 "Elven Sanctum": {
 "master": -6.0,
-"lane1_vol": -5.27
+"lane1_vol": -5.69
 },
 "Warden Dawn": {
 "master": -6.0,
@@ -165,10 +166,12 @@
 "lane1_vol": -4.77
 },
 "Seance Vigil": {
-"master": -1.47
+"master": -1.47,
+"lane1_vol": -0.84
 },
 "Iron Sanctum": {
-"master": -2.97
+"master": -2.97,
+"lane1_vol": -0.62
 },
 "Colony Haven": {
 "master": -6.0,
@@ -184,13 +187,14 @@
 },
 "Uncanny Horizon": {
 "master": -6.0,
-"lane1_vol": -7.47
+"lane1_vol": -8.15
 },
 "Antimatter Veil": {
 "master": -5.74
 },
 "Horizon of the Ninth Moon": {
-"master": 3.65
+"master": 3.65,
+"lane1_vol": -0.33
 },
 "Mythic Firmament": {
 "master": -6.0,
@@ -219,7 +223,7 @@
 "lane1_vol": -4.26
 },
 "Vigil of Dust": {
-"master": -6.0,
+"master": -5.57,
 "lane1_vol": -4.83
 },
 "Stormfang Shroud": {
@@ -278,7 +282,7 @@
 },
 "Colony Barrens": {
 "master": -6.0,
-"lane1_vol": -6.6
+"lane1_vol": -7.15
 },
 "Barrens of Night": {
 "master": -1.92,
@@ -308,7 +312,7 @@
 },
 "Asylum Depths": {
 "master": -6.0,
-"lane1_vol": -3.27
+"lane1_vol": -3.52
 },
 "Shadeborn Sky": {
 "master": -6.0,
@@ -320,7 +324,7 @@
 },
 "Tides of the Moor": {
 "master": -6.0,
-"lane1_vol": -6.69
+"lane1_vol": -7.12
 },
 "Oakwake Abyss": {
 "master": -5.65,
@@ -358,7 +362,7 @@
 },
 "Hexhold Abyss": {
 "master": -6.0,
-"lane1_vol": -6.49
+"lane1_vol": -6.75
 },
 "Ruins of Sorrow": {
 "master": -6.0,
@@ -430,7 +434,7 @@
 "lane1_vol": 0.0
 },
 "Wizard Whip": {
-"master": -6.0,
+"master": -5.74,
 "lane1_vol": -2.47
 },
 "Comet of the North": {
@@ -451,15 +455,15 @@
 "master": -1.47
 },
 "Lance of the Ninth Moon": {
-"master": -6.0,
+"master": -5.67,
 "lane1_vol": -3.5
 },
 "Arcbloom Herald": {
-"master": -6.0,
+"master": -5.65,
 "lane1_vol": -3.88
 },
 "Interstellar Comet": {
-"master": -6.0,
+"master": -5.14,
 "lane1_vol": -2.46
 },
 "Neutron Comet": {
@@ -490,7 +494,7 @@
 "lane1_vol": -3.53
 },
 "Thornveil Saber": {
-"master": -6.0,
+"master": -5.21,
 "lane1_vol": -2.59
 },
 "Siren of Europa": {
@@ -501,28 +505,29 @@
 "master": -2.92
 },
 "Mireveil Crown": {
-"master": -1.02
+"master": 0.22
 },
 "Mire Blade": {
-"master": 2.73
+"master": 5.99
 },
 "Edge of Kings": {
-"master": -6.0,
+"master": -5.71,
 "lane1_vol": -2.07
 },
 "Starborn Herald": {
-"master": -6.0,
+"master": -5.69,
 "lane1_vol": -3.07
 },
 "Fang of the Drowned": {
-"master": -6.0,
+"master": -5.63,
 "lane1_vol": -3.45
 },
 "Void Edge": {
 "master": -4.67
 },
 "Pulsar Cutlass": {
-"master": 1.89
+"master": 1.89,
+"lane1_vol": -0.62
 },
 "Graviton Arrow": {
 "master": -6.0
@@ -617,13 +622,13 @@
 "master": 0.31
 },
 "Highborn Siren": {
-"master": -1.34
+"master": -0.58
 },
 "Highborn Fang": {
-"master": -1.09
+"master": -0.21
 },
 "Amber Rider": {
-"master": -6.0,
+"master": -5.73,
 "lane1_vol": -2.37
 },
 "Gravfang Foundation": {
@@ -671,7 +676,9 @@
 "master": -5.65
 },
 "Sinister Rumble": {
-"master": -6.0
+"master": -6.0,
+"lane1_vol": -0.35,
+"lane2_vol": -0.35
 },
 "Amber Quake": {
 "master": -4.91
@@ -783,7 +790,7 @@
 "lane2_vol": -3.0
 },
 "Hearth Troll": {
-"master": -0.19,
+"master": 0.85,
 "lane2_vol": -3.0
 },
 "Ozone Bedrock": {
@@ -808,7 +815,7 @@
 "master": -6.0,
 "lane1_vol": -3.83
 },
-"Fae Music Box": {
+"Fae Chime": {
 "master": -6.0,
 "lane1_vol": -13.98
 },
@@ -827,23 +834,23 @@
 "master": -6.0,
 "lane1_vol": -0.29
 },
-"Ashreach Harmonium": {
+"Ashreach Keys": {
 "master": -6.0,
 "lane1_vol": -5.42
 },
-"Oakwing Tines": {
+"Oakwing Harmonium": {
 "master": -6.0,
 "lane1_vol": -9.81
 },
-"Pale Clocktower": {
+"Pale Keys": {
 "master": -6.0,
 "lane1_vol": -9.42
 },
-"Kingsbane Glockenspiel": {
+"Kingsbane Mallets": {
 "master": -6.0,
 "lane1_vol": -14.69
 },
-"Belfry of Sorrow": {
+"Chime of Sorrow": {
 "master": -6.0,
 "lane1_vol": -11.65
 },
@@ -863,7 +870,7 @@
 "master": -6.0,
 "lane1_vol": -0.85
 },
-"Haunted Harmonium": {
+"Haunted Chime": {
 "master": -6.0,
 "lane1_vol": -11.03
 },
@@ -878,11 +885,11 @@
 "master": -6.0,
 "lane1_vol": -7.11
 },
-"Warden Music Box": {
+"Warden Keys": {
 "master": -6.0,
 "lane1_vol": -11.83
 },
-"Stag Hammers": {
+"Stag Harmonium": {
 "master": -6.0,
 "lane1_vol": -12.99
 },
@@ -902,7 +909,7 @@
 "master": -6.0,
 "lane1_vol": -2.85
 },
-"Will-o-Wisp Keys": {
+"Will-o-Wisp Belfry": {
 "master": -6.0,
 "lane1_vol": -17.88
 },
@@ -914,11 +921,11 @@
 "master": -6.0,
 "lane1_vol": -13.67
 },
-"Ghost Harmonium": {
+"Ghost Music Box": {
 "master": -6.0,
 "lane1_vol": -0.31
 },
-"Omenwing Harmonium": {
+"Omenwing Celesta": {
 "master": -6.0,
 "lane1_vol": -0.25
 },
@@ -930,19 +937,19 @@
 "master": -6.0,
 "lane1_vol": -11.39
 },
-"Ember Clocktower": {
+"Ember Organ": {
 "master": -6.0,
 "lane1_vol": -11.55
 },
-"Stormvein Carillon": {
+"Stormvein Marimba": {
 "master": -6.0,
 "lane1_vol": -14.14
 },
-"Oakforge Carillon": {
+"Oakforge Chime": {
 "master": -6.0,
 "lane1_vol": -11.61
 },
-"Warp Glockenspiel": {
+"Warp Keys": {
 "master": -6.0,
 "lane1_vol": -4.79
 },
@@ -968,8 +975,8 @@
 "Relic of Iron Hills": {
 "master": -5.31
 },
-"Thornhold Belfry": {
-"master": -1.43
+"Thornhold Hammers": {
+"master": -0.17
 },
 "Kingsbane Keys": {
 "master": -6.0,
@@ -986,7 +993,7 @@
 "master": 0.46
 },
 "Photon Ripple": {
-"master": -6.0,
+"master": -5.58,
 "lane1_vol": -0.55
 },
 "Starship Pebble": {
@@ -1009,9 +1016,9 @@
 "lane1_vol": -1.13
 },
 "Spiritveil Shard": {
-"master": -4.84
+"master": -4.52
 },
-"Psychic Strings": {
+"Psychic Ripple": {
 "master": -4.41
 },
 "Moongate Droplet": {
@@ -1028,8 +1035,8 @@
 "master": -6.0,
 "lane1_vol": -1.7
 },
-"Quasar Strings": {
-"master": -5.64
+"Quasar Needle": {
+"master": -5.03
 },
 "Chrome Droplet": {
 "master": -6.0,
@@ -1047,7 +1054,7 @@
 "master": -6.0,
 "lane1_vol": -2.02
 },
-"Banshee Zither": {
+"Banshee Thread": {
 "master": -5.36
 },
 "Will-o-Wisp Thread": {
@@ -1063,17 +1070,18 @@
 "master": 3.24
 },
 "Prism of the Rift": {
-"master": -6.0,
+"master": -4.88,
 "lane1_vol": -0.83
 },
 "Neon Dew": {
-"master": -5.2
+"master": -4.76,
+"lane1_vol": -0.41
 },
 "Mech Dew": {
 "master": -6.0,
 "lane1_vol": -1.84
 },
-"Lyre of the Void": {
+"Prism of the Void": {
 "master": -6.0,
 "lane1_vol": -3.27
 },
@@ -1085,9 +1093,9 @@
 "lane1_vol": -1.73
 },
 "Glint of the Fen": {
-"master": -2.69
+"master": -2.41
 },
-"Dreadgate Harp": {
+"Dreadgate Droplet": {
 "master": -5.69
 },
 "Frost Lute": {
@@ -1100,11 +1108,11 @@
 "Raven Spark": {
 "master": 5.15
 },
-"Silver Lute": {
+"Silver Pluck": {
 "master": -3.25
 },
 "Wizard Splinter": {
-"master": -6.0,
+"master": -5.33,
 "lane1_vol": -1.74
 },
 "Orbital Thread": {
@@ -1122,7 +1130,7 @@
 "master": -3.82
 },
 "Fell Clockwork": {
-"master": -0.08
+"master": 1.21
 },
 "Antimatter Mechanism": {
 "master": -2.48
@@ -1157,16 +1165,16 @@
 "lane1_vol": -13.98
 },
 "Void Mechanism": {
-"master": -5.61
+"master": -0.62
 },
 "Clockwork of the North": {
 "master": -5.47
 },
 "Solar Machine": {
-"master": -1.2
+"master": 1.29
 },
 "Wolf Ritual": {
-"master": -6.0,
+"master": 3.06,
 "lane1_vol": -1.49
 },
 "Ritual of the Last Light": {
@@ -1181,7 +1189,7 @@
 "lane1_vol": -1.64
 },
 "Vector Gears": {
-"master": -6.0,
+"master": -5.29,
 "lane1_vol": -6.4
 },
 "Thane Code": {
@@ -1199,13 +1207,13 @@
 "lane1_vol": -12.17
 },
 "Stormreach Cipher": {
-"master": -5.34
+"master": -3.64
 },
 "Ion Pattern": {
-"master": -6.0
+"master": -1.09
 },
 "Lunar Code": {
-"master": -1.72
+"master": -0.12
 },
 "Moonlit Labyrinth": {
 "master": -0.11
@@ -1218,7 +1226,7 @@
 "master": -4.73
 },
 "Hyper Sequence": {
-"master": -6.0,
+"master": -5.4,
 "lane1_vol": -5.13
 },
 "Labyrinth of Glass": {
@@ -1249,7 +1257,7 @@
 "master": -2.2
 },
 "Starforge Circuit": {
-"master": -4.51
+"master": -0.43
 },
 "Run of Black Water": {
 "master": -1.43
@@ -1259,10 +1267,10 @@
 },
 "Labyrinth of Saturn": {
 "master": -6.0,
-"lane1_vol": -4.56
+"lane1_vol": -5.05
 },
 "Mechanism of Thorns": {
-"master": -6.0,
+"master": -5.53,
 "lane1_vol": -7.88
 },
 "Titanium Chase": {
@@ -1291,23 +1299,23 @@
 "master": -6.0,
 "lane1_vol": -1.04
 },
-"Mythic Fanfare": {
-"master": -6.0,
+"Mythic Strings": {
+"master": -5.74,
 "lane1_vol": -0.4
 },
 "Gilded Overture": {
 "master": -6.0,
 "lane1_vol": -0.67
 },
-"Ashshard Fanfare": {
-"master": -6.0,
-"lane2_vol": -19.27,
-"lane1_vol": -13.27
+"Ashshard Strings": {
+"master": -4.73,
+"lane2_vol": -20.34,
+"lane1_vol": -14.34
 },
 "Hex Charge": {
-"master": -6.0,
-"lane2_vol": -19.21,
-"lane1_vol": -13.21
+"master": -4.71,
+"lane2_vol": -20.33,
+"lane1_vol": -14.33
 },
 "Storm Armada": {
 "master": -6.0,
@@ -1337,10 +1345,10 @@
 "lane1_vol": -1.15
 },
 "Witchwood Armada": {
-"master": -6.0
+"master": -5.57
 },
-"Ancient Fanfare": {
-"master": -6.0,
+"Ancient Strings": {
+"master": -5.7,
 "lane1_vol": -2.15
 },
 "Dragonfall Charge": {
@@ -1348,14 +1356,14 @@
 "lane1_vol": -1.19
 },
 "Legion of Sorrow": {
-"master": -6.0,
-"lane2_vol": -18.98,
-"lane1_vol": -12.98
+"master": -4.59,
+"lane2_vol": -20.28,
+"lane1_vol": -14.28
 },
 "Hex Procession": {
-"master": -6.0,
-"lane2_vol": -19.2,
-"lane1_vol": -13.2
+"master": -4.65,
+"lane2_vol": -20.43,
+"lane1_vol": -14.43
 },
 "Kingsbane Vanguard": {
 "master": -6.0,
@@ -1381,11 +1389,11 @@
 "master": -6.0,
 "lane1_vol": -1.34
 },
-"Derelict Bows": {
+"Derelict Horns": {
 "master": -5.52
 },
 "Hearth Ensemble": {
-"master": -6.0,
+"master": -5.7,
 "lane1_vol": -0.37
 },
 "Regiment of Black Water": {
@@ -1393,20 +1401,20 @@
 "lane1_vol": -1.54
 },
 "Moonlit Legion": {
-"master": -6.0,
+"master": -5.7,
 "lane1_vol": -2.41
 },
 "Rotten Battalion": {
-"master": -6.0,
-"lane2_vol": -19.86,
-"lane1_vol": -13.86
+"master": -5.07,
+"lane2_vol": -20.61,
+"lane1_vol": -14.61
 },
 "Highborn Bows": {
-"master": -6.0,
-"lane2_vol": -19.26,
-"lane1_vol": -13.26
+"master": -4.67,
+"lane2_vol": -20.51,
+"lane1_vol": -14.51
 },
-"Grail Bows": {
+"Grail Horns": {
 "master": -6.0,
 "lane1_vol": -7.97
 },
@@ -1427,7 +1435,7 @@
 "lane1_vol": -8.22
 },
 "Hologram Battalion": {
-"master": -6.0
+"master": -5.55
 },
 "Wizard Psalm": {
 "master": -6.0,
@@ -1448,7 +1456,7 @@
 "master": -6.0,
 "lane1_vol": -2.27
 },
-"Plague Monks": {
+"Plague Lament": {
 "master": -4.85,
 "lane1_vol": 0.0
 },
@@ -1456,10 +1464,10 @@
 "master": -6.0,
 "lane1_vol": -0.96
 },
-"Druid Litany": {
+"Druid Lament": {
 "master": -3.7
 },
-"Witchwood Psalm": {
+"Witchwood Sirens": {
 "master": -4.53
 },
 "Chorus of Saturn": {
@@ -1480,27 +1488,27 @@
 },
 "Witchwood Oracle": {
 "master": -6.0,
-"lane1_vol": -4.41
+"lane1_vol": -4.73
 },
-"Night Sirens": {
+"Night Whispers": {
 "master": -4.69,
 "lane1_vol": 0.0
 },
-"Shade Hymn": {
+"Shade Whispers": {
 "master": -5.55,
 "lane1_vol": 0.0
 },
-"Thorn Choir": {
+"Thorn Sirens": {
 "master": -3.96
 },
-"Warden Choir": {
+"Warden Sirens": {
 "master": -3.52
 },
-"Warden Plainsong": {
+"Warden Chorus": {
 "master": -6.0,
 "lane1_vol": -1.24
 },
-"Monks of the Forgotten": {
+"Hymn of the Forgotten": {
 "master": -6.0,
 "lane1_vol": -0.28
 },
@@ -1510,17 +1518,17 @@
 },
 "Druid Monks": {
 "master": -6.0,
-"lane1_vol": -4.25
+"lane1_vol": -4.53
 },
 "Elven Litany": {
 "master": -6.0,
 "lane1_vol": -1.82
 },
-"Bone Monks": {
+"Bone Whispers": {
 "master": -3.57,
 "lane1_vol": 0.0
 },
-"Wraithwake Chant": {
+"Wraithwake Lament": {
 "master": -5.15,
 "lane1_vol": 0.0
 },
@@ -1534,7 +1542,7 @@
 "master": -6.0,
 "lane1_vol": -1.34
 },
-"Sirens of Iron Hills": {
+"Choir of Iron Hills": {
 "master": -5.67
 },
 "Wraith Chorus": {
@@ -1548,12 +1556,13 @@
 },
 "Rotten Obelisk": {
 "master": -6.0,
-"lane2_vol": -12.57,
-"lane1_vol": -3.57
+"lane2_vol": -13.86,
+"lane1_vol": -4.86
 },
 "Bronze Cistern": {
 "master": -5.59,
-"lane2_vol": -9.0
+"lane2_vol": -9.28,
+"lane1_vol": -0.28
 },
 "Novalight Reactor": {
 "master": -6.0,
@@ -1567,11 +1576,11 @@
 },
 "Will-o-Wisp Furnace": {
 "master": -6.0,
-"lane1_vol": -2.8
+"lane1_vol": -3.52
 },
 "Druid Reactor": {
 "master": -6.0,
-"lane1_vol": -6.82
+"lane1_vol": -7.58
 },
 "Bleak Furnace": {
 "master": -2.8,
@@ -1579,20 +1588,22 @@
 },
 "Mistfall Well": {
 "master": -4.41,
-"lane1_vol": 0.0
+"lane1_vol": -0.33
 },
 "Rotten Monolith": {
 "master": -6.0,
-"lane2_vol": -10.13,
-"lane1_vol": -1.13
+"lane2_vol": -11.42,
+"lane1_vol": -2.42
 },
 "Furnace of Lost Stars": {
 "master": -5.37,
-"lane2_vol": -9.0
+"lane2_vol": -9.42,
+"lane1_vol": -0.42
 },
 "Dwarven Mass": {
 "master": -4.66,
-"lane2_vol": -9.0
+"lane2_vol": -9.5,
+"lane1_vol": -0.5
 },
 "Cyber Mass": {
 "master": -6.0,
@@ -1606,11 +1617,11 @@
 },
 "Wraith Obelisk": {
 "master": -6.0,
-"lane1_vol": -1.5
+"lane1_vol": -2.52
 },
 "Ghost Vault": {
 "master": -6.0,
-"lane1_vol": -5.46
+"lane1_vol": -6.26
 },
 "Sunless Pillar": {
 "master": -3.91,
@@ -1622,18 +1633,18 @@
 },
 "Abattoir Pillar": {
 "master": -6.0,
-"lane2_vol": -11.26,
-"lane1_vol": -2.26
+"lane2_vol": -11.89,
+"lane1_vol": -2.89
 },
 "Wolf Mass": {
 "master": -6.0,
-"lane2_vol": -14.5,
-"lane1_vol": -5.5
+"lane2_vol": -16.47,
+"lane1_vol": -7.47
 },
 "Throne of Sorrow": {
 "master": -6.0,
-"lane2_vol": -13.5,
-"lane1_vol": -4.5
+"lane2_vol": -14.05,
+"lane1_vol": -5.05
 },
 "Gravity Vault": {
 "master": -3.16
@@ -1645,11 +1656,11 @@
 },
 "Ancient Core": {
 "master": -6.0,
-"lane1_vol": -2.83
+"lane1_vol": -3.54
 },
 "Revenant Core": {
 "master": -6.0,
-"lane1_vol": -2.47
+"lane1_vol": -3.26
 },
 "Shadewing Undercroft": {
 "master": -4.72,
@@ -1661,18 +1672,18 @@
 },
 "Bone Throne": {
 "master": -6.0,
-"lane2_vol": -13.67,
-"lane1_vol": -4.67
+"lane2_vol": -14.07,
+"lane1_vol": -5.07
 },
 "Monolith of Embers": {
 "master": -6.0,
-"lane2_vol": -13.7,
-"lane1_vol": -4.7
+"lane2_vol": -14.06,
+"lane1_vol": -5.06
 },
 "Rotwood Obelisk": {
 "master": -6.0,
-"lane2_vol": -11.04,
-"lane1_vol": -2.04
+"lane2_vol": -11.29,
+"lane1_vol": -2.29
 },
 "Gravscar Mass": {
 "master": -6.0,
@@ -1686,23 +1697,23 @@
 },
 "Grey Lady Depths": {
 "master": -6.0,
-"lane1_vol": -4.94
+"lane1_vol": -5.77
 },
 "Tomb of the Crypt": {
 "master": -6.0,
-"lane1_vol": -3.83
+"lane1_vol": -4.6
 },
 "Wraith Tomb": {
 "master": -6.0,
 "lane1_vol": -1.02
 },
 "Bloodsong Portal": {
-"master": -6.0,
+"master": -5.28,
 "lane1_vol": -60.0,
 "lane2_vol": -13.84
 },
 "Chromelight Rift": {
-"master": -6.0,
+"master": -5.47,
 "lane1_vol": -60.0,
 "lane2_vol": -13.83
 },
@@ -1716,7 +1727,7 @@
 "master": -1.04
 },
 "Druid Shockwave": {
-"master": -1.9
+"master": -1.6
 },
 "Pulsar Eruption": {
 "master": -6.0,
@@ -1741,12 +1752,12 @@
 "master": -2.7
 },
 "Terminal Collapse": {
-"master": -6.0,
+"master": -5.47,
 "lane1_vol": -60.0,
 "lane2_vol": -13.58
 },
 "Gravheart Rift": {
-"master": -6.0,
+"master": -5.47,
 "lane1_vol": -60.0,
 "lane2_vol": -13.96
 },
@@ -1757,7 +1768,7 @@
 "master": -5.73
 },
 "Wizard Breach": {
-"master": -2.92
+"master": -2.53
 },
 "Cursed Warning": {
 "master": -0.99
@@ -1768,30 +1779,31 @@
 },
 "Rotten Impact": {
 "master": -6.0,
-"lane1_vol": -11.67
+"lane1_vol": -12.32
 },
 "Riser of the Fen": {
 "master": -6.0,
-"lane1_vol": -13.13
+"lane1_vol": -13.49
 },
 "Butcher Shockwave": {
 "master": -10.33,
 "lane1_vol": -60.0
 },
 "Chrome Collapse": {
-"master": -6.0,
+"master": -5.49,
 "lane1_vol": -1.3
 },
 "Impact of Ten Towers": {
-"master": -1.07
+"master": -1.07,
+"lane1_vol": -2.13
 },
 "Cosmic Fall": {
-"master": -6.0,
+"master": -5.21,
 "lane1_vol": -60.0,
 "lane2_vol": -13.48
 },
 "Bleak Rift": {
-"master": -6.0,
+"master": -5.26,
 "lane1_vol": -60.0,
 "lane2_vol": -13.71
 },
@@ -1805,25 +1817,25 @@
 "master": -0.24
 },
 "Rift of the North": {
-"master": -2.68
+"master": -2.27
 },
 "Plague Shockwave": {
-"master": -3.97
+"master": -2.78
 },
 "Wispgate Landing": {
 "master": -6.0,
-"lane1_vol": -8.85
+"lane1_vol": -9.23
 },
 "Awakening of Titan": {
 "master": -6.0,
-"lane1_vol": -10.27
+"lane1_vol": -10.6
 },
 "Black Fall": {
 "master": -10.33,
 "lane1_vol": -60.0
 },
 "Chromevein Impact": {
-"master": -5.61
+"master": -5.21
 },
 "Eldritch Cinders": {
 "master": 2.06,
