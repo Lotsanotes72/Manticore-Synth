@@ -56,7 +56,7 @@ s = [NextPageTemplate('page'), PageBreak()]
 s.append(P('Contents', 'h1'))
 toc = ['1. Welcome', '2. Installation', '3. The Window at a Glance', '4. The Generator Grid', '5. Generator Modules',
        '6. Modulation', '7. Effects', '8. The Arpeggiator', '9. The XY Vector Mixer', '10. Mutate, Breed and Haunt',
-       '11. Voice, Performance and MIDI', '12. Presets, the Browser and Favourites', '13. Sound Design Recipes',
+       '11. Voice, Performance and MIDI', '12. Presets, the Browser and Favourites', '13. The Sound Design Course',
        '14. Factory Preset List', '15. Specifications and Troubleshooting', 'Appendix: Building from GitHub']
 for t in toc:
     s.append(P(t, 'step'))
@@ -92,12 +92,15 @@ s += tipbox('NEW IN 1.2', 'A sound-quality update. Saturating filters, shapers, 
             'every sample rate, the Classic table lands exactly on sine, triangle, saw and square, and patches sound the same at '
             '44.1, 48 and 96 kHz. Reverb Decay is now accurate. All 500 presets were moved to the new engine and level-matched again.',
             PALE_AMBER, AMBER)
+s += tipbox('NEW IN 1.2.1', 'The Sound Design Course (chapter 13): 32 step-by-step lessons from your first saw bass to granular '
+            'clouds, with a matching preset for each in the new Recipes category of the browser. Modulation amounts in the matrix '
+            'and on the XY pads now read in percent.', PALE_AMBER, AMBER)
 s += img('main.png', caption='The SYNTH page with the Wyrmglass Cathedral preset: OSC 1 selected in the grid, ENV 1 in the modulation rack.')
 
 # ------------------------------------------------------------------ 2 Installation
 s.append(PageBreak())
 s.append(P('2. Installation', 'h1'))
-s.append(P('Run <b>Manticore-1.2.0-Setup.exe</b>. The installer has three parts. The VST3 plug-in always goes to '
+s.append(P('Run <b>Manticore-1.2.1-Setup.exe</b>. The installer has three parts. The VST3 plug-in always goes to '
            '<b>C:\\Program Files\\Common Files\\VST3</b>, the standard folder REAPER scans. The standalone app is optional and '
            'can put a Manticore shortcut on your desktop. This manual is copied alongside it.'))
 s.append(P('Then, in REAPER:'))
@@ -107,7 +110,7 @@ for t in ['<b>1.</b>&nbsp;&nbsp;Open <b>Options &gt; Preferences &gt; Plug-ins &
           '<b>4.</b>&nbsp;&nbsp;Arm the track, enable input monitoring and pick your MIDI keyboard as the track input.']:
     s.append(P(t, 'step'))
 s.append(P('Your own presets are saved to <b>Documents\\Manticore\\Presets</b> as .mtpreset files, and your favourites list lives in '
-           '<b>Documents\\Manticore\\Favourites.txt</b>. Both survive reinstalling. The 500 factory presets are built into the plug-in '
+           '<b>Documents\\Manticore\\Favourites.txt</b>. Both survive reinstalling. The 531 factory presets are built into the plug-in '
            'and also appear in REAPER\'s preset menu at the top of the FX window.'))
 s.append(P('The standalone app is handy for playing without a DAW. Choose your audio and MIDI devices in its <b>Options</b> menu '
            'at the top left. Without a host the arpeggiator and tempo-synced LFOs run at 120 BPM.'))
@@ -430,7 +433,7 @@ s.append(P('Manticore responds to note on and off with velocity, pitch bend, mod
 s.append(PageBreak())
 s.append(P('12. Presets, the Browser and Favourites', 'h1'))
 s += img('browser.png', caption='The BROWSE page.')
-s.append(P('The browser lists all 500 factory presets plus your own. Choose a category on the left (or All, Favourites or User), '
+s.append(P('The browser lists all 531 factory presets plus your own. Choose a category on the left (or All, Favourites or User), '
            'narrow it with the genre tags (Rock, Metal, Prog, Cinematic, Ambient, Game; several tags show presets that match any '
            'of them) or type in the search box, which also searches descriptions. <b>A single click loads a preset</b>, so you can '
            'audition quickly; the arrow keys step through the list. The panel on the right shows the description and what the '
@@ -447,29 +450,13 @@ s.append(P('SAVE (in the header or the browser) asks for a name, a category, gen
            '<b>UNDO</b> and <b>REDO</b> step through the last 48 changes. <b>INIT</b> returns to a plain oscillator into a filter. '
            'A mutated or bred sound is new, so save it before starring it.'))
 
-# ------------------------------------------------------------------ 11 Recipes
-s.append(P('13. Sound Design Recipes', 'h1'))
-recipes = [
-    ('A plucked fantasy lute', 'INIT. Set slot L1-S1 to EXC 1 (Burst, Decay 6 ms), S2 to COMB 1 (Feedback 0.99, Damping 0.2), S3 to '
-     'VCF 1 (SVF LP 12, cutoff 6 kHz). Set ENV 1 Sustain 0, Decay 3 s. Right-click EXC 1 Color, Modulate with Velocity.'),
-    ('A struck bell', 'EXC 1 (Mallet) above RES 1 (Bell, Decay 4 s, Damping 0.4). ENV 1 Sustain 0. Raise RES Spread for an older, '
-     'beaten bell; route Velocity to EXC Color for harder strikes.'),
-    ('A trailer braam', 'Three OSCs tuned down an octave (saw, Growl, Brass Swell) and SHAPE 1 (Tube) in lane 1. Lane 1 volume to '
-     'minimum, lane 2 Input = Lane 1, VCF 1 (Ladder LP 24, 400 Hz) in lane 2. ENV 2 (Attack 0.5 s) to the cutoff. Lush reverb on Aux 1.'),
-    ('A shredding metal lead', 'OSC 1 saw with FX 1 = Sync, OSC 2 saw an octave down, SHAPE 1 Hard Clip, VCF 1 Bite. Legato mode, '
-     'Glide 0.04 s. ENV 2 (fast decay) to OSC 1 FX 1 Amt for a tearing attack; LFO 1 to both OSC tunes with Via = Mod Wheel for vibrato.'),
-    ('A haunted pad', 'OSC 1 on the Ghost table (Additive, Stretch -0.3), RING 1 (sine, +6.5 st, mix 30%), VCF 1 Phaser. Slow ENV 1. '
-     'Smooth Rnd LFO to the cutoff and ring tune. TextureVerb on Aux 3 with Pitch -12 and Reverse 60%.'),
-    ('A prog step sequence', 'Saw into a Diode filter. MAP 1 in Step Seq mode, 7 steps at 1/16, routed to the cutoff. Hold one note '
-     'and let the 7-step pattern cycle against the bar.'),
-]
-for title, text in recipes:
-    s += tipbox(title.upper(), text, PALE_AMBER, AMBER)
+# ------------------------------------------------------------------ 13 Sound Design Course
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'manual_course.py')).read())
 
 # ------------------------------------------------------------------ 12 Preset list
 s.append(PageBreak())
 s.append(P('14. Factory Preset List', 'h1'))
-s.append(P('500 presets in twelve categories, each tagged with the genres it suits best. The first sentence of each description is '
+s.append(P('531 presets in thirteen categories (500 sounds plus the 31 Recipes from the Sound Design Course), each tagged with the genres it suits best. The first sentence of each description is '
            'shown here; the browser shows it in full with the macro assignments. All presets are level-matched to sit at a similar '
            'loudness.'))
 presets = json.load(open(os.path.join(ROOT, 'docs', 'presets.json')))
@@ -504,7 +491,7 @@ rows = [['Item', 'Detail'],
         ['Polyphony', '1 to 32 voices; Poly, Mono and Legato modes with glide'],
         ['Oversampling', 'Automatic per patch: about 96 kHz for saturating parts, about 192 kHz for FM, sync-style Wave FX and offline renders'],
         ['Sample rates', 'Tested at 44.1, 48, 96 and 192 kHz; patches sound the same at each'],
-        ['Presets', '500 factory presets, unlimited user presets, favourites'],
+        ['Presets', '531 factory presets (including 31 Recipes for the Sound Design Course), unlimited user presets, favourites'],
         ['Fonts', 'Cinzel and Rajdhani, SIL Open Font License (licence texts installed with the app)']]
 s += table(rows, [1.6 * inch, 5.4 * inch])
 s.append(P('Troubleshooting', 'h2'))
@@ -532,7 +519,7 @@ s.append(P('Appendix: Building from GitHub', 'h1'))
 s.append(P('Manticore builds the same way as the other Fellowship plug-ins. Upload the project folder to a GitHub repository; '
            'the included workflow (.github/workflows/build.yml) runs automatically on every push to main, or by hand from the '
            '<b>Actions</b> tab with <b>Run workflow</b>. When it finishes (about 15-25 minutes), open the run and download '
-           '<b>Manticore-Setup</b>: inside is Manticore-1.2.0-Setup.exe. A second download, Manticore-VST3, holds the bare plug-in.'))
+           '<b>Manticore-Setup</b>: inside is Manticore-1.2.1-Setup.exe. A second download, Manticore-VST3, holds the bare plug-in.'))
 s.append(P('The factory presets are generated by tools/make_presets.py and level-matched by tools/normalize_presets.py; the icons '
            'come from tools/make_icons.py and this manual from tools/make_manual.py. You only need these if you want to change '
            'them. The built-in presets are read from Resources/factory_presets.json.gz.'))

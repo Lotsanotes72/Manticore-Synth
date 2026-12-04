@@ -1,0 +1,3378 @@
+[
+ {
+  "num": 1,
+  "name": "First Saw Bass",
+  "preset": "01 First Saw Bass",
+  "part": "Part 1: Foundations",
+  "title": "Your first sound: oscillator, filter and amp envelope",
+  "goal": "A round, punchy saw bass built from nothing, and a tour of the three controls every sound depends on.",
+  "learn": [
+   "How the grid works and how to place, move and open modules",
+   "The Classic table and the Wave knob",
+   "Tune, Cutoff, Reso and Keytrack",
+   "ENV 1, the amp envelope",
+   "Typing exact values"
+  ],
+  "steps": [
+   {
+    "lead": "Start from a blank page.",
+    "parts": [
+     "Press <b>INIT</b> in the header. You now have the simplest patch: OSC 1 in lane 1, slot 1, flowing down into VCF 1 in slot 2. Play a few notes. It is a pure sine wave, softened a little by the filter."
+    ],
+    "why": "Every lesson in this course starts here, so the values you type are always changes from INIT. If you get lost, press INIT and start the lesson again, or load the finished preset from the Recipes category to compare.",
+    "tip": null
+   },
+   {
+    "lead": "Turn the sine into a saw.",
+    "parts": [
+     "Click <b>OSC 1</b> in the grid to open it in the editor.",
+     "<b>OSC 1</b>: Wave <b>57%</b>."
+    ],
+    "why": "The Classic table holds the four analogue waveforms: sine at 0%, triangle at 29%, saw at 57% and square at 100%, with blends in between. The saw contains every harmonic, which gives the filter plenty to work with. To type an exact value, double-click the number under a knob, type it and press Enter.",
+    "tip": null
+   },
+   {
+    "lead": "Drop it into the bass register.",
+    "parts": [
+     "<b>OSC 1</b>: Tune <b>-12 st</b>."
+    ],
+    "why": "Tune moves the oscillator in semitones; -12 is one octave down. Fine (in cents) is for small detuning.",
+    "tip": null
+   },
+   {
+    "lead": "Shape the tone with the filter.",
+    "parts": [
+     "Click <b>VCF 1</b> in the grid.",
+     "<b>VCF 1</b>: Cutoff <b>650 Hz</b>, Reso <b>25%</b>, Keytrack <b>40%</b>."
+    ],
+    "why": "Cutoff sets where the low-pass filter starts removing harmonics: lower is darker. Reso adds a peak at the cutoff, which gives the note its vocal \"bwow\". Keytrack lets the cutoff follow the keyboard so high notes do not turn dull: at 40% the filter opens a little less than one octave for every octave you play.",
+    "tip": null
+   },
+   {
+    "lead": "Make it punch with the amp envelope.",
+    "parts": [
+     "In the modulation rack at the bottom right, choose <b>ENV</b> on the left and <b>1</b> on the right.",
+     "<b>ENV 1</b>: Attack <b>2.0 ms</b>, Decay <b>450 ms</b>, Sustain <b>55%</b>, Release <b>120 ms</b>."
+    ],
+    "why": "ENV 1 always controls the volume of the whole voice. A fast attack makes it start instantly, the decay and a sustain below 100% give each note a natural accent, and a short release keeps riffs tight.",
+    "tip": null
+   },
+   {
+    "lead": "Make room for a sub oscillator.",
+    "parts": [
+     "Click lane 1, slot 3 and choose <b>VCF 1</b> (it moves from lane 1, slot 2).",
+     "Click lane 1, slot 2 and choose <b>OSC 2</b>."
+    ],
+    "why": "A module can sit in only one slot. Choosing VCF 1 for slot 3 moves it down, which frees slot 2. Everything above the filter in a lane is filtered, so OSC 2 joins OSC 1 before VCF 1.",
+    "tip": null
+   },
+   {
+    "lead": "Tune the sub.",
+    "parts": [
+     "Click <b>OSC 2</b>. It starts as a sine, which is exactly what a sub needs.",
+     "<b>OSC 2</b>: Tune <b>-12 st</b>, Volume <b>55%</b>."
+    ],
+    "why": "A clean sine at the same pitch as the saw makes the fundamental solid without adding buzz. Play low notes and turn the OSC 2 Volume up and down to hear the floor of the sound move.",
+    "tip": null
+   },
+   {
+    "lead": "Set the output level.",
+    "parts": [
+     "<b>Voice &amp; Output panel</b>: Master <b>-10.0 dB</b>."
+    ],
+    "why": "Every Recipes preset is level-matched to the factory presets, so set Master (in the Voice &amp; Output panel on the SYNTH page) to this value to hear your version at the same loudness as the finished preset.",
+    "tip": null
+   }
+  ],
+  "grid": [
+   "Lane 1: OSC 1 &gt; OSC 2 &gt; VCF 1"
+  ],
+  "play": "Play single-note lines between C2 and C4 (with Tune at -12 they sound an octave lower). Try the Cutoff knob while you play: it is the most expressive control on any subtractive synth. Save the result with SAVE in the header if you like it.",
+  "further": [
+   "Change OSC 1 Wave to 100% for a hollow square-wave bass, or 80% for a blend of saw and square.",
+   "Raise VCF 1 Reso to 60% and lower the Cutoff to 300 Hz for a rubbery, resonant bass.",
+   "Set ENV 1 Sustain to 0% and Decay to 0.25 s for a plucked bass that only speaks on the attack."
+  ],
+  "arp": null,
+  "macros": {}
+ },
+ {
+  "num": 2,
+  "name": "Squelch Bass",
+  "preset": "02 Squelch Bass",
+  "part": "Part 1: Foundations",
+  "title": "The filter envelope, the matrix and Via",
+  "goal": "A squelchy, resonant acid bass whose filter snaps open on every note, harder when you play harder, with gliding legato notes.",
+  "learn": [
+   "ENV 2 as a filter envelope",
+   "Modulate with, and reading the MATRIX",
+   "Using Via to make velocity control a routing",
+   "Legato voice mode and glide",
+   "Sending to the delay on an aux bus"
+  ],
+  "steps": [
+   {
+    "lead": "Start with a saw an octave down.",
+    "parts": [
+     "Press <b>INIT</b>, then open OSC 1.",
+     "<b>OSC 1</b>: Wave <b>57%</b>, Tune <b>-12 st</b>."
+    ],
+    "why": null,
+    "tip": null
+   },
+   {
+    "lead": "Choose a squelchy filter and close it.",
+    "parts": [
+     "<b>VCF 1</b>: Model <b>Diode</b>, Cutoff <b>260 Hz</b>, Reso <b>72%</b>, Drive <b>20%</b>."
+    ],
+    "why": "The Diode ladder has a rubbery, slightly gritty resonance, the sound of classic acid lines. With the cutoff this low the bass is muffled: the envelope in the next step will open it on every note.",
+    "tip": null
+   },
+   {
+    "lead": "Set up ENV 2 as a filter envelope.",
+    "parts": [
+     "In the modulation rack, open <b>ENV 2</b>.",
+     "<b>ENV 2</b>: Attack <b>1.0 ms</b>, Decay <b>220 ms</b>, Sustain <b>0%</b>, Release <b>100 ms</b>, Velocity <b>0%</b>."
+    ],
+    "why": "ENV 2 does nothing until you route it somewhere. This shape jumps to full at the start of the note and falls to nothing in about a fifth of a second.",
+    "tip": null
+   },
+   {
+    "lead": "Route ENV 2 to the cutoff.",
+    "parts": [
+     "Right-click <b>VCF 1 Cutoff</b> &gt; Modulate with &gt; Envelopes &gt; <b>Env 2</b>, then set matrix slot 1 Amount to <b>+38%</b>."
+    ],
+    "why": "Right-clicking a knob is the fastest way to modulate anything: Manticore fills the next free slot in the matrix (open MATRIX in the modulation rack to see it) at 25%, and an amber arc around the knob shows the sweep. The amount is a share of the knob's whole range, so +38% opens this filter from 260 Hz to about 5 kHz at the peak.",
+    "tip": null
+   },
+   {
+    "lead": "Add velocity accents with Via.",
+    "parts": [
+     "Right-click <b>VCF 1 Cutoff</b> &gt; Modulate with &gt; Envelopes &gt; <b>Env 2</b>, then set matrix slot 2 Amount to <b>+22%</b> and its Via to <b>Velocity</b>."
+    ],
+    "why": "Via multiplies a routing by a second source. This second ENV 2 routing only opens the filter further when you play hard, so accented notes squelch and soft notes stay round. Via is how you make one source control the depth of another everywhere in Manticore.",
+    "tip": null
+   },
+   {
+    "lead": "Tighten the amp envelope.",
+    "parts": [
+     "<b>ENV 1</b>: Attack <b>1.0 ms</b>, Decay <b>300 ms</b>, Sustain <b>70%</b>, Release <b>80 ms</b>."
+    ],
+    "why": null,
+    "tip": null
+   },
+   {
+    "lead": "Play it like a bass: one note at a time, sliding.",
+    "parts": [
+     "On the SYNTH page, find the <b>Voice &amp; Output</b> panel under the macros.",
+     "<b>Voice &amp; Output panel</b>: Voice Mode <b>Legato</b>, Glide <b>60 ms</b>, Glide Mode <b>Legato Only</b>."
+    ],
+    "why": "Legato plays one note at a time and does not restart the envelopes when notes overlap, so overlapping notes slide (glide) into each other without a new squelch. Lift between notes to retrigger.",
+    "tip": null
+   },
+   {
+    "lead": "Add a dotted-eighth delay on an aux bus.",
+    "parts": [
+     "INIT already has DELAY 1 on Aux 2. Open the EFFECTS page and click <b>DELAY 1</b>.",
+     "<b>DELAY 1</b>: Mode <b>Ping Pong</b>, Sync <b>On</b>, Time L <b>1/8.</b>, Time R <b>1/8.</b>, Feedback <b>35%</b>, High Cut <b>4.50 kHz</b>, Mix <b>100%</b>.",
+     "<b>Lane 1</b> mixer: Aux 2 <b>18%</b>."
+    ],
+    "why": "Effects on an aux bus should be 100% wet: the lane send decides how much of the dry sound reaches them, and the dry sound reaches the Main bus as usual. The send is on the lane mixer under the grid (or the Lane Sends panel on the EFFECTS page).",
+    "tip": null
+   },
+   {
+    "lead": "Set the output level.",
+    "parts": [
+     "<b>Voice &amp; Output panel</b>: Master <b>-5.0 dB</b>."
+    ],
+    "why": "Every Recipes preset is level-matched to the factory presets, so set Master (in the Voice &amp; Output panel on the SYNTH page) to this value to hear your version at the same loudness as the finished preset.",
+    "tip": null
+   }
+  ],
+  "grid": [
+   "Lane 1: OSC 1 &gt; VCF 1"
+  ],
+  "play": "Program sixteenth-note lines around C3 with a mix of soft and hard velocities, and overlap some notes to hear the slides. Ride the VCF 1 Cutoff and Reso while it plays.",
+  "further": [
+   "Change the filter Model to Ladder for a rounder squelch, or Sallen-Key for a screaming one.",
+   "Set OSC 1 Wave to 100% (square) for the other classic acid tone.",
+   "Add a second, faster ENV 3 to OSC 1 Tune at -2% for a tiny pitch dip on every attack."
+  ],
+  "arp": null,
+  "macros": {}
+ },
+ {
+  "num": 3,
+  "name": "Oathsworn Brass",
+  "preset": "03 Oathsworn Brass",
+  "part": "Part 1: Foundations",
+  "title": "Unison, a slow filter envelope and space",
+  "goal": "A wide synth-brass section that swells into each chord, with a pitch \"blat\" on the attack and a hall around it.",
+  "learn": [
+   "Unison voices, Detune and Width",
+   "A slow filter envelope for swells",
+   "A tiny pitch envelope for realism",
+   "The reverb on Aux 1"
+  ],
+  "steps": [
+   {
+    "lead": "A thick saw.",
+    "parts": [
+     "INIT, then open OSC 1.",
+     "<b>OSC 1</b>: Wave <b>57%</b>, Unison <b>5</b>, Detune <b>18%</b>, Width <b>70%</b>."
+    ],
+    "why": "Unison stacks up to 16 copies of the oscillator, each slightly detuned and spread across the stereo field. Five copies at 18% detune sound like a small section rather than one instrument.",
+    "tip": null
+   },
+   {
+    "lead": "Set the filter.",
+    "parts": [
+     "<b>VCF 1</b>: Cutoff <b>700 Hz</b>, Reso <b>15%</b>, Keytrack <b>60%</b>."
+    ],
+    "why": null,
+    "tip": null
+   },
+   {
+    "lead": "A slow, swelling filter envelope.",
+    "parts": [
+     "<b>ENV 2</b>: Attack <b>120 ms</b>, Decay <b>900 ms</b>, Sustain <b>45%</b>, Release <b>400 ms</b>, Velocity <b>60%</b>.",
+     "Right-click <b>VCF 1 Cutoff</b> &gt; Modulate with &gt; Envelopes &gt; <b>Env 2</b>, then set matrix slot 1 Amount to <b>+32%</b>."
+    ],
+    "why": "Brass gets brighter as the player blows into the note. The 120 ms attack makes the filter bloom open, then it settles. ENV 2 Velocity at 60% makes louder playing brighter too, just like a real horn.",
+    "tip": null
+   },
+   {
+    "lead": "The amp envelope.",
+    "parts": [
+     "<b>ENV 1</b>: Attack <b>50 ms</b>, Decay <b>1.00 s</b>, Sustain <b>85%</b>, Release <b>350 ms</b>."
+    ],
+    "why": null,
+    "tip": null
+   },
+   {
+    "lead": "Add the brass \"blat\".",
+    "parts": [
+     "<b>ENV 3</b>: Attack <b>0.5 ms</b>, Decay <b>80 ms</b>, Sustain <b>0%</b>, Release <b>50 ms</b>, Velocity <b>0%</b>.",
+     "Right-click <b>OSC 1 Tune</b> &gt; Modulate with &gt; Envelopes &gt; <b>Env 3</b>, then set matrix slot 2 Amount to <b>-2%</b>."
+    ],
+    "why": "Players lip up into a note. A very short envelope pulling the pitch down by about 2 semitones at the very start reads as that blat. Keep it subtle: you should feel it more than hear it.",
+    "tip": null
+   },
+   {
+    "lead": "Put it in a hall.",
+    "parts": [
+     "On the EFFECTS page, open <b>REVERB 1</b> (already on Aux 1).",
+     "<b>REVERB 1</b>: Model <b>Classic</b>, Size <b>55%</b>, Decay <b>2.20 s</b>, Pre-Delay <b>25 ms</b>, Mix <b>100%</b>.",
+     "<b>Lane 1</b> mixer: Aux 1 <b>25%</b>."
+    ],
+    "why": "Pre-delay keeps the first 25 ms of each note dry, so the attack stays clear before the room answers.",
+    "tip": null
+   },
+   {
+    "lead": "Set the output level.",
+    "parts": [
+     "<b>Voice &amp; Output panel</b>: Master <b>-8.0 dB</b>."
+    ],
+    "why": "Every Recipes preset is level-matched to the factory presets, so set Master (in the Voice &amp; Output panel on the SYNTH page) to this value to hear your version at the same loudness as the finished preset.",
+    "tip": null
+   }
+  ],
+  "grid": [
+   "Lane 1: OSC 1 &gt; VCF 1"
+  ],
+  "play": "Play chords in the middle of the keyboard with a firm touch. Short, stabbed chords show off the blat; held chords show the swell.",
+  "further": [
+   "Raise ENV 2 Attack to 0.4 s for slow, cinematic horn swells.",
+   "Add OSC 2 with the Brass Swell table an octave down at 40% volume for weight.",
+   "Lower Unison to 1 for a solo trumpet line."
+  ],
+  "arp": null,
+  "macros": {}
+ },
+ {
+  "num": 4,
+  "name": "Silver Strings",
+  "preset": "04 Silver Strings",
+  "part": "Part 1: Foundations",
+  "title": "Stacking oscillators and routing lanes",
+  "goal": "A lush string-machine ensemble: two detuned oscillators mixed in one lane and processed by two other lanes in different ways, through a chorus.",
+  "learn": [
+   "Stacking oscillators in one lane",
+   "Lane inputs: processing one lane in two others",
+   "Silencing a feeder lane",
+   "The Main effects bus and the chorus"
+  ],
+  "steps": [
+   {
+    "lead": "Two detuned saws an octave apart.",
+    "parts": [
+     "INIT. Open OSC 1.",
+     "<b>OSC 1</b>: Wave <b>57%</b>, Unison <b>3</b>, Detune <b>12%</b>.",
+     "Right-click lane 1, slot 2 and choose <b>OSC 2</b> (VCF 1 leaves the grid).",
+     "<b>OSC 2</b>: Wave <b>57%</b>, Tune <b>+12 st</b>, Fine <b>+7 ct</b>, Volume <b>45%</b>."
+    ],
+    "why": "Choosing OSC 2 for slot 2 replaces VCF 1 there; VCF 1 goes back to the pool, ready to use elsewhere. Lane 1 is now just the raw oscillators. The +7 cent offset keeps the octave from locking into one tone.",
+    "tip": null
+   },
+   {
+    "lead": "Feed lane 1 into lane 2 and filter it warm.",
+    "parts": [
+     "<b>Lane 2</b> mixer: Input <b>Lane 1</b>.",
+     "Click lane 2, slot 1 and choose <b>VCF 1</b>.",
+     "<b>VCF 1</b>: Model <b>SVF</b>, Response <b>LP 12</b>, Cutoff <b>1.80 kHz</b>, Reso <b>10%</b>, Keytrack <b>50%</b>."
+    ],
+    "why": "The Input box above each lane brings in the output of a lane to its left. Lane 2 now hears lane 1 and runs it through a gentle 12 dB low-pass: the warm body of the strings.",
+    "tip": null
+   },
+   {
+    "lead": "Feed lane 1 into lane 3 too, for the bite of the bow.",
+    "parts": [
+     "<b>Lane 3</b> mixer: Input <b>Lane 1</b>.",
+     "Click lane 3, slot 1 and choose <b>VCF 2</b>.",
+     "<b>VCF 2</b>: Model <b>SVF</b>, Response <b>BP 12</b>, Cutoff <b>2.80 kHz</b>, Reso <b>30%</b>, Keytrack <b>30%</b>.",
+     "<b>Lane 3</b> mixer: Volume <b>-9.0 dB</b>."
+    ],
+    "why": "A band-pass keeps only a band around 2.8 kHz, the rosin-and-string zone. Mixed 9 dB under the body, it adds definition without harshness.",
+    "tip": null
+   },
+   {
+    "lead": "Silence the feeder lane.",
+    "parts": [
+     "<b>Lane 1</b> mixer: Volume <b>-inf dB</b>."
+    ],
+    "why": "Lane 1 would otherwise be heard raw as well. At -inf it still feeds lanes 2 and 3, because lane inputs are taken before the lane volume.",
+    "tip": null
+   },
+   {
+    "lead": "A string-section envelope.",
+    "parts": [
+     "<b>ENV 1</b>: Attack <b>350 ms</b>, Decay <b>1.00 s</b>, Sustain <b>100%</b>, Release <b>900 ms</b>."
+    ],
+    "why": null,
+    "tip": null
+   },
+   {
+    "lead": "Chorus on the Main bus.",
+    "parts": [
+     "On the EFFECTS page, click <b>Main</b> slot 1 and choose <b>MODFX 1</b>.",
+     "<b>MODFX 1</b>: Mode <b>Chorus</b>, Rate <b>0.35 Hz</b>, Depth <b>60%</b>, Voices <b>6</b>, Character <b>Analog</b>, Mix <b>45%</b>."
+    ],
+    "why": "The Main bus processes the whole mix after the lanes. A slow six-voice chorus is what turned 1970s string machines into an ensemble.",
+    "tip": null
+   },
+   {
+    "lead": "A touch of hall.",
+    "parts": [
+     "<b>REVERB 1</b>: Model <b>Classic</b>, Size <b>70%</b>, Decay <b>3.00 s</b>, Mix <b>100%</b>.",
+     "<b>Lane 2</b> mixer: Aux 1 <b>20%</b>.",
+     "<b>Lane 3</b> mixer: Aux 1 <b>20%</b>."
+    ],
+    "why": null,
+    "tip": null
+   },
+   {
+    "lead": "Set the output level.",
+    "parts": [
+     "<b>Voice &amp; Output panel</b>: Master <b>-9.0 dB</b>."
+    ],
+    "why": "Every Recipes preset is level-matched to the factory presets, so set Master (in the Voice &amp; Output panel on the SYNTH page) to this value to hear your version at the same loudness as the finished preset.",
+    "tip": null
+   }
+  ],
+  "grid": [
+   "Lane 1: OSC 1 &gt; OSC 2",
+   "Lane 2: from Lane 1 &gt; VCF 1",
+   "Lane 3: from Lane 1 &gt; VCF 2"
+  ],
+  "play": "Play slow, wide chords and let them overlap. The longer you hold, the more the chorus moves.",
+  "further": [
+   "Raise lane 3 to -3 dB and the VCF 2 cutoff to 4 kHz for brighter, closer strings.",
+   "Add a slow LFO to VCF 1 Cutoff (+8%) for a breathing section.",
+   "Set OSC 2 Tune to -12 for a darker cello-and-viola blend."
+  ],
+  "arp": null,
+  "macros": {}
+ },
+ {
+  "num": 5,
+  "name": "Pulse Keys",
+  "preset": "05 Pulse Keys",
+  "part": "Part 1: Foundations",
+  "title": "LFOs, pulse-width modulation and vibrato on the mod wheel",
+  "goal": "Warm, shimmering polysynth keys: a pulse wave whose width is swept by an LFO, with vibrato you fade in with the mod wheel.",
+  "learn": [
+   "LFO wave, rate and mode",
+   "Pulse-width modulation with the Pulse Width table",
+   "Vibrato with Delay and Fade In",
+   "Via Mod Wheel for performance control",
+   "Amp velocity"
+  ],
+  "steps": [
+   {
+    "lead": "Choose the pulse table.",
+    "parts": [
+     "INIT, then open OSC 1.",
+     "<b>OSC 1</b>: Table <b>Pulse Width</b>, Wave <b>20%</b>."
+    ],
+    "why": "The Pulse Width table starts at a square wave and narrows to a thin pulse as Wave rises. Narrower pulses sound thinner and more nasal.",
+    "tip": null
+   },
+   {
+    "lead": "Sweep the width with LFO 1.",
+    "parts": [
+     "In the modulation rack open <b>LFO 1</b>.",
+     "<b>LFO 1</b>: Wave <b>Triangle</b>, Rate <b>0.70 Hz</b>, Mode <b>Free</b>.",
+     "Right-click <b>OSC 1 Wave</b> &gt; Modulate with &gt; LFOs &gt; <b>LFO 1</b>, then set matrix slot 1 Amount to <b>+25%</b>."
+    ],
+    "why": "A slowly changing pulse width is the shimmer of classic polysynths. Free mode gives every voice its own LFO that never restarts, so the notes of a chord shimmer independently.",
+    "tip": null
+   },
+   {
+    "lead": "Filter it like keys.",
+    "parts": [
+     "<b>VCF 1</b>: Cutoff <b>1.60 kHz</b>, Reso <b>10%</b>.",
+     "<b>ENV 2</b>: Attack <b>1.0 ms</b>, Decay <b>800 ms</b>, Sustain <b>30%</b>, Release <b>400 ms</b>.",
+     "Right-click <b>VCF 1 Cutoff</b> &gt; Modulate with &gt; Envelopes &gt; <b>Env 2</b>, then set matrix slot 2 Amount to <b>+20%</b>."
+    ],
+    "why": null,
+    "tip": null
+   },
+   {
+    "lead": "A keyboard amp envelope that follows your touch.",
+    "parts": [
+     "<b>ENV 1</b>: Attack <b>2.0 ms</b>, Decay <b>2.50 s</b>, Sustain <b>35%</b>, Release <b>400 ms</b>, Velocity <b>70%</b>."
+    ],
+    "why": "ENV 1 Velocity at 70% makes soft notes quieter, so you can play dynamically.",
+    "tip": null
+   },
+   {
+    "lead": "Vibrato that waits, then blooms, on the mod wheel.",
+    "parts": [
+     "Open <b>LFO 2</b>.",
+     "<b>LFO 2</b>: Wave <b>Sine</b>, Rate <b>5.50 Hz</b>, Delay <b>300 ms</b>, Fade In <b>800 ms</b>.",
+     "Right-click <b>OSC 1 Tune</b> &gt; Modulate with &gt; LFOs &gt; <b>LFO 2</b>, then set matrix slot 3 Amount to <b>+0.4%</b> and its Via to <b>Mod Wheel</b>."
+    ],
+    "why": "Delay holds the vibrato off for 0.3 s after each note starts and Fade In brings it in over 0.8 s, which is how a singer or string player does it. Via Mod Wheel means the wheel sets the depth: at 0 there is no vibrato. An amount of +0.4% of the 96-semitone Tune range is about 0.4 semitones at full wheel.",
+    "tip": null
+   },
+   {
+    "lead": "A little chorus.",
+    "parts": [
+     "On the EFFECTS page, click <b>Main</b> slot 1 and choose <b>MODFX 1</b>.",
+     "<b>MODFX 1</b>: Mode <b>Chorus</b>, Rate <b>0.50 Hz</b>, Depth <b>40%</b>, Mix <b>35%</b>."
+    ],
+    "why": null,
+    "tip": null
+   },
+   {
+    "lead": "Set the output level.",
+    "parts": [
+     "<b>Voice &amp; Output panel</b>: Master <b>-8.0 dB</b>."
+    ],
+    "why": "Every Recipes preset is level-matched to the factory presets, so set Master (in the Voice &amp; Output panel on the SYNTH page) to this value to hear your version at the same loudness as the finished preset.",
+    "tip": null
+   }
+  ],
+  "grid": [
+   "Lane 1: OSC 1 &gt; VCF 1"
+  ],
+  "play": "Play chords in the middle register. Push the mod wheel up on held notes to bring in the vibrato.",
+  "further": [
+   "Set LFO 1 Rate to 4 Hz for a fast, watery shimmer.",
+   "Change LFO 1 Mode to Retrig so every note starts its sweep from the same point.",
+   "Raise ENV 1 Sustain to 80% and Attack to 0.3 s for a pad."
+  ],
+  "arp": null,
+  "macros": {}
+ },
+ {
+  "num": 6,
+  "name": "Glasswork EP",
+  "preset": "06 Glasswork EP",
+  "part": "Part 1: Foundations",
+  "title": "FM basics and the four macros",
+  "goal": "A glassy electric piano made with two FM modules, then given the four performance controls every factory preset shares.",
+  "learn": [
+   "The FM module: Ratio and Depth",
+   "Velocity to FM depth for touch-sensitive brightness",
+   "Key Scale on an envelope",
+   "Mapping Ctrl A-D: Tone, Motion, Space and Grit",
+   "Using Via with a macro"
+  ],
+  "steps": [
+   {
+    "lead": "Replace the oscillator with an FM module.",
+    "parts": [
+     "INIT.",
+     "Right-click lane 1, slot 1 and choose <b>FM 1</b> (OSC 1 leaves the grid).",
+     "<b>FM 1</b>: Ratio <b>1.00x</b>, Depth <b>18%</b>."
+    ],
+    "why": "FM 1 is a sine carrier whose phase is bent by a sine modulator at Ratio times its frequency. Ratio 1 with a low Depth gives the warm, slightly hollow body of an electric piano. More Depth means more harmonics.",
+    "tip": null
+   },
+   {
+    "lead": "Make the bark follow your touch.",
+    "parts": [
+     "Right-click <b>FM 1 Depth</b> &gt; Modulate with &gt; Performance &gt; <b>Velocity</b>, then set matrix slot 1 Amount to <b>+25%</b>."
+    ],
+    "why": "Hard notes add up to 25% more FM depth, so they get the bright bark of a struck tine, while soft notes stay mellow.",
+    "tip": null
+   },
+   {
+    "lead": "Add the tine with a second FM module.",
+    "parts": [
+     "Right-click lane 1, slot 2 and choose <b>FM 2</b> (VCF 1 leaves the grid).",
+     "<b>FM 2</b>: Ratio <b>14.0x</b>, Depth <b>12%</b>, Volume <b>0%</b>.",
+     "<b>ENV 3</b>: Attack <b>0.5 ms</b>, Decay <b>150 ms</b>, Sustain <b>0%</b>, Release <b>100 ms</b>, Velocity <b>60%</b>.",
+     "Right-click <b>FM 2 Volume</b> &gt; Modulate with &gt; Envelopes &gt; <b>Env 3</b>, then set matrix slot 2 Amount to <b>+35%</b>."
+    ],
+    "why": "Ratio 14 gives a high, metallic partial. Its volume starts at 0 and ENV 3 lets it ping for only 150 ms: the \"tink\" of the tine hitting the pickup. FM 2 replaces VCF 1 in slot 2, so put the filter back below it next.",
+    "tip": null
+   },
+   {
+    "lead": "Put the filter back underneath.",
+    "parts": [
+     "Click lane 1, slot 3 and choose <b>VCF 1</b>.",
+     "<b>VCF 1</b>: Cutoff <b>5.00 kHz</b>, Reso <b>10%</b>, Keytrack <b>50%</b>."
+    ],
+    "why": null,
+    "tip": null
+   },
+   {
+    "lead": "A piano envelope that shortens up the keyboard.",
+    "parts": [
+     "<b>ENV 1</b>: Attack <b>1.0 ms</b>, Decay <b>3.50 s</b>, Sustain <b>0%</b>, Release <b>500 ms</b>, Key Scale <b>+0.40</b>, Velocity <b>60%</b>."
+    ],
+    "why": "Real piano notes ring for less time the higher they are. Key Scale at +40% shortens the envelope on high notes. Sustain at 0% lets every note decay naturally even if you hold the key.",
+    "tip": null
+   },
+   {
+    "lead": "Ctrl A, Tone: brightness.",
+    "parts": [
+     "Find the four Ctrl knobs on the SYNTH page. Right-click a target and choose Modulate with &gt; Performance &gt; Macro A, then set the Amount in the MATRIX.",
+     "<b>Ctrl A</b> (tone: brightness and bark): <b>VCF 1 Cutoff</b> at <b>+30%</b>; <b>FM 1 Depth</b> at <b>+15%</b>."
+    ],
+    "why": null,
+    "tip": null
+   },
+   {
+    "lead": "Ctrl B, Motion: tremolo faded in by the macro.",
+    "parts": [
+     "<b>LFO 1</b>: Wave <b>Sine</b>, Rate <b>4.50 Hz</b>.",
+     "Right-click <b>FM 1 Volume</b> &gt; Modulate with &gt; LFOs &gt; <b>LFO 1</b>, then set matrix slot 5 Amount to <b>-30%</b> and its Via to <b>Macro B</b>."
+    ],
+    "why": "Here the macro is the Via, not the source: LFO 1 does the moving and Ctrl B decides how much. This is how to put any LFO on a performance knob.",
+    "tip": null
+   },
+   {
+    "lead": "Ctrl C, Space: reverb send.",
+    "parts": [
+     "<b>REVERB 1</b>: Model <b>Classic</b>, Size <b>50%</b>, Decay <b>1.80 s</b>, Mix <b>100%</b>.",
+     "<b>Ctrl C</b> (space: room): <b>Lane 1 Send Aux 1</b> at <b>+35%</b>."
+    ],
+    "why": null,
+    "tip": null
+   },
+   {
+    "lead": "Ctrl D, Grit: an amp you can push.",
+    "parts": [
+     "Click lane 1, slot 4 and choose <b>SHAPE 1</b>.",
+     "<b>SHAPE 1</b>: Mode <b>Tube</b>, Drive <b>45%</b>, Mix <b>0%</b>.",
+     "<b>Ctrl D</b> (grit: tube drive): <b>SHAPE 1 Mix</b> at <b>+70%</b>."
+    ],
+    "why": "SHAPE 1 sits at the bottom of the lane with Mix at 0, so it is silent until Ctrl D fades the overdriven signal in.",
+    "tip": null
+   },
+   {
+    "lead": "Set the output level.",
+    "parts": [
+     "<b>Voice &amp; Output panel</b>: Master <b>-9.0 dB</b>."
+    ],
+    "why": "Every Recipes preset is level-matched to the factory presets, so set Master (in the Voice &amp; Output panel on the SYNTH page) to this value to hear your version at the same loudness as the finished preset.",
+    "tip": null
+   }
+  ],
+  "grid": [
+   "Lane 1: FM 1 &gt; FM 2 &gt; VCF 1 &gt; SHAPE 1"
+  ],
+  "play": "Play with a wide range of velocities. Turn Ctrl B up for a stage-piano tremolo and Ctrl D for a driven, gritty tone. From now on every lesson ends with these four controls, so your hands learn them once.",
+  "further": [
+   "Set FM 1 Ratio to 2 for a hollower, more bell-like piano.",
+   "Raise FM 2 Depth to 25% for a harder tine.",
+   "Map Ctrl A to the XY pad too (right-click VCF 1 Cutoff &gt; Assign to XY pad) and play brightness with the mouse."
+  ],
+  "arp": null,
+  "macros": {
+   "A": "Tone: brightness and bark",
+   "B": "Motion: tremolo depth",
+   "C": "Space: room",
+   "D": "Grit: tube drive"
+  }
+ },
+ {
+  "num": 7,
+  "name": "Forgeheart Bass",
+  "preset": "07 Forgeheart Bass",
+  "part": "Part 2: Rock, Metal and Prog",
+  "title": "A riff bass that sits under distorted guitars",
+  "goal": "A gritty, tight bass for heavy riffs: the top end is distorted and carved to leave room for guitars, while a clean sine sub in its own lane keeps the low end solid.",
+  "learn": [
+   "Parallel processing: distorted top, clean sub",
+   "The SHAPE module before a filter",
+   "Carving with the voice EQ",
+   "A compressor on the Main bus"
+  ],
+  "steps": [
+   {
+    "lead": "The saw that will be distorted.",
+    "parts": [
+     "INIT. Open OSC 1.",
+     "<b>OSC 1</b>: Wave <b>57%</b>, Tune <b>-12 st</b>, Unison <b>2</b>, Detune <b>8%</b>, Width <b>0%</b>."
+    ],
+    "why": "Two unison voices with Width at 0% thicken the tone but keep it mono. Bass should stay in the centre.",
+    "tip": null
+   },
+   {
+    "lead": "Distort it before the filter.",
+    "parts": [
+     "Click lane 1, slot 3 and choose <b>VCF 1</b> (it moves from lane 1, slot 2).",
+     "Click lane 1, slot 2 and choose <b>SHAPE 1</b>.",
+     "<b>SHAPE 1</b>: Mode <b>Tube</b>, Drive <b>55%</b>, Tone <b>60%</b>, Output <b>-4.0 dB</b>."
+    ],
+    "why": "Distorting before the filter, like a pedal into an amp, means the filter can tame the fizz the drive creates. Output trims the level back so the extra loudness does not fool your ears.",
+    "tip": null
+   },
+   {
+    "lead": "Filter and pick attack.",
+    "parts": [
+     "<b>VCF 1</b>: Cutoff <b>1.60 kHz</b>, Reso <b>20%</b>, Keytrack <b>50%</b>.",
+     "<b>ENV 2</b>: Attack <b>0.5 ms</b>, Decay <b>120 ms</b>, Sustain <b>0%</b>, Release <b>50 ms</b>, Velocity <b>50%</b>.",
+     "Right-click <b>VCF 1 Cutoff</b> &gt; Modulate with &gt; Envelopes &gt; <b>Env 2</b>, then set matrix slot 1 Amount to <b>+18%</b>."
+    ],
+    "why": "A very short filter blip on each note works like a pick attack, so palm-muted eighths stay articulate.",
+    "tip": null
+   },
+   {
+    "lead": "Carve space for the guitars.",
+    "parts": [
+     "Click lane 1, slot 4 and choose <b>EQ 1</b>.",
+     "<b>EQ 1</b>: Low Freq <b>150 Hz</b>, Low <b>-6.0 dB</b>, Mid Freq <b>450 Hz</b>, Mid <b>-4.0 dB</b>, Mid Q <b>1.20</b>, High Freq <b>5.00 kHz</b>, High <b>-3.0 dB</b>."
+    ],
+    "why": "The low shelf hands the deep end to the clean sub. The cut at 450 Hz removes the boxy zone that clashes with rhythm guitars, and the gentle top cut leaves 3 to 5 kHz to the guitars' bite.",
+    "tip": null
+   },
+   {
+    "lead": "A clean sub in its own lane.",
+    "parts": [
+     "Click lane 2, slot 1 and choose <b>OSC 2</b>.",
+     "<b>OSC 2</b>: Tune <b>-12 st</b>, Volume <b>60%</b>.",
+     "<b>Lane 2</b> mixer: Volume <b>-4.0 dB</b>."
+    ],
+    "why": "Lane 2 holds only a pure sine at the bass pitch. Distortion never touches it, so the low end stays tight and in tune however hard lane 1 is driven.",
+    "tip": null
+   },
+   {
+    "lead": "Tight amp envelope and mono legato.",
+    "parts": [
+     "<b>ENV 1</b>: Attack <b>1.0 ms</b>, Decay <b>600 ms</b>, Sustain <b>80%</b>, Release <b>80 ms</b>.",
+     "<b>Voice &amp; Output panel</b>: Voice Mode <b>Legato</b>, Glide <b>30 ms</b>, Glide Mode <b>Legato Only</b>."
+    ],
+    "why": null,
+    "tip": null
+   },
+   {
+    "lead": "Glue it with a compressor.",
+    "parts": [
+     "On the EFFECTS page, click <b>Main</b> slot 1 and choose <b>COMP 1</b>.",
+     "<b>COMP 1</b>: Threshold <b>-20.0 dB</b>, Ratio <b>4.0:1</b>, Attack <b>8.0 ms</b>, Release <b>120 ms</b>, Makeup <b>+3.0 dB</b>."
+    ],
+    "why": "An 8 ms attack lets the pick transient through before the compressor clamps down, then it evens out the sustain so every note of the riff sits at the same level.",
+    "tip": null
+   },
+   {
+    "lead": "Map the controls.",
+    "parts": [
+     "<b>Ctrl A</b> (tone: filter): <b>VCF 1 Cutoff</b> at <b>+35%</b>.",
+     "<b>LFO 1</b>: Wave <b>Sine</b>, Sync <b>On</b>, Division <b>1/8</b>, Mode <b>Retrig</b>.",
+     "Right-click <b>VCF 1 Cutoff</b> &gt; Modulate with &gt; LFOs &gt; <b>LFO 1</b>, then set matrix slot 3 Amount to <b>+20%</b> and its Via to <b>Macro B</b>.",
+     "<b>Ctrl C</b> (space: room): <b>Lane 1 Send Aux 1</b> at <b>+15%</b>.",
+     "<b>REVERB 1</b>: Model <b>Classic</b>, Size <b>35%</b>, Decay <b>1.00 s</b>, Mix <b>100%</b>.",
+     "<b>Ctrl D</b> (grit: drive): <b>SHAPE 1 Drive</b> at <b>+40%</b>."
+    ],
+    "why": null,
+    "tip": null
+   },
+   {
+    "lead": "Set the output level.",
+    "parts": [
+     "<b>Voice &amp; Output panel</b>: Master <b>0.0 dB</b>."
+    ],
+    "why": "Every Recipes preset is level-matched to the factory presets, so set Master (in the Voice &amp; Output panel on the SYNTH page) to this value to hear your version at the same loudness as the finished preset.",
+    "tip": null
+   }
+  ],
+  "grid": [
+   "Lane 1: OSC 1 &gt; SHAPE 1 &gt; VCF 1 &gt; EQ 1",
+   "Lane 2: OSC 2"
+  ],
+  "play": "With Tune at -12, the E2 key sounds the low E of a bass guitar (E1), so play riffs from E2 upward. For drop D or drop C, play the lower keys rather than retuning the patch, so the sub follows.",
+  "further": [
+   "Change SHAPE 1 Mode to Hard Clip for a more aggressive, fuzz-like bass.",
+   "Raise lane 2 to 0 dB for modern metal, where the sub carries the weight.",
+   "Set EQ 1 Mid Freq to 1.2 kHz and Mid to +3 dB for a growl that cuts through dense mixes."
+  ],
+  "arp": null,
+  "macros": {
+   "A": "Tone: filter",
+   "B": "Motion: eighth-note filter wobble",
+   "C": "Space: room",
+   "D": "Grit: drive"
+  }
+ },
+ {
+  "num": 8,
+  "name": "Tearing Sky Lead",
+  "preset": "08 Tearing Sky Lead",
+  "part": "Part 2: Rock, Metal and Prog",
+  "title": "Hard sync, whammy bends and delayed vibrato",
+  "goal": "A screaming hard-sync lead in the classic prog tradition: each note tears open and settles, bends go a whole octave like a whammy bar, and vibrato blooms on held notes.",
+  "learn": [
+   "The Sync wave FX and its envelope sweep",
+   "Legato glide for guitar-like slides",
+   "Pitch-bend range",
+   "A rhythmic sync sweep on a macro via a synced LFO",
+   "Ping-pong delay"
+  ],
+  "steps": [
+   {
+    "lead": "A synced saw.",
+    "parts": [
+     "INIT. Open OSC 1.",
+     "<b>OSC 1</b>: Wave <b>57%</b>, FX 1 <b>Sync</b>, FX 1 Amt <b>35%</b>."
+    ],
+    "why": "Hard sync restarts the waveform faster than the note, which adds a strong, vocal formant that moves when the amount changes. The pitch stays put; only the tone changes.",
+    "tip": null
+   },
+   {
+    "lead": "Make each note tear open.",
+    "parts": [
+     "<b>ENV 3</b>: Attack <b>1.0 ms</b>, Decay <b>600 ms</b>, Sustain <b>20%</b>, Release <b>300 ms</b>, Velocity <b>40%</b>.",
+     "Right-click <b>OSC 1 FX 1 Amt</b> &gt; Modulate with &gt; Envelopes &gt; <b>Env 3</b>, then set matrix slot 1 Amount to <b>+40%</b>."
+    ],
+    "why": "ENV 3 pushes the sync amount up at the start of every note and lets it fall back: the \"neeyow\" of a sync lead.",
+    "tip": null
+   },
+   {
+    "lead": "A second saw for body.",
+    "parts": [
+     "Click lane 1, slot 3 and choose <b>VCF 1</b> (it moves from lane 1, slot 2).",
+     "Click lane 1, slot 2 and choose <b>OSC 2</b>.",
+     "<b>OSC 2</b>: Wave <b>57%</b>, Fine <b>+8 ct</b>, Volume <b>45%</b>."
+    ],
+    "why": null,
+    "tip": null
+   },
+   {
+    "lead": "Filter with a little drive.",
+    "parts": [
+     "<b>VCF 1</b>: Cutoff <b>3.50 kHz</b>, Reso <b>15%</b>, Drive <b>25%</b>, Keytrack <b>50%</b>."
+    ],
+    "why": null,
+    "tip": null
+   },
+   {
+    "lead": "Lead envelope and guitar-style playing.",
+    "parts": [
+     "<b>ENV 1</b>: Attack <b>3.0 ms</b>, Decay <b>500 ms</b>, Sustain <b>85%</b>, Release <b>250 ms</b>.",
+     "<b>Voice &amp; Output panel</b>: Voice Mode <b>Legato</b>, Glide <b>50 ms</b>, Glide Mode <b>Legato Only</b>, Bend + <b>+12 st</b>, Bend - <b>+12 st</b>."
+    ],
+    "why": "Bend +/- at 12 semitones turns the pitch wheel into a whammy bar: a full octave either way.",
+    "tip": null
+   },
+   {
+    "lead": "Delayed vibrato on the mod wheel.",
+    "parts": [
+     "<b>LFO 1</b>: Wave <b>Sine</b>, Rate <b>5.60 Hz</b>, Delay <b>250 ms</b>, Fade In <b>600 ms</b>.",
+     "Add these routings (right-click each target, Modulate with, then set the Amount in the MATRIX): <b>LFO 1</b> to <b>OSC 1 Tune</b> at <b>+0.5%</b> via <b>Mod Wheel</b>; <b>LFO 1</b> to <b>OSC 2 Tune</b> at <b>+0.5%</b> via <b>Mod Wheel</b>."
+    ],
+    "why": null,
+    "tip": null
+   },
+   {
+    "lead": "Delay and reverb.",
+    "parts": [
+     "<b>DELAY 1</b>: Mode <b>Ping Pong</b>, Sync <b>On</b>, Time L <b>1/8.</b>, Time R <b>1/4</b>, Feedback <b>35%</b>, High Cut <b>5.00 kHz</b>, Mix <b>100%</b>.",
+     "<b>REVERB 1</b>: Model <b>Classic</b>, Size <b>60%</b>, Decay <b>2.50 s</b>, Mix <b>100%</b>.",
+     "<b>Lane 1</b> mixer: Aux 1 <b>15%</b>, Aux 2 <b>25%</b>."
+    ],
+    "why": null,
+    "tip": null
+   },
+   {
+    "lead": "Map the controls.",
+    "parts": [
+     "<b>Ctrl A</b> (tone: filter): <b>VCF 1 Cutoff</b> at <b>+30%</b>.",
+     "<b>LFO 2</b>: Wave <b>Triangle</b>, Sync <b>On</b>, Division <b>1/16</b>.",
+     "Right-click <b>OSC 1 FX 1 Amt</b> &gt; Modulate with &gt; LFOs &gt; <b>LFO 2</b>, then set matrix slot 5 Amount to <b>+30%</b> and its Via to <b>Macro B</b>.",
+     "<b>Ctrl C</b> (space: delay and reverb): <b>Lane 1 Send Aux 1</b> at <b>+20%</b>; <b>Lane 1 Send Aux 2</b> at <b>+20%</b>.",
+     "<b>Ctrl D</b> (grit: filter drive): <b>VCF 1 Drive</b> at <b>+45%</b>."
+    ],
+    "why": null,
+    "tip": null
+   },
+   {
+    "lead": "Set the output level.",
+    "parts": [
+     "<b>Voice &amp; Output panel</b>: Master <b>-4.5 dB</b>."
+    ],
+    "why": "Every Recipes preset is level-matched to the factory presets, so set Master (in the Voice &amp; Output panel on the SYNTH page) to this value to hear your version at the same loudness as the finished preset.",
+    "tip": null
+   }
+  ],
+  "grid": [
+   "Lane 1: OSC 1 &gt; OSC 2 &gt; VCF 1"
+  ],
+  "play": "Play it like a guitar solo: overlap notes to slide, bend up to target notes, push the mod wheel on long notes.",
+  "further": [
+   "Set OSC 1 FX 2 to Squash at 30% for a fatter, compressed edge.",
+   "Raise ENV 3 Decay to 2 s for a slow, sweeping sync on every note.",
+   "Turn Ctrl B up while holding a chord for a gated, rhythmic tear."
+  ],
+  "arp": null,
+  "macros": {
+   "A": "Tone: filter",
+   "B": "Motion: sixteenth-note sync sweep",
+   "C": "Space: delay and reverb",
+   "D": "Grit: filter drive"
+  }
+ },
+ {
+  "num": 9,
+  "name": "Dreadnought Lead",
+  "preset": "09 Dreadnought Lead",
+  "part": "Part 2: Rock, Metal and Prog",
+  "title": "A double-tracked metal lead with a whammy macro",
+  "goal": "A huge, aggressive lead for metal solos: two complete chains, one per side, play the part twice like a double-tracked guitar, and Ctrl B dives everything an octave like a whammy bar.",
+  "learn": [
+   "Building two full chains for stereo double-tracking",
+   "Hard Clip into the Bite filter",
+   "An octave-down layer",
+   "A macro as a whammy bar"
+  ],
+  "steps": [
+   {
+    "lead": "Left chain: two saws an octave apart.",
+    "parts": [
+     "INIT. Open OSC 1.",
+     "<b>OSC 1</b>: Wave <b>57%</b>.",
+     "Right-click lane 1, slot 2 and choose <b>OSC 2</b> (VCF 1 leaves the grid).",
+     "<b>OSC 2</b>: Wave <b>57%</b>, Tune <b>-12 st</b>, Volume <b>50%</b>."
+    ],
+    "why": null,
+    "tip": null
+   },
+   {
+    "lead": "Left chain: clip and filter.",
+    "parts": [
+     "Click lane 1, slot 3 and choose <b>SHAPE 1</b>.",
+     "<b>SHAPE 1</b>: Mode <b>Hard Clip</b>, Drive <b>50%</b>, Tone <b>55%</b>, Output <b>-6.0 dB</b>.",
+     "Click lane 1, slot 4 and choose <b>VCF 1</b>.",
+     "<b>VCF 1</b>: Model <b>Bite</b>, Cutoff <b>2.80 kHz</b>, Reso <b>30%</b>, Keytrack <b>40%</b>.",
+     "<b>Lane 1</b> mixer: Pan <b>70 L</b>."
+    ],
+    "why": "Hard Clip squares off the waveform like a high-gain amp. The Bite filter is built to be driven: it adds its own snarl and resonance.",
+    "tip": null
+   },
+   {
+    "lead": "Right chain: the same part played again, slightly different.",
+    "parts": [
+     "Click lane 2, slot 1 and choose <b>OSC 3</b>.",
+     "<b>OSC 3</b>: Wave <b>57%</b>, Fine <b>-9 ct</b>.",
+     "Click lane 2, slot 2 and choose <b>OSC 4</b>.",
+     "<b>OSC 4</b>: Wave <b>57%</b>, Tune <b>-12 st</b>, Fine <b>+6 ct</b>, Volume <b>50%</b>.",
+     "Click lane 2, slot 3 and choose <b>SHAPE 2</b>.",
+     "<b>SHAPE 2</b>: Mode <b>Hard Clip</b>, Drive <b>50%</b>, Tone <b>55%</b>, Output <b>-6.0 dB</b>.",
+     "Click lane 2, slot 4 and choose <b>VCF 2</b>.",
+     "<b>VCF 2</b>: Model <b>Bite</b>, Cutoff <b>2.80 kHz</b>, Reso <b>30%</b>, Keytrack <b>40%</b>.",
+     "<b>Lane 2</b> mixer: Pan <b>70 R</b>."
+    ],
+    "why": "Guitarists record a lead twice and pan the takes apart. A few cents of difference between the two chains does the same here: the sides never quite match, so the sound is wide and alive rather than one copy in the middle.",
+    "tip": null
+   },
+   {
+    "lead": "Lead envelope, legato and whammy range.",
+    "parts": [
+     "<b>ENV 1</b>: Attack <b>2.0 ms</b>, Decay <b>400 ms</b>, Sustain <b>90%</b>, Release <b>200 ms</b>.",
+     "<b>Voice &amp; Output panel</b>: Voice Mode <b>Legato</b>, Glide <b>40 ms</b>, Glide Mode <b>Legato Only</b>, Bend + <b>+12 st</b>, Bend - <b>+12 st</b>."
+    ],
+    "why": null,
+    "tip": null
+   },
+   {
+    "lead": "Vibrato on all four oscillators.",
+    "parts": [
+     "<b>LFO 1</b>: Wave <b>Sine</b>, Rate <b>5.80 Hz</b>, Delay <b>200 ms</b>, Fade In <b>500 ms</b>.",
+     "Add these routings (right-click each target, Modulate with, then set the Amount in the MATRIX): <b>LFO 1</b> to <b>OSC 1 Tune</b> at <b>+0.5%</b> via <b>Mod Wheel</b>; <b>LFO 1</b> to <b>OSC 2 Tune</b> at <b>+0.5%</b> via <b>Mod Wheel</b>; <b>LFO 1</b> to <b>OSC 3 Tune</b> at <b>+0.5%</b> via <b>Mod Wheel</b>; <b>LFO 1</b> to <b>OSC 4 Tune</b> at <b>+0.5%</b> via <b>Mod Wheel</b>."
+    ],
+    "why": null,
+    "tip": null
+   },
+   {
+    "lead": "Delay and a short room.",
+    "parts": [
+     "<b>DELAY 1</b>: Mode <b>Ping Pong</b>, Sync <b>On</b>, Time L <b>1/4</b>, Time R <b>1/4</b>, Feedback <b>30%</b>, High Cut <b>4.00 kHz</b>, Mix <b>100%</b>.",
+     "<b>REVERB 1</b>: Model <b>Classic</b>, Size <b>45%</b>, Decay <b>1.60 s</b>, Mix <b>100%</b>.",
+     "<b>Lane 1</b> mixer: Aux 1 <b>12%</b>, Aux 2 <b>20%</b>.",
+     "<b>Lane 2</b> mixer: Aux 1 <b>12%</b>, Aux 2 <b>20%</b>."
+    ],
+    "why": null,
+    "tip": null
+   },
+   {
+    "lead": "Map the controls, including a whammy bar.",
+    "parts": [
+     "<b>Ctrl A</b> (tone: filters): <b>VCF 1 Cutoff</b> at <b>+25%</b>; <b>VCF 2 Cutoff</b> at <b>+25%</b>.",
+     "<b>Ctrl B</b> (motion: whammy dive, one octave): <b>OSC 1 Tune</b> at <b>-12.5%</b>; <b>OSC 2 Tune</b> at <b>-12.5%</b>; <b>OSC 3 Tune</b> at <b>-12.5%</b>; <b>OSC 4 Tune</b> at <b>-12.5%</b>.",
+     "<b>Ctrl C</b> (space: delay and room): <b>Lane 1 Send Aux 2</b> at <b>+20%</b>; <b>Lane 2 Send Aux 2</b> at <b>+20%</b>.",
+     "<b>Ctrl D</b> (grit: gain): <b>SHAPE 1 Drive</b> at <b>+35%</b>; <b>SHAPE 2 Drive</b> at <b>+35%</b>."
+    ],
+    "why": "-12.5% of the 96-semitone Tune range is exactly 12 semitones, so Ctrl B at full dives every oscillator an octave. Map Ctrl B to an expression pedal or a fader with REAPER's parameter learn and it plays like a whammy bar.",
+    "tip": null
+   },
+   {
+    "lead": "Set the output level.",
+    "parts": [
+     "<b>Voice &amp; Output panel</b>: Master <b>-15.5 dB</b>."
+    ],
+    "why": "Every Recipes preset is level-matched to the factory presets, so set Master (in the Voice &amp; Output panel on the SYNTH page) to this value to hear your version at the same loudness as the finished preset.",
+    "tip": null
+   }
+  ],
+  "grid": [
+   "Lane 1: OSC 1 &gt; OSC 2 &gt; SHAPE 1 &gt; VCF 1",
+   "Lane 2: OSC 3 &gt; OSC 4 &gt; SHAPE 2 &gt; VCF 2"
+  ],
+  "play": "Play fast runs and long bent notes in the upper middle of the keyboard. Sweep Ctrl B quickly for dive bombs.",
+  "further": [
+   "Set both filters to Sallen-Key for a nastier, more resonant scream.",
+   "Change both OSC 2 and OSC 4 to Tune +12 for an octave-up \"harmonizer\" layer.",
+   "Lower the pans to 30% for a narrower, more focused lead that leaves room for rhythm guitars."
+  ],
+  "arp": null,
+  "macros": {
+   "A": "Tone: filters",
+   "B": "Motion: whammy dive, one octave",
+   "C": "Space: delay and room",
+   "D": "Grit: gain"
+  }
+ },
+ {
+  "num": 10,
+  "name": "Djinn Growl",
+  "preset": "10 Djinn Growl",
+  "part": "Part 2: Rock, Metal and Prog",
+  "title": "FM growl bass with a synced wobble",
+  "goal": "A snarling FM bass for djent and modern prog: a sub-octave modulator and feedback make the growl, a formant filter makes it talk, and a tempo-synced LFO makes it move.",
+  "learn": [
+   "FM ratios below 1 and Feedback",
+   "The Formant filter",
+   "A tempo-synced LFO",
+   "An LFO amount on a macro"
+  ],
+  "steps": [
+   {
+    "lead": "An FM growl source.",
+    "parts": [
+     "INIT.",
+     "Right-click lane 1, slot 1 and choose <b>FM 1</b> (OSC 1 leaves the grid).",
+     "<b>FM 1</b>: Tune <b>-12 st</b>, Ratio <b>0.50x</b>, Depth <b>55%</b>, Feedback <b>40%</b>."
+    ],
+    "why": "A modulator at half the carrier frequency adds a sub-octave growl. Feedback lets the modulator modulate itself, turning its sine towards a saw, which roughens the tone.",
+    "tip": null
+   },
+   {
+    "lead": "Make it talk.",
+    "parts": [
+     "<b>VCF 1</b>: Model <b>Formant</b>, Cutoff <b>900 Hz</b>, Reso <b>50%</b>, Keytrack <b>0%</b>."
+    ],
+    "why": "The Formant filter imitates the resonances of a vocal tract: moving its cutoff moves through the vowels.",
+    "tip": null
+   },
+   {
+    "lead": "Thicken with a tube stage.",
+    "parts": [
+     "Click lane 1, slot 3 and choose <b>SHAPE 1</b>.",
+     "<b>SHAPE 1</b>: Mode <b>Tube</b>, Drive <b>60%</b>, Output <b>-3.0 dB</b>."
+    ],
+    "why": null,
+    "tip": null
+   },
+   {
+    "lead": "A clean sub underneath.",
+    "parts": [
+     "Click lane 2, slot 1 and choose <b>OSC 1</b>.",
+     "<b>OSC 1</b>: Tune <b>-12 st</b>, Volume <b>55%</b>.",
+     "<b>Lane 2</b> mixer: Volume <b>-8.0 dB</b>."
+    ],
+    "why": "INIT's OSC 1 left the grid when FM 1 replaced it, so it is free to use here: a pure sine an octave down in lane 2, untouched by the growl and mixed 8 dB under it so it supports rather than masks the snarl.",
+    "tip": null
+   },
+   {
+    "lead": "A synced wobble.",
+    "parts": [
+     "<b>LFO 1</b>: Wave <b>Sine</b>, Sync <b>On</b>, Division <b>1/8</b>, Mode <b>Retrig</b>, Amount <b>40%</b>.",
+     "Add these routings (right-click each target, Modulate with, then set the Amount in the MATRIX): <b>LFO 1</b> to <b>FM 1 Depth</b> at <b>+25%</b>; <b>LFO 1</b> to <b>VCF 1 Cutoff</b> at <b>+20%</b>."
+    ],
+    "why": "Sync locks the LFO to the host tempo at eighth notes, and Retrig restarts it on each note so the wobble lands on the beat. LFO Amount scales everything the LFO does; it starts at 40% so Ctrl B can push it further.",
+    "tip": null
+   },
+   {
+    "lead": "Envelope and voice.",
+    "parts": [
+     "<b>ENV 1</b>: Attack <b>1.0 ms</b>, Decay <b>400 ms</b>, Sustain <b>90%</b>, Release <b>100 ms</b>.",
+     "<b>Voice &amp; Output panel</b>: Voice Mode <b>Legato</b>, Glide <b>50 ms</b>, Glide Mode <b>Legato Only</b>."
+    ],
+    "why": null,
+    "tip": null
+   },
+   {
+    "lead": "Keep it even.",
+    "parts": [
+     "On the EFFECTS page, click <b>Main</b> slot 1 and choose <b>COMP 1</b>.",
+     "<b>COMP 1</b>: Threshold <b>-18.0 dB</b>, Ratio <b>5.0:1</b>, Attack <b>5.0 ms</b>, Release <b>100 ms</b>, Makeup <b>+2.0 dB</b>."
+    ],
+    "why": null,
+    "tip": null
+   },
+   {
+    "lead": "Map the controls.",
+    "parts": [
+     "<b>Ctrl A</b> (tone: vowel): <b>VCF 1 Cutoff</b> at <b>+30%</b>.",
+     "<b>Ctrl B</b> (motion: wobble depth): <b>LFO 1 Amount</b> at <b>+60%</b>.",
+     "<b>REVERB 1</b>: Model <b>Classic</b>, Size <b>30%</b>, Decay <b>900 ms</b>, Mix <b>100%</b>.",
+     "<b>Ctrl C</b> (space: room): <b>Lane 1 Send Aux 1</b> at <b>+15%</b>.",
+     "<b>Ctrl D</b> (grit: growl): <b>FM 1 Feedback</b> at <b>+40%</b>; <b>SHAPE 1 Drive</b> at <b>+30%</b>."
+    ],
+    "why": null,
+    "tip": null
+   },
+   {
+    "lead": "Set the output level.",
+    "parts": [
+     "<b>Voice &amp; Output panel</b>: Master <b>-2.5 dB</b>."
+    ],
+    "why": "Every Recipes preset is level-matched to the factory presets, so set Master (in the Voice &amp; Output panel on the SYNTH page) to this value to hear your version at the same loudness as the finished preset.",
+    "tip": null
+   }
+  ],
+  "grid": [
+   "Lane 1: FM 1 &gt; VCF 1 &gt; SHAPE 1",
+   "Lane 2: OSC 1"
+  ],
+  "play": "Play notes on the beat between A2 and A3 (they sound an octave lower) and ride Ctrl B. Change the tempo in REAPER and the wobble follows.",
+  "further": [
+   "Set LFO 1 Division to 1/8T for triplet wobbles, or 1/16 for a fast stutter.",
+   "Change FM 1 Ratio to 1.5 for a nasal, metallic growl.",
+   "Swap the LFO for MAP 1 in Step Seq mode to program a different vowel on every step."
+  ],
+  "arp": null,
+  "macros": {
+   "A": "Tone: vowel",
+   "B": "Motion: wobble depth",
+   "C": "Space: room",
+   "D": "Grit: growl"
+  }
+ },
+ {
+  "num": 11,
+  "name": "Seven Gates Sequence",
+  "preset": "11 Seven Gates Sequence",
+  "part": "Part 2: Rock, Metal and Prog",
+  "title": "Polymeter: a 7-step filter sequence against a 5-step arp",
+  "goal": "A hypnotic prog sequence that never repeats the same way twice in a bar: a five-step arpeggio with its own transpositions plays against a seven-step filter pattern.",
+  "learn": [
+   "The mapper in Step Seq mode",
+   "The arpeggiator with per-step transposition and velocity",
+   "Velocity accents from the arp",
+   "Polymeter: patterns of different lengths"
+  ],
+  "steps": [
+   {
+    "lead": "Two oscillators into a Diode filter.",
+    "parts": [
+     "INIT. Open OSC 1.",
+     "<b>OSC 1</b>: Wave <b>57%</b>.",
+     "Click lane 1, slot 3 and choose <b>VCF 1</b> (it moves from lane 1, slot 2).",
+     "Click lane 1, slot 2 and choose <b>OSC 2</b>.",
+     "<b>OSC 2</b>: Wave <b>100%</b>, Tune <b>+12 st</b>, Volume <b>35%</b>.",
+     "<b>VCF 1</b>: Model <b>Diode</b>, Cutoff <b>450 Hz</b>, Reso <b>55%</b>, Keytrack <b>60%</b>."
+    ],
+    "why": null,
+    "tip": null
+   },
+   {
+    "lead": "A short, plucky envelope.",
+    "parts": [
+     "<b>ENV 1</b>: Attack <b>1.0 ms</b>, Decay <b>250 ms</b>, Sustain <b>30%</b>, Release <b>100 ms</b>."
+    ],
+    "why": null,
+    "tip": null
+   },
+   {
+    "lead": "Draw a seven-step filter pattern.",
+    "parts": [
+     "Open <b>MAP 1</b> in the modulation rack.",
+     "<b>MAP 1</b>: Mode <b>Step Seq</b>, Steps <b>7</b>, Division <b>1/16</b>, Smooth <b>10%</b>.",
+     "Draw the seven bars with the mouse at roughly: full, quarter, just over half, zero, high, almost zero, just under half (the bars run from -1 at the bottom to +1 at the top; these all sit in the upper half).",
+     "Right-click <b>VCF 1 Cutoff</b> &gt; Modulate with &gt; Mappers &gt; <b>Map 1</b>, then set matrix slot 1 Amount to <b>+35%</b>."
+    ],
+    "why": "In Step Seq mode the bars play one after another at the Division. Smooth at 10% rounds the jumps slightly so it squelches rather than clicks.",
+    "tip": null
+   },
+   {
+    "lead": "Turn on the arpeggiator.",
+    "parts": [
+     "Open the ARP page.",
+     "<b>ARP page</b>: press <b>ARP ON</b>, Order <b>Up</b>, Octaves <b>1</b>, Rate <b>1/16</b>, Steps <b>5</b>, Gate <b>60%</b>.",
+     "Set the five steps as in the table: transpositions in semitones, velocity and gate for each."
+    ],
+    "why": "With one key held, the arp plays that note five steps at a time, shifted by each step's transposition. Five arp steps against seven filter steps realign only every 35 sixteenths, so the line keeps changing shape.",
+    "tip": null
+   },
+   {
+    "lead": "Let the arp's velocities accent the filter.",
+    "parts": [
+     "Right-click <b>VCF 1 Cutoff</b> &gt; Modulate with &gt; Performance &gt; <b>Velocity</b>, then set matrix slot 2 Amount to <b>+20%</b>."
+    ],
+    "why": null,
+    "tip": null
+   },
+   {
+    "lead": "Dotted-eighth echoes.",
+    "parts": [
+     "<b>DELAY 1</b>: Mode <b>Stereo</b>, Sync <b>On</b>, Time L <b>1/8.</b>, Time R <b>1/4.</b>, Feedback <b>40%</b>, High Cut <b>5.00 kHz</b>, Mix <b>100%</b>.",
+     "<b>Lane 1</b> mixer: Aux 2 <b>25%</b>."
+    ],
+    "why": null,
+    "tip": null
+   },
+   {
+    "lead": "Map the controls.",
+    "parts": [
+     "<b>Ctrl A</b> (tone: filter): <b>VCF 1 Cutoff</b> at <b>+25%</b>.",
+     "<b>Ctrl B</b> (motion: calmer pattern as you turn it up): <b>MAP 1 Amount</b> at <b>-50%</b>.",
+     "<b>Ctrl C</b> (space: echoes): <b>Lane 1 Send Aux 2</b> at <b>+30%</b>.",
+     "<b>Ctrl D</b> (grit: filter drive): <b>VCF 1 Drive</b> at <b>+50%</b>."
+    ],
+    "why": null,
+    "tip": null
+   },
+   {
+    "lead": "Set the output level.",
+    "parts": [
+     "<b>Voice &amp; Output panel</b>: Master <b>+0.5 dB</b>."
+    ],
+    "why": "Every Recipes preset is level-matched to the factory presets, so set Master (in the Voice &amp; Output panel on the SYNTH page) to this value to hear your version at the same loudness as the finished preset.",
+    "tip": null
+   }
+  ],
+  "grid": [
+   "Lane 1: OSC 1 &gt; OSC 2 &gt; VCF 1"
+  ],
+  "play": "Hold a single note and let it run, then change the note on the downbeat of each bar. Set the session tempo between 100 and 140 BPM.",
+  "further": [
+   "Change the arp Order to As Played and hold a two-note fifth for a wider pattern.",
+   "Set MAP 1 Steps to 5 to lock the filter to the arp (no more polymeter), then try 3, 6 and 9.",
+   "Set the arp Rate to 1/16T for a triplet feel."
+  ],
+  "arp": [
+   [
+    1,
+    true,
+    "0 st",
+    "100%",
+    "60%"
+   ],
+   [
+    2,
+    true,
+    "+12 st",
+    "55%",
+    "40%"
+   ],
+   [
+    3,
+    true,
+    "0 st",
+    "75%",
+    "50%"
+   ],
+   [
+    4,
+    true,
+    "+7 st",
+    "60%",
+    "50%"
+   ],
+   [
+    5,
+    true,
+    "-5 st",
+    "85%",
+    "70%"
+   ]
+  ],
+  "macros": {
+   "A": "Tone: filter",
+   "B": "Motion: calmer pattern as you turn it up",
+   "C": "Space: echoes",
+   "D": "Grit: filter drive"
+  }
+ },
+ {
+  "num": 12,
+  "name": "Wah Wraith",
+  "preset": "12 Wah Wraith",
+  "part": "Part 2: Rock, Metal and Prog",
+  "title": "A wah pedal on the mod wheel, and an auto-wah",
+  "goal": "A fuzz-and-wah lead every guitarist will recognise: a resonant band-pass sweeping like a wah pedal under the mod wheel, into a fuzz, with an optional tempo-synced auto-wah.",
+  "learn": [
+   "A band-pass filter as a wah",
+   "The mod wheel as an expression pedal",
+   "Order of effects: wah into fuzz",
+   "Aftertouch as a second hand"
+  ],
+  "steps": [
+   {
+    "lead": "Two oscillators, saw and square.",
+    "parts": [
+     "INIT.",
+     "<b>OSC 1</b>: Wave <b>57%</b>.",
+     "Click lane 1, slot 3 and choose <b>VCF 1</b> (it moves from lane 1, slot 2).",
+     "Click lane 1, slot 2 and choose <b>OSC 2</b>.",
+     "<b>OSC 2</b>: Wave <b>100%</b>, Fine <b>+6 ct</b>, Volume <b>50%</b>."
+    ],
+    "why": null,
+    "tip": null
+   },
+   {
+    "lead": "The wah: a resonant band-pass with no keytracking.",
+    "parts": [
+     "<b>VCF 1</b>: Model <b>SVF</b>, Response <b>BP 12</b>, Cutoff <b>450 Hz</b>, Reso <b>70%</b>, Keytrack <b>0%</b>."
+    ],
+    "why": "A wah pedal is a peaky band-pass filter swept between about 400 Hz and 2 kHz. Keytrack at 0% keeps the pedal position independent of the note, like the real thing.",
+    "tip": null
+   },
+   {
+    "lead": "The pedal: mod wheel to cutoff, aftertouch for an extra push.",
+    "parts": [
+     "Add these routings (right-click each target, Modulate with, then set the Amount in the MATRIX): <b>Mod Wheel</b> to <b>VCF 1 Cutoff</b> at <b>+25%</b>; <b>Aftertouch</b> to <b>VCF 1 Cutoff</b> at <b>+12%</b>."
+    ],
+    "why": "Mod wheel at 0 is the heel-down \"wuh\", full is the toe-down \"wah\". With +25% the sweep runs from 450 Hz to about 3.4 kHz. Pressing into the keys pushes it a little further if your keyboard sends aftertouch.",
+    "tip": null
+   },
+   {
+    "lead": "Fuzz after the wah.",
+    "parts": [
+     "Click lane 1, slot 4 and choose <b>SHAPE 1</b>.",
+     "<b>SHAPE 1</b>: Mode <b>Asym Fold</b>, Drive <b>40%</b>, Tone <b>60%</b>, Output <b>-3.0 dB</b>."
+    ],
+    "why": "Order matters. Wah into fuzz, as most guitarists wire it, makes the fuzz react to the swept band, which gives the vocal, squawky character. Put the SHAPE above the filter and the wah would only colour a fixed fuzz.",
+    "tip": null
+   },
+   {
+    "lead": "Lead envelope, legato and bends.",
+    "parts": [
+     "<b>ENV 1</b>: Attack <b>3.0 ms</b>, Decay <b>500 ms</b>, Sustain <b>85%</b>, Release <b>200 ms</b>.",
+     "<b>Voice &amp; Output panel</b>: Voice Mode <b>Legato</b>, Glide <b>30 ms</b>, Glide Mode <b>Legato Only</b>, Bend + <b>+2 st</b>, Bend - <b>+2 st</b>."
+    ],
+    "why": null,
+    "tip": null
+   },
+   {
+    "lead": "Space.",
+    "parts": [
+     "<b>DELAY 1</b>: Mode <b>Stereo</b>, Sync <b>On</b>, Time L <b>1/8</b>, Time R <b>1/4</b>, Feedback <b>30%</b>, Mix <b>100%</b>.",
+     "<b>REVERB 1</b>: Model <b>Classic</b>, Size <b>40%</b>, Decay <b>1.40 s</b>, Mix <b>100%</b>.",
+     "<b>Lane 1</b> mixer: Aux 1 <b>10%</b>, Aux 2 <b>15%</b>."
+    ],
+    "why": null,
+    "tip": null
+   },
+   {
+    "lead": "Map the controls, including an auto-wah.",
+    "parts": [
+     "<b>Ctrl A</b> (tone: pedal position): <b>VCF 1 Cutoff</b> at <b>+20%</b>.",
+     "<b>LFO 1</b>: Wave <b>Triangle</b>, Sync <b>On</b>, Division <b>1/8</b>, Mode <b>Retrig</b>.",
+     "Right-click <b>VCF 1 Cutoff</b> &gt; Modulate with &gt; LFOs &gt; <b>LFO 1</b>, then set matrix slot 4 Amount to <b>+22%</b> and its Via to <b>Macro B</b>.",
+     "<b>Ctrl C</b> (space: delay and room): <b>Lane 1 Send Aux 2</b> at <b>+25%</b>.",
+     "<b>Ctrl D</b> (grit: fuzz): <b>SHAPE 1 Drive</b> at <b>+40%</b>."
+    ],
+    "why": null,
+    "tip": null
+   },
+   {
+    "lead": "Set the output level.",
+    "parts": [
+     "<b>Voice &amp; Output panel</b>: Master <b>-5.5 dB</b>."
+    ],
+    "why": "Every Recipes preset is level-matched to the factory presets, so set Master (in the Voice &amp; Output panel on the SYNTH page) to this value to hear your version at the same loudness as the finished preset.",
+    "tip": null
+   }
+  ],
+  "grid": [
+   "Lane 1: OSC 1 &gt; OSC 2 &gt; VCF 1 &gt; SHAPE 1"
+  ],
+  "play": "Play a pentatonic lick and rock the mod wheel in time like a pedal. Leave the wheel half-way for the classic \"cocked wah\" tone.",
+  "further": [
+   "Change VCF 1 Model to Formant for a talk-box voice, and sweep it with the wheel.",
+   "Route Env 2 (A 0.01 s, D 0.3 s, S 0) to the cutoff instead of the wheel for an envelope-follower funk wah.",
+   "Raise VCF 1 Reso to 85% for a narrower, wilder sweep."
+  ],
+  "arp": null,
+  "macros": {
+   "A": "Tone: pedal position",
+   "B": "Motion: eighth-note auto-wah",
+   "C": "Space: delay and room",
+   "D": "Grit: fuzz"
+  }
+ },
+ {
+  "num": 13,
+  "name": "Rampart Pad",
+  "preset": "13 Rampart Pad",
+  "part": "Part 2: Rock, Metal and Prog",
+  "title": "A pad that leaves room for guitars",
+  "goal": "A wide, slowly moving pad designed to sit behind loud guitars: it gives up the low end and the guitars' presence range, lives at the sides of the stereo field, and moves just enough to stay alive.",
+  "learn": [
+   "Mixing with filters: high-pass to stay out of the bass",
+   "Cutting the guitars' presence range on the Main bus",
+   "Two filters in series",
+   "Slow random movement with Free LFOs",
+   "A phaser"
+  ],
+  "steps": [
+   {
+    "lead": "A wide supersaw and a soft octave layer.",
+    "parts": [
+     "INIT.",
+     "<b>OSC 1</b>: Wave <b>57%</b>, Unison <b>7</b>, Detune <b>25%</b>, Width <b>100%</b>.",
+     "Right-click lane 1, slot 2 and choose <b>OSC 2</b> (VCF 1 leaves the grid).",
+     "<b>OSC 2</b>: Table <b>Sine Stack</b>, Wave <b>30%</b>, Tune <b>+12 st</b>, Volume <b>40%</b>."
+    ],
+    "why": null,
+    "tip": null
+   },
+   {
+    "lead": "High-pass first: give the bass and guitars their low end.",
+    "parts": [
+     "Click lane 1, slot 3 and choose <b>VCF 1</b>.",
+     "<b>VCF 1</b>: Model <b>SVF</b>, Response <b>HP 12</b>, Cutoff <b>220 Hz</b>, Reso <b>10%</b>, Keytrack <b>0%</b>."
+    ],
+    "why": null,
+    "tip": null
+   },
+   {
+    "lead": "Then a gentle low-pass.",
+    "parts": [
+     "Click lane 1, slot 4 and choose <b>VCF 2</b>.",
+     "<b>VCF 2</b>: Model <b>Ladder</b>, Response <b>LP 24</b>, Cutoff <b>3.00 kHz</b>, Reso <b>15%</b>, Keytrack <b>30%</b>."
+    ],
+    "why": "Two filters in series give you a band: everything below 220 Hz and above about 3 kHz is softened, which is exactly where kick, bass and guitar bite live.",
+    "tip": null
+   },
+   {
+    "lead": "A slow pad envelope.",
+    "parts": [
+     "<b>ENV 1</b>: Attack <b>1.20 s</b>, Decay <b>2.00 s</b>, Sustain <b>90%</b>, Release <b>2.50 s</b>."
+    ],
+    "why": null,
+    "tip": null
+   },
+   {
+    "lead": "Make it breathe.",
+    "parts": [
+     "<b>LFO 1</b>: Wave <b>Triangle</b>, Rate <b>0.15 Hz</b>, Mode <b>Free</b>.",
+     "<b>LFO 2</b>: Wave <b>Smooth Rnd</b>, Rate <b>0.30 Hz</b>, Mode <b>Free</b>.",
+     "Add these routings (right-click each target, Modulate with, then set the Amount in the MATRIX): <b>LFO 1</b> to <b>VCF 2 Cutoff</b> at <b>+12%</b>; <b>LFO 2</b> to <b>OSC 2 Pan</b> at <b>+40%</b>."
+    ],
+    "why": "Free LFOs run independently for every voice, so each note of a chord moves on its own. Smooth Rnd wanders without a pattern, so the octave layer drifts around the stereo field.",
+    "tip": null
+   },
+   {
+    "lead": "Cut a pocket for the guitars, then phase it.",
+    "parts": [
+     "On the EFFECTS page, click <b>Main</b> slot 1 and choose <b>FX EQ 1</b>.",
+     "<b>FX EQ 1</b>: Mid 1 Freq <b>2.50 kHz</b>, Mid 1 <b>-4.0 dB</b>, Mid 1 Q <b>1.00</b>.",
+     "On the EFFECTS page, click <b>Main</b> slot 2 and choose <b>MODFX 1</b>.",
+     "<b>MODFX 1</b>: Mode <b>Phaser</b>, Rate <b>0.10 Hz</b>, Depth <b>50%</b>, Mix <b>35%</b>."
+    ],
+    "why": "Distorted guitars carry their presence between 2 and 4 kHz. A 4 dB dip there lets the pad fill the space around them instead of fighting them.",
+    "tip": null
+   },
+   {
+    "lead": "A big, dark room.",
+    "parts": [
+     "<b>REVERB 1</b>: Model <b>Lush</b>, Size <b>75%</b>, Decay <b>4.00 s</b>, Damping <b>55%</b>, Mix <b>100%</b>.",
+     "<b>Lane 1</b> mixer: Aux 1 <b>35%</b>."
+    ],
+    "why": null,
+    "tip": null
+   },
+   {
+    "lead": "Map the controls.",
+    "parts": [
+     "<b>Ctrl A</b> (tone: brightness): <b>VCF 2 Cutoff</b> at <b>+25%</b>.",
+     "<b>Ctrl B</b> (motion: more phaser): <b>MODFX 1 Mix</b> at <b>+40%</b>; <b>MODFX 1 Depth</b> at <b>+30%</b>.",
+     "<b>Ctrl C</b> (space: reverb): <b>Lane 1 Send Aux 1</b> at <b>+35%</b>.",
+     "<b>Ctrl D</b> (character: lets the low end back in for sparse sections): <b>VCF 1 Cutoff</b> at <b>-25%</b>."
+    ],
+    "why": null,
+    "tip": null
+   },
+   {
+    "lead": "Set the output level.",
+    "parts": [
+     "<b>Voice &amp; Output panel</b>: Master <b>-3.5 dB</b>."
+    ],
+    "why": "Every Recipes preset is level-matched to the factory presets, so set Master (in the Voice &amp; Output panel on the SYNTH page) to this value to hear your version at the same loudness as the finished preset.",
+    "tip": null
+   }
+  ],
+  "grid": [
+   "Lane 1: OSC 1 &gt; OSC 2 &gt; VCF 1 &gt; VCF 2"
+  ],
+  "play": "Hold chords under a riff. Solo it and it may sound thin: that is the point. Listen in the full mix, then try Ctrl D for quiet passages where the pad can be full-range.",
+  "further": [
+   "Change OSC 1 to the Dark Pad table for a softer, more cinematic bed.",
+   "Set VCF 1 Cutoff to 400 Hz for very dense mixes.",
+   "Add Haunt at low Depth for a pad that never sits still."
+  ],
+  "arp": null,
+  "macros": {
+   "A": "Tone: brightness",
+   "B": "Motion: more phaser",
+   "C": "Space: reverb",
+   "D": "Character: lets the low end back in for sparse sections"
+  }
+ },
+ {
+  "num": 14,
+  "name": "Clockwork Citadel",
+  "preset": "14 Clockwork Citadel",
+  "part": "Part 2: Rock, Metal and Prog",
+  "title": "A chord cascade from one finger",
+  "goal": "A shimmering, delay-drenched prog arpeggio: each step of the arp transposes the held note to build a whole chord shape, so a single finger plays a cascading pattern, echoed in dotted eighths.",
+  "learn": [
+   "Arp steps as chord tones",
+   "Rests and accents in an arp pattern",
+   "A plucky filter envelope",
+   "Dotted-eighth delay for \"echo rhythm\" parts"
+  ],
+  "steps": [
+   {
+    "lead": "A bright, plucky tone.",
+    "parts": [
+     "INIT.",
+     "<b>OSC 1</b>: Wave <b>57%</b>.",
+     "Click lane 1, slot 3 and choose <b>VCF 1</b> (it moves from lane 1, slot 2).",
+     "Click lane 1, slot 2 and choose <b>OSC 2</b>.",
+     "<b>OSC 2</b>: Wave <b>100%</b>, Tune <b>+12 st</b>, Volume <b>35%</b>.",
+     "<b>VCF 1</b>: Cutoff <b>900 Hz</b>, Reso <b>30%</b>, Keytrack <b>50%</b>.",
+     "<b>ENV 2</b>: Attack <b>0.5 ms</b>, Decay <b>180 ms</b>, Sustain <b>0%</b>, Release <b>100 ms</b>.",
+     "Right-click <b>VCF 1 Cutoff</b> &gt; Modulate with &gt; Envelopes &gt; <b>Env 2</b>, then set matrix slot 1 Amount to <b>+40%</b>.",
+     "<b>ENV 1</b>: Attack <b>1.0 ms</b>, Decay <b>350 ms</b>, Sustain <b>0%</b>, Release <b>250 ms</b>."
+    ],
+    "why": null,
+    "tip": null
+   },
+   {
+    "lead": "An eight-step chord shape.",
+    "parts": [
+     "<b>ARP page</b>: press <b>ARP ON</b>, Order <b>As Played</b>, Octaves <b>1</b>, Rate <b>1/16</b>, Steps <b>8</b>, Gate <b>70%</b>.",
+     "Program the eight steps as in the table. Step 7 is a rest."
+    ],
+    "why": "The transpositions 0, 7, 12, 15 and 19 are root, fifth, octave, minor tenth and twelfth: a minor chord spread over two octaves. Hold A and you hear A minor; hold F and you hear F minor. Change the 15s to 16s for major.",
+    "tip": null
+   },
+   {
+    "lead": "Dotted-eighth echoes.",
+    "parts": [
+     "<b>DELAY 1</b>: Mode <b>Stereo</b>, Sync <b>On</b>, Time L <b>1/8.</b>, Time R <b>1/4.</b>, Feedback <b>45%</b>, High Cut <b>6.00 kHz</b>, Mix <b>100%</b>.",
+     "<b>Lane 1</b> mixer: Aux 2 <b>35%</b>."
+    ],
+    "why": "A dotted-eighth delay fills the gaps between sixteenth notes with a second, offset pattern: the \"echo rhythm\" sound of many prog and arena-rock guitar parts.",
+    "tip": null
+   },
+   {
+    "lead": "A touch of hall.",
+    "parts": [
+     "<b>REVERB 1</b>: Model <b>Lush</b>, Size <b>60%</b>, Decay <b>3.00 s</b>, Mix <b>100%</b>.",
+     "<b>Lane 1</b> mixer: Aux 1 <b>20%</b>."
+    ],
+    "why": null,
+    "tip": null
+   },
+   {
+    "lead": "Map the controls.",
+    "parts": [
+     "<b>Ctrl A</b> (tone: filter): <b>VCF 1 Cutoff</b> at <b>+30%</b>.",
+     "<b>Ctrl B</b> (motion: longer notes): <b>ENV 1 Decay</b> at <b>+25%</b>.",
+     "<b>Ctrl C</b> (space: echoes and hall): <b>Lane 1 Send Aux 2</b> at <b>+30%</b>; <b>Lane 1 Send Aux 1</b> at <b>+20%</b>.",
+     "<b>Ctrl D</b> (grit: filter drive): <b>VCF 1 Drive</b> at <b>+50%</b>."
+    ],
+    "why": null,
+    "tip": null
+   },
+   {
+    "lead": "Set the output level.",
+    "parts": [
+     "<b>Voice &amp; Output panel</b>: Master <b>0.0 dB</b>."
+    ],
+    "why": "Every Recipes preset is level-matched to the factory presets, so set Master (in the Voice &amp; Output panel on the SYNTH page) to this value to hear your version at the same loudness as the finished preset.",
+    "tip": null
+   }
+  ],
+  "grid": [
+   "Lane 1: OSC 1 &gt; OSC 2 &gt; VCF 1"
+  ],
+  "play": "Hold one note per bar and move the bass line underneath. 110 to 130 BPM suits the delay.",
+  "further": [
+   "Change the arp Rate to 1/8 and the delay to 1/4. for a slower, statelier pattern.",
+   "Swap steps 4 and 6 to 16 for a major chord.",
+   "Set Octaves to 2 to repeat the shape an octave up every other cycle."
+  ],
+  "arp": [
+   [
+    1,
+    true,
+    "0 st",
+    "100%",
+    "70%"
+   ],
+   [
+    2,
+    true,
+    "+7 st",
+    "60%",
+    "60%"
+   ],
+   [
+    3,
+    true,
+    "+12 st",
+    "75%",
+    "60%"
+   ],
+   [
+    4,
+    true,
+    "+15 st",
+    "60%",
+    "60%"
+   ],
+   [
+    5,
+    true,
+    "+19 st",
+    "90%",
+    "70%"
+   ],
+   [
+    6,
+    true,
+    "+15 st",
+    "55%",
+    "60%"
+   ],
+   [
+    7,
+    false,
+    "0 st",
+    "80%",
+    "80%"
+   ],
+   [
+    8,
+    true,
+    "+7 st",
+    "70%",
+    "60%"
+   ]
+  ],
+  "macros": {
+   "A": "Tone: filter",
+   "B": "Motion: longer notes",
+   "C": "Space: echoes and hall",
+   "D": "Grit: filter drive"
+  }
+ },
+ {
+  "num": 15,
+  "name": "Leviathan Braam",
+  "preset": "15 Leviathan Braam",
+  "part": "Part 3: Film and Fantasy",
+  "title": "The trailer braam",
+  "goal": "The huge, brassy blast of modern trailers: three low oscillators distorted together and swept open by a slow filter envelope, in a vast hall.",
+  "learn": [
+   "Building a dense source in one lane",
+   "Processing it in a second lane",
+   "A slow filter swell",
+   "The Lush reverb"
+  ],
+  "steps": [
+   {
+    "lead": "Three low oscillators.",
+    "parts": [
+     "INIT.",
+     "<b>OSC 1</b>: Wave <b>57%</b>, Tune <b>-12 st</b>, Unison <b>4</b>, Detune <b>15%</b>.",
+     "Right-click lane 1, slot 2 and choose <b>OSC 2</b> (VCF 1 leaves the grid).",
+     "<b>OSC 2</b>: Table <b>Growl</b>, Wave <b>50%</b>, Tune <b>-24 st</b>, Volume <b>60%</b>.",
+     "Click lane 1, slot 3 and choose <b>OSC 3</b>.",
+     "<b>OSC 3</b>: Table <b>Brass Swell</b>, Wave <b>70%</b>, Tune <b>-12 st</b>, Volume <b>50%</b>."
+    ],
+    "why": "A detuned saw for size, the Growl table an octave lower for snarl and the Brass Swell table for the horn colour. Choosing OSC 2 for slot 2 took VCF 1 out of the grid; it comes back in lane 2.",
+    "tip": null
+   },
+   {
+    "lead": "Distort them together.",
+    "parts": [
+     "Click lane 1, slot 4 and choose <b>SHAPE 1</b>.",
+     "<b>SHAPE 1</b>: Mode <b>Tube</b>, Drive <b>50%</b>, Output <b>-3.0 dB</b>."
+    ],
+    "why": "Distorting the three oscillators together creates intermodulation between them, the gnarly beating that makes a braam sound like a wall of brass rather than three synths.",
+    "tip": null
+   },
+   {
+    "lead": "Filter the stack in lane 2.",
+    "parts": [
+     "<b>Lane 2</b> mixer: Input <b>Lane 1</b>.",
+     "Click lane 2, slot 1 and choose <b>VCF 1</b>.",
+     "<b>VCF 1</b>: Model <b>Ladder</b>, Cutoff <b>180 Hz</b>, Reso <b>35%</b>, Drive <b>30%</b>, Keytrack <b>0%</b>.",
+     "<b>Lane 1</b> mixer: Volume <b>-inf dB</b>."
+    ],
+    "why": null,
+    "tip": null
+   },
+   {
+    "lead": "The swell.",
+    "parts": [
+     "<b>ENV 2</b>: Attack <b>600 ms</b>, Decay <b>2.50 s</b>, Sustain <b>35%</b>, Release <b>2.00 s</b>, Velocity <b>50%</b>.",
+     "Right-click <b>VCF 1 Cutoff</b> &gt; Modulate with &gt; Envelopes &gt; <b>Env 2</b>, then set matrix slot 1 Amount to <b>+45%</b>.",
+     "<b>ENV 1</b>: Attack <b>80 ms</b>, Decay <b>3.00 s</b>, Sustain <b>70%</b>, Release <b>2.50 s</b>."
+    ],
+    "why": "The filter opens over 0.6 s, the \"BRAAAM\" itself, then settles to a darker sustain. Play harder for a brighter blast.",
+    "tip": null
+   },
+   {
+    "lead": "A vast hall.",
+    "parts": [
+     "<b>REVERB 1</b>: Model <b>Lush</b>, Size <b>80%</b>, Decay <b>5.00 s</b>, Pre-Delay <b>40 ms</b>, Damping <b>50%</b>, Mix <b>100%</b>.",
+     "<b>Lane 2</b> mixer: Aux 1 <b>30%</b>."
+    ],
+    "why": null,
+    "tip": null
+   },
+   {
+    "lead": "Map the controls.",
+    "parts": [
+     "<b>Ctrl A</b> (tone: blast): <b>VCF 1 Cutoff</b> at <b>+30%</b>.",
+     "<b>LFO 1</b>: Wave <b>Smooth Rnd</b>, Rate <b>0.40 Hz</b>, Mode <b>Free</b>.",
+     "Right-click <b>VCF 1 Cutoff</b> &gt; Modulate with &gt; LFOs &gt; <b>LFO 1</b>, then set matrix slot 3 Amount to <b>+12%</b> and its Via to <b>Macro B</b>.",
+     "<b>Ctrl C</b> (space: hall): <b>Lane 2 Send Aux 1</b> at <b>+30%</b>.",
+     "<b>Ctrl D</b> (grit: distortion): <b>SHAPE 1 Drive</b> at <b>+40%</b>; <b>VCF 1 Drive</b> at <b>+30%</b>."
+    ],
+    "why": null,
+    "tip": null
+   },
+   {
+    "lead": "Set the output level.",
+    "parts": [
+     "<b>Voice &amp; Output panel</b>: Master <b>-16.0 dB</b>."
+    ],
+    "why": "Every Recipes preset is level-matched to the factory presets, so set Master (in the Voice &amp; Output panel on the SYNTH page) to this value to hear your version at the same loudness as the finished preset.",
+    "tip": null
+   }
+  ],
+  "grid": [
+   "Lane 1: OSC 1 &gt; OSC 2 &gt; OSC 3 &gt; SHAPE 1",
+   "Lane 2: from Lane 1 &gt; VCF 1"
+  ],
+  "play": "Play power chords (root and fifth) from C1 to C3 with a hard touch, on the downbeat of a cue. Stack two instances an octave apart for even more weight.",
+  "further": [
+   "Raise ENV 2 Attack to 1.5 s for a slow, rising tension braam.",
+   "Add RING 1 at +6 st and 20% mix under SHAPE 1 (move SHAPE 1 down a slot) for an alien, inharmonic blast.",
+   "Set the reverb Decay to 12 s for an endless tail."
+  ],
+  "arp": null,
+  "macros": {
+   "A": "Tone: blast",
+   "B": "Motion: unstable, wavering blast",
+   "C": "Space: hall",
+   "D": "Grit: distortion"
+  }
+ },
+ {
+  "num": 16,
+  "name": "Cathedral Bell",
+  "preset": "16 Cathedral Bell",
+  "part": "Part 3: Film and Fantasy",
+  "title": "Physical modelling: an exciter striking a resonator",
+  "goal": "A great, slowly decaying bronze bell: a mallet strikes a twelve-mode bell body, with an FM shimmer layer for the shimmering upper partials.",
+  "learn": [
+   "EXC (exciter) and RES (resonator) modules",
+   "Resonator profiles, Decay, Damping and Spread",
+   "Velocity to strike hardness",
+   "Layering FM for inharmonic shimmer"
+  ],
+  "steps": [
+   {
+    "lead": "A mallet.",
+    "parts": [
+     "INIT.",
+     "Right-click lane 1, slot 1 and choose <b>EXC 1</b> (OSC 1 leaves the grid).",
+     "<b>EXC 1</b>: Mode <b>Mallet</b>, Decay <b>8.0 ms</b>, Color <b>+0.30</b>, Level <b>80%</b>."
+    ],
+    "why": "An exciter makes the strike: a short burst of energy. On its own it is just a click. Color sets how hard the mallet is (negative is felt, positive is metal).",
+    "tip": null
+   },
+   {
+    "lead": "The bell body.",
+    "parts": [
+     "Right-click lane 1, slot 2 and choose <b>RES 1</b> (VCF 1 leaves the grid).",
+     "<b>RES 1</b>: Profile <b>Bell</b>, Decay <b>6.00 s</b>, Damping <b>25%</b>, Bright <b>+0.20</b>, Spread <b>15%</b>, Mix <b>100%</b>."
+    ],
+    "why": "The resonator is the bell itself: twelve tuned modes that ring when struck. Decay is how long it rings, Damping makes the high modes die faster than the low ones, and Spread detunes the modes and the two stereo channels for an older, beaten bell.",
+    "tip": null
+   },
+   {
+    "lead": "Soften the very top.",
+    "parts": [
+     "Click lane 1, slot 3 and choose <b>VCF 1</b>.",
+     "<b>VCF 1</b>: Model <b>SVF</b>, Response <b>LP 12</b>, Cutoff <b>8.00 kHz</b>, Reso <b>0%</b>, Keytrack <b>50%</b>."
+    ],
+    "why": null,
+    "tip": null
+   },
+   {
+    "lead": "Let it ring.",
+    "parts": [
+     "<b>ENV 1</b>: Attack <b>0.5 ms</b>, Decay <b>8.00 s</b>, Sustain <b>0%</b>, Release <b>6.00 s</b>."
+    ],
+    "why": "The resonator decides the ring time; ENV 1 just needs to stay open long enough. A long release lets bells ring on after you lift the key.",
+    "tip": null
+   },
+   {
+    "lead": "Play harder, strike harder.",
+    "parts": [
+     "Right-click <b>EXC 1 Color</b> &gt; Modulate with &gt; Performance &gt; <b>Velocity</b>, then set matrix slot 1 Amount to <b>+40%</b>."
+    ],
+    "why": null,
+    "tip": null
+   },
+   {
+    "lead": "An FM shimmer layer.",
+    "parts": [
+     "Click lane 2, slot 1 and choose <b>FM 1</b>.",
+     "<b>FM 1</b>: Ratio <b>3.50x</b>, Depth <b>20%</b>, Volume <b>25%</b>.",
+     "<b>Lane 2</b> mixer: Volume <b>-8.0 dB</b>.",
+     "<b>ENV 3</b>: Attack <b>0.5 ms</b>, Decay <b>2.50 s</b>, Sustain <b>0%</b>, Release <b>2.00 s</b>.",
+     "Right-click <b>FM 1 Depth</b> &gt; Modulate with &gt; Envelopes &gt; <b>Env 3</b>, then set matrix slot 2 Amount to <b>+20%</b>."
+    ],
+    "why": "Ratio 3.5 is inharmonic, so it adds the shimmering, clangorous partials real bells have, fading as ENV 3 decays.",
+    "tip": null
+   },
+   {
+    "lead": "A cathedral.",
+    "parts": [
+     "<b>REVERB 1</b>: Model <b>Classic</b>, Size <b>85%</b>, Decay <b>4.00 s</b>, Pre-Delay <b>30 ms</b>, Mix <b>100%</b>.",
+     "<b>Lane 1</b> mixer: Aux 1 <b>35%</b>.",
+     "<b>Lane 2</b> mixer: Aux 1 <b>35%</b>."
+    ],
+    "why": null,
+    "tip": null
+   },
+   {
+    "lead": "Map the controls.",
+    "parts": [
+     "<b>Ctrl A</b> (tone: strike hardness): <b>EXC 1 Color</b> at <b>+40%</b>; <b>VCF 1 Cutoff</b> at <b>+15%</b>.",
+     "<b>LFO 1</b>: Wave <b>Sine</b>, Rate <b>3.00 Hz</b>, Mode <b>Free</b>.",
+     "Right-click <b>RES 1 Fine</b> &gt; Modulate with &gt; LFOs &gt; <b>LFO 1</b>, then set matrix slot 5 Amount to <b>+4%</b> and its Via to <b>Macro B</b>.",
+     "<b>Ctrl C</b> (space: cathedral): <b>Lane 1 Send Aux 1</b> at <b>+30%</b>; <b>Lane 2 Send Aux 1</b> at <b>+30%</b>.",
+     "<b>Ctrl D</b> (character: older, beaten bell): <b>RES 1 Spread</b> at <b>+40%</b>."
+    ],
+    "why": null,
+    "tip": null
+   },
+   {
+    "lead": "Set the output level.",
+    "parts": [
+     "<b>Voice &amp; Output panel</b>: Master <b>-20.0 dB</b>."
+    ],
+    "why": "Every Recipes preset is level-matched to the factory presets, so set Master (in the Voice &amp; Output panel on the SYNTH page) to this value to hear your version at the same loudness as the finished preset.",
+    "tip": null
+   }
+  ],
+  "grid": [
+   "Lane 1: EXC 1 &gt; RES 1 &gt; VCF 1",
+   "Lane 2: FM 1"
+  ],
+  "play": "Play single notes from C2 to C4 and let them ring. Low notes make tower bells, high notes hand bells.",
+  "further": [
+   "Change the RES 1 Profile to Gong for a temple gong, or Vibes for a softer bar.",
+   "Set RES 1 Decay to 12 s for an endless toll.",
+   "Change EXC 1 Mode to Pattern at Rate 4 Hz for a tremolo, struck again and again."
+  ],
+  "arp": null,
+  "macros": {
+   "A": "Tone: strike hardness",
+   "B": "Motion: bell wobble",
+   "C": "Space: cathedral",
+   "D": "Character: older, beaten bell"
+  }
+ },
+ {
+  "num": 17,
+  "name": "Wayfarer Lute",
+  "preset": "17 Wayfarer Lute",
+  "part": "Part 3: Film and Fantasy",
+  "title": "A plucked string with the comb filter",
+  "goal": "A warm, wooden lute or harp: a short noise burst plucks a tuned comb filter (the Karplus-Strong string model), with a body EQ and touch-sensitive brightness.",
+  "learn": [
+   "How a comb filter becomes a string",
+   "Feedback and Damping as sustain and brightness",
+   "Body EQ",
+   "Velocity on more than one target",
+   "Alternate for round-robin variation"
+  ],
+  "steps": [
+   {
+    "lead": "The pluck.",
+    "parts": [
+     "INIT.",
+     "Right-click lane 1, slot 1 and choose <b>EXC 1</b> (OSC 1 leaves the grid).",
+     "<b>EXC 1</b>: Mode <b>Burst</b>, Decay <b>15 ms</b>, Color <b>+0.30</b>, Level <b>100%</b>."
+    ],
+    "why": null,
+    "tip": null
+   },
+   {
+    "lead": "The string.",
+    "parts": [
+     "Right-click lane 1, slot 2 and choose <b>COMB 1</b> (VCF 1 leaves the grid).",
+     "<b>COMB 1</b>: Mode <b>Comb</b>, Feedback <b>+0.99</b>, Damping <b>20%</b>, Mix <b>100%</b>, Volume <b>100%</b>."
+    ],
+    "why": "A comb filter is a very short delay that feeds back into itself, tuned to the note you play. Hit it with a burst of noise and it rings at that pitch, exactly like a plucked string. Feedback is sustain; Damping darkens each pass, so the tone mellows as it decays, just as a real string does.",
+    "tip": null
+   },
+   {
+    "lead": "Shape the tone.",
+    "parts": [
+     "Click lane 1, slot 3 and choose <b>VCF 1</b>.",
+     "<b>VCF 1</b>: Model <b>SVF</b>, Response <b>LP 12</b>, Cutoff <b>5.00 kHz</b>, Reso <b>0%</b>, Keytrack <b>50%</b>.",
+     "Click lane 1, slot 4 and choose <b>EQ 1</b>.",
+     "<b>EQ 1</b>: Low Freq <b>200 Hz</b>, Low <b>+3.0 dB</b>, Mid Freq <b>800 Hz</b>, Mid <b>-3.0 dB</b>, Mid Q <b>1.00</b>."
+    ],
+    "why": "A little low warmth and a dip at 800 Hz suggest a wooden body rather than a steel wire.",
+    "tip": null
+   },
+   {
+    "lead": "Envelope and level.",
+    "parts": [
+     "<b>ENV 1</b>: Attack <b>0.5 ms</b>, Decay <b>3.50 s</b>, Sustain <b>0%</b>, Release <b>1.20 s</b>.",
+     "<b>Lane 1</b> mixer: Volume <b>+6.0 dB</b>."
+    ],
+    "why": "A plucked string puts out much less energy than an oscillator playing continuously, so give the lane 6 dB more level. Physical models often need this.",
+    "tip": null
+   },
+   {
+    "lead": "Touch and variation.",
+    "parts": [
+     "Add these routings (right-click each target, Modulate with, then set the Amount in the MATRIX): <b>Velocity</b> to <b>EXC 1 Color</b> at <b>+40%</b>; <b>Velocity</b> to <b>COMB 1 Damping</b> at <b>-20%</b>; <b>Alternate</b> to <b>EXC 1 Color</b> at <b>+10%</b>."
+    ],
+    "why": "Harder plucks are brighter twice over: a harder burst and less damping. Alternate flips between +1 and -1 on each note, so repeated notes are never identical, like a player alternating fingers.",
+    "tip": null
+   },
+   {
+    "lead": "A small room.",
+    "parts": [
+     "<b>REVERB 1</b>: Model <b>Classic</b>, Size <b>40%</b>, Decay <b>1.80 s</b>, Mix <b>100%</b>.",
+     "<b>Lane 1</b> mixer: Aux 1 <b>20%</b>."
+    ],
+    "why": null,
+    "tip": null
+   },
+   {
+    "lead": "Map the controls.",
+    "parts": [
+     "<b>Ctrl A</b> (tone: brightness): <b>COMB 1 Damping</b> at <b>-25%</b>; <b>VCF 1 Cutoff</b> at <b>+15%</b>.",
+     "<b>LFO 1</b>: Wave <b>Sine</b>, Rate <b>5.00 Hz</b>, Delay <b>300 ms</b>, Fade In <b>500 ms</b>.",
+     "Right-click <b>COMB 1 Fine</b> &gt; Modulate with &gt; LFOs &gt; <b>LFO 1</b>, then set matrix slot 6 Amount to <b>+6%</b> and its Via to <b>Macro B</b>.",
+     "<b>Ctrl C</b> (space: room): <b>Lane 1 Send Aux 1</b> at <b>+30%</b>.",
+     "<b>Ctrl D</b> (character: brighter, longer ring): <b>COMB 1 Damping</b> at <b>-15%</b>."
+    ],
+    "why": null,
+    "tip": null
+   },
+   {
+    "lead": "Set the output level.",
+    "parts": [
+     "<b>Voice &amp; Output panel</b>: Master <b>-4.0 dB</b>."
+    ],
+    "why": "Every Recipes preset is level-matched to the factory presets, so set Master (in the Voice &amp; Output panel on the SYNTH page) to this value to hear your version at the same loudness as the finished preset.",
+    "tip": null
+   }
+  ],
+  "grid": [
+   "Lane 1: EXC 1 &gt; COMB 1 &gt; VCF 1 &gt; EQ 1"
+  ],
+  "play": "Play arpeggiated chords in the middle register with varied velocity, like fingerpicking.",
+  "further": [
+   "Lower COMB 1 Damping to 10% and raise Feedback to 0.99 for a ringing steel-strung harp.",
+   "Set COMB 1 Feedback to -0.95 for a hollow, octave-lower koto-like tone.",
+   "Change EXC 1 Mode to Mallet for a hammered dulcimer."
+  ],
+  "arp": null,
+  "macros": {
+   "A": "Tone: brightness",
+   "B": "Motion: string vibrato",
+   "C": "Space: room",
+   "D": "Character: brighter, longer ring"
+  }
+ },
+ {
+  "num": 18,
+  "name": "Shadowbow Cellos",
+  "preset": "18 Shadowbow Cellos",
+  "part": "Part 3: Film and Fantasy",
+  "title": "Bowed strings: a bow exciter and a string body",
+  "goal": "A dark, expressive low string section: a continuous bow excites a string resonator, layered with a sampled-sounding Bowed String wavetable, with vibrato on the mod wheel.",
+  "learn": [
+   "The Bow exciter mode",
+   "The String resonator profile",
+   "Layering a modelled and a wavetable source",
+   "Vibrato on a resonator"
+  ],
+  "steps": [
+   {
+    "lead": "The bow.",
+    "parts": [
+     "INIT.",
+     "Right-click lane 1, slot 1 and choose <b>EXC 1</b> (OSC 1 leaves the grid).",
+     "<b>EXC 1</b>: Mode <b>Bow</b>, Decay <b>250 ms</b>, Color <b>-0.20</b>, Level <b>70%</b>."
+    ],
+    "why": "In Bow mode the exciter is a continuous, slightly rough friction noise for as long as you hold the key. Decay sets how slowly the bow pressure fades in.",
+    "tip": null
+   },
+   {
+    "lead": "The string body.",
+    "parts": [
+     "Right-click lane 1, slot 2 and choose <b>RES 1</b> (VCF 1 leaves the grid).",
+     "<b>RES 1</b>: Profile <b>String</b>, Decay <b>2.50 s</b>, Damping <b>50%</b>, Bright <b>-0.10</b>, Spread <b>20%</b>, Input <b>-6.0 dB</b>."
+    ],
+    "why": "A continuously excited resonator sustains for as long as the bow moves. Input trims how hard the bow drives it.",
+    "tip": null
+   },
+   {
+    "lead": "Move the filter to a second lane with a wavetable layer.",
+    "parts": [
+     "Click lane 2, slot 1 and choose <b>OSC 1</b>.",
+     "<b>OSC 1</b>: Table <b>Bowed String</b>, Wave <b>40%</b>, Unison <b>3</b>, Detune <b>10%</b>, Volume <b>45%</b>.",
+     "Click lane 2, slot 2 and choose <b>VCF 1</b>.",
+     "<b>VCF 1</b>: Cutoff <b>1.80 kHz</b>, Reso <b>10%</b>, Keytrack <b>50%</b>."
+    ],
+    "why": "RES 1 replaced VCF 1 in lane 1, so VCF 1 is free for lane 2. Lane 2 adds a smoother wavetable section under the rough modelled bow: the two together sound fuller than either.",
+    "tip": null
+   },
+   {
+    "lead": "A bowed envelope.",
+    "parts": [
+     "<b>ENV 1</b>: Attack <b>350 ms</b>, Decay <b>1.00 s</b>, Sustain <b>100%</b>, Release <b>800 ms</b>."
+    ],
+    "why": null,
+    "tip": null
+   },
+   {
+    "lead": "Vibrato on both layers.",
+    "parts": [
+     "<b>LFO 1</b>: Wave <b>Sine</b>, Rate <b>5.00 Hz</b>, Delay <b>400 ms</b>, Fade In <b>1.00 s</b>.",
+     "Add these routings (right-click each target, Modulate with, then set the Amount in the MATRIX): <b>LFO 1</b> to <b>OSC 1 Tune</b> at <b>+0.4%</b> via <b>Mod Wheel</b>; <b>LFO 1</b> to <b>RES 1 Fine</b> at <b>+3%</b> via <b>Mod Wheel</b>."
+    ],
+    "why": "A resonator is tuned too, so moving its Fine gives the modelled string vibrato. +3% of the 200-cent Fine range is about 6 cents either way.",
+    "tip": null
+   },
+   {
+    "lead": "A scoring stage.",
+    "parts": [
+     "<b>REVERB 1</b>: Model <b>Classic</b>, Size <b>75%</b>, Decay <b>3.20 s</b>, Pre-Delay <b>20 ms</b>, Mix <b>100%</b>.",
+     "<b>Lane 1</b> mixer: Aux 1 <b>30%</b>.",
+     "<b>Lane 2</b> mixer: Aux 1 <b>30%</b>."
+    ],
+    "why": null,
+    "tip": null
+   },
+   {
+    "lead": "Map the controls.",
+    "parts": [
+     "<b>Ctrl A</b> (tone: bow pressure): <b>EXC 1 Color</b> at <b>+40%</b>; <b>VCF 1 Cutoff</b> at <b>+20%</b>.",
+     "<b>Ctrl B</b> (motion: bowing swell): <b>EXC 1 Level</b> at <b>+25%</b>.",
+     "<b>Ctrl C</b> (space: stage): <b>Lane 1 Send Aux 1</b> at <b>+30%</b>; <b>Lane 2 Send Aux 1</b> at <b>+30%</b>.",
+     "<b>Ctrl D</b> (character: more rosin): <b>EXC 1 Color</b> at <b>+30%</b>; <b>RES 1 Bright</b> at <b>+30%</b>."
+    ],
+    "why": null,
+    "tip": null
+   },
+   {
+    "lead": "Set the output level.",
+    "parts": [
+     "<b>Voice &amp; Output panel</b>: Master <b>-17.0 dB</b>."
+    ],
+    "why": "Every Recipes preset is level-matched to the factory presets, so set Master (in the Voice &amp; Output panel on the SYNTH page) to this value to hear your version at the same loudness as the finished preset.",
+    "tip": null
+   }
+  ],
+  "grid": [
+   "Lane 1: EXC 1 &gt; RES 1",
+   "Lane 2: OSC 1 &gt; VCF 1"
+  ],
+  "play": "Play slow intervals and chords from C1 to C3. Use Ctrl B like a bow-pressure fader for swells.",
+  "further": [
+   "Set ENV 1 Attack to 0.05 s and Release to 0.2 s for spiccato-like short notes.",
+   "Transpose up and lower RES 1 Damping to 30% for violins.",
+   "Add Expression to Lane 1 Volume if you have an expression pedal."
+  ],
+  "arp": null,
+  "macros": {
+   "A": "Tone: bow pressure",
+   "B": "Motion: bowing swell",
+   "C": "Space: stage",
+   "D": "Character: more rosin"
+  }
+ },
+ {
+  "num": 19,
+  "name": "Choir of the Drowned",
+  "preset": "19 Choir of the Drowned",
+  "part": "Part 3: Film and Fantasy",
+  "title": "An ethereal choir with moving vowels",
+  "goal": "A haunting, distant choir: vocal wavetables through a formant filter whose vowel is swept by a looping MSEG, chorused and drowned in a lush hall.",
+  "learn": [
+   "The Choir and Formant Vox tables",
+   "Drawing with an MSEG and its ready-made shapes",
+   "A looping MSEG for slow motion",
+   "One modulator driving two targets"
+  ],
+  "steps": [
+   {
+    "lead": "The voices.",
+    "parts": [
+     "INIT.",
+     "<b>OSC 1</b>: Table <b>Choir</b>, Wave <b>30%</b>, Unison <b>6</b>, Detune <b>15%</b>, Width <b>90%</b>.",
+     "Click lane 1, slot 3 and choose <b>VCF 1</b> (it moves from lane 1, slot 2).",
+     "Click lane 1, slot 2 and choose <b>OSC 2</b>.",
+     "<b>OSC 2</b>: Table <b>Formant Vox</b>, Wave <b>0%</b>, Tune <b>+12 st</b>, Volume <b>35%</b>."
+    ],
+    "why": null,
+    "tip": null
+   },
+   {
+    "lead": "A formant filter.",
+    "parts": [
+     "<b>VCF 1</b>: Model <b>Formant</b>, Cutoff <b>900 Hz</b>, Reso <b>40%</b>, Keytrack <b>0%</b>."
+    ],
+    "why": null,
+    "tip": null
+   },
+   {
+    "lead": "Draw the vowel movement with MSEG 1.",
+    "parts": [
+     "Open <b>MSEG 1</b>. Right-click the empty display and choose <b>Rise and fall</b>.",
+     "<b>MSEG 1</b>: Loop <b>Repeat</b>, Time <b>4.00x</b>.",
+     "Rise and fall draws a smooth hump over two grid units. Repeat loops it, and Time 4x stretches each unit to 4 seconds, so the vowel cycle takes 8 seconds.",
+     "Add these routings (right-click each target, Modulate with, then set the Amount in the MATRIX): <b>MSEG 1</b> to <b>VCF 1 Cutoff</b> at <b>+30%</b>; <b>MSEG 1</b> to <b>OSC 1 Wave</b> at <b>+30%</b>."
+    ],
+    "why": "The same slow shape opens the formant filter and morphs the choir wavetable, so the vowel and the voice change together: \"ooo\" to \"aah\" and back.",
+    "tip": null
+   },
+   {
+    "lead": "A slow choral envelope.",
+    "parts": [
+     "<b>ENV 1</b>: Attack <b>800 ms</b>, Decay <b>2.00 s</b>, Sustain <b>90%</b>, Release <b>2.50 s</b>."
+    ],
+    "why": null,
+    "tip": null
+   },
+   {
+    "lead": "Chorus, a dark filter and a drowned hall.",
+    "parts": [
+     "On the EFFECTS page, click <b>Main</b> slot 1 and choose <b>MODFX 1</b>.",
+     "<b>MODFX 1</b>: Mode <b>Chorus</b>, Rate <b>0.25 Hz</b>, Depth <b>50%</b>, Voices <b>6</b>, Mix <b>40%</b>.",
+     "On the EFFECTS page, click <b>Main</b> slot 2 and choose <b>FILTER 1</b>.",
+     "<b>FILTER 1</b>: Type <b>Low Pass</b>, Cutoff <b>3.50 kHz</b>, Reso <b>10%</b>.",
+     "<b>REVERB 1</b>: Model <b>Lush</b>, Size <b>85%</b>, Decay <b>6.00 s</b>, Pre-Delay <b>30 ms</b>, Mix <b>100%</b>.",
+     "<b>Lane 1</b> mixer: Aux 1 <b>40%</b>."
+    ],
+    "why": "FILTER 1 on the Main bus takes the air off the very top, as if the choir were heard from underwater or through stone.",
+    "tip": null
+   },
+   {
+    "lead": "Map the controls.",
+    "parts": [
+     "<b>Ctrl A</b> (tone: surface): <b>FILTER 1 Cutoff</b> at <b>+30%</b>.",
+     "<b>Ctrl B</b> (motion: faster vowels): <b>MSEG 1 Time</b> at <b>-35%</b>.",
+     "<b>Ctrl C</b> (space: hall): <b>Lane 1 Send Aux 1</b> at <b>+35%</b>.",
+     "<b>Ctrl D</b> (character: more voices): <b>OSC 1 Detune</b> at <b>+30%</b>."
+    ],
+    "why": null,
+    "tip": null
+   },
+   {
+    "lead": "Set the output level.",
+    "parts": [
+     "<b>Voice &amp; Output panel</b>: Master <b>-9.0 dB</b>."
+    ],
+    "why": "Every Recipes preset is level-matched to the factory presets, so set Master (in the Voice &amp; Output panel on the SYNTH page) to this value to hear your version at the same loudness as the finished preset.",
+    "tip": null
+   }
+  ],
+  "grid": [
+   "Lane 1: OSC 1 &gt; OSC 2 &gt; VCF 1"
+  ],
+  "play": "Play slow, open chords and hold them. Each note moves through the vowels on its own cycle.",
+  "further": [
+   "Change MSEG 1 Loop to One Shot for a single \"ooo-aah\" on every note.",
+   "Set OSC 1 Table to Ghost for a spectral, inhuman choir.",
+   "Add TEXTURE 1 on Aux 3 with Pitch -12 for a sub-choir drone."
+  ],
+  "arp": null,
+  "macros": {
+   "A": "Tone: surface",
+   "B": "Motion: faster vowels",
+   "C": "Space: hall",
+   "D": "Character: more voices"
+  }
+ },
+ {
+  "num": 20,
+  "name": "Colossus Impact",
+  "preset": "20 Colossus Impact",
+  "part": "Part 3: Film and Fantasy",
+  "title": "A cinematic hit in three layers",
+  "goal": "A trailer impact built like a sound designer builds one: a struck metal body, a sub boom that drops in pitch and a noise crack, each in its own lane, fired by one key.",
+  "learn": [
+   "Layering in lanes: body, sub and transient",
+   "A pitch envelope for the sub drop",
+   "An envelope on a volume",
+   "One Shot envelopes"
+  ],
+  "steps": [
+   {
+    "lead": "Layer 1, the metal body.",
+    "parts": [
+     "INIT.",
+     "Right-click lane 1, slot 1 and choose <b>EXC 1</b> (OSC 1 leaves the grid).",
+     "<b>EXC 1</b>: Mode <b>Impulse</b>, Color <b>-0.30</b>, Level <b>100%</b>.",
+     "Right-click lane 1, slot 2 and choose <b>RES 1</b> (VCF 1 leaves the grid).",
+     "<b>RES 1</b>: Profile <b>Gong</b>, Tune <b>-24 st</b>, Decay <b>5.00 s</b>, Damping <b>30%</b>, Spread <b>30%</b>, Input <b>+6.0 dB</b>."
+    ],
+    "why": "An impulse is the hardest possible strike. The Gong profile two octaves down gives a huge, inharmonic body.",
+    "tip": null
+   },
+   {
+    "lead": "Layer 2, the sub boom.",
+    "parts": [
+     "Click lane 2, slot 1 and choose <b>OSC 1</b>.",
+     "<b>OSC 1</b>: Tune <b>-24 st</b>, Volume <b>80%</b>.",
+     "Click lane 2, slot 2 and choose <b>VCF 1</b>.",
+     "<b>VCF 1</b>: Cutoff <b>400 Hz</b>, Reso <b>10%</b>, Keytrack <b>0%</b>.",
+     "<b>ENV 3</b>: Attack <b>0.5 ms</b>, Decay <b>600 ms</b>, Sustain <b>0%</b>, Release <b>300 ms</b>, Velocity <b>0%</b>.",
+     "Right-click <b>OSC 1 Tune</b> &gt; Modulate with &gt; Envelopes &gt; <b>Env 3</b>, then set matrix slot 1 Amount to <b>+12.5%</b>."
+    ],
+    "why": "The sine starts an octave above its tuning (+12.5% of the Tune range is 12 semitones) and falls as ENV 3 decays: the \"doom\" of a cinematic hit. OSC 1 and VCF 1 were freed when EXC 1 and RES 1 took their slots.",
+    "tip": null
+   },
+   {
+    "lead": "Layer 3, the crack.",
+    "parts": [
+     "Click lane 3, slot 1 and choose <b>NOISE 1</b>.",
+     "<b>NOISE 1</b>: Type <b>White</b>, Volume <b>0%</b>.",
+     "Click lane 3, slot 2 and choose <b>VCF 2</b>.",
+     "<b>VCF 2</b>: Model <b>SVF</b>, Response <b>LP 12</b>, Cutoff <b>4.00 kHz</b>, Reso <b>0%</b>, Keytrack <b>0%</b>.",
+     "<b>ENV 4</b>: Attack <b>0.5 ms</b>, Decay <b>300 ms</b>, Sustain <b>0%</b>, Release <b>200 ms</b>.",
+     "Right-click <b>NOISE 1 Volume</b> &gt; Modulate with &gt; Envelopes &gt; <b>Env 4</b>, then set matrix slot 2 Amount to <b>+60%</b>."
+    ],
+    "why": "Noise at 0 volume opened only by a 0.3 s envelope makes the initial crack that sells the transient.",
+    "tip": null
+   },
+   {
+    "lead": "Fire the whole hit with one key.",
+    "parts": [
+     "<b>ENV 1</b>: Attack <b>0.5 ms</b>, Decay <b>6.00 s</b>, Sustain <b>0%</b>, Release <b>4.00 s</b>, One Shot <b>On</b>."
+    ],
+    "why": "One Shot plays the whole envelope however briefly the key is held, so the hit always completes.",
+    "tip": null
+   },
+   {
+    "lead": "A colossal space.",
+    "parts": [
+     "<b>REVERB 1</b>: Model <b>Lush</b>, Size <b>100%</b>, Decay <b>6.00 s</b>, Pre-Delay <b>10 ms</b>, Mix <b>100%</b>.",
+     "<b>Lane 1</b> mixer: Aux 1 <b>45%</b>.",
+     "<b>Lane 3</b> mixer: Aux 1 <b>45%</b>.",
+     "On the EFFECTS page, click <b>Main</b> slot 1 and choose <b>COMP 1</b>.",
+     "<b>COMP 1</b>: Threshold <b>-16.0 dB</b>, Ratio <b>3.0:1</b>, Attack <b>20 ms</b>, Release <b>300 ms</b>, Makeup <b>+2.0 dB</b>."
+    ],
+    "why": "The sub stays out of the reverb so the low end stays tight. The slow-attack compressor lets the crack through, then lifts the tail.",
+    "tip": null
+   },
+   {
+    "lead": "Map the controls.",
+    "parts": [
+     "<b>Ctrl A</b> (tone: brighter crack): <b>VCF 2 Cutoff</b> at <b>+30%</b>; <b>EXC 1 Color</b> at <b>+40%</b>.",
+     "<b>Ctrl B</b> (motion: longer drop): <b>ENV 3 Decay</b> at <b>+30%</b>.",
+     "<b>Ctrl C</b> (space: hall): <b>Lane 1 Send Aux 1</b> at <b>+30%</b>; <b>Lane 3 Send Aux 1</b> at <b>+30%</b>.",
+     "<b>Ctrl D</b> (character: bigger body): <b>RES 1 Decay</b> at <b>+25%</b>; <b>RES 1 Spread</b> at <b>+30%</b>."
+    ],
+    "why": null,
+    "tip": null
+   },
+   {
+    "lead": "Set the output level.",
+    "parts": [
+     "<b>Voice &amp; Output panel</b>: Master <b>-19.5 dB</b>."
+    ],
+    "why": "Every Recipes preset is level-matched to the factory presets, so set Master (in the Voice &amp; Output panel on the SYNTH page) to this value to hear your version at the same loudness as the finished preset.",
+    "tip": null
+   }
+  ],
+  "grid": [
+   "Lane 1: EXC 1 &gt; RES 1",
+   "Lane 2: OSC 1 &gt; VCF 1",
+   "Lane 3: NOISE 1 &gt; VCF 2"
+  ],
+  "play": "Hit single low notes (C1 to C2) on the cut. Pitch changes the size: lower is bigger.",
+  "further": [
+   "Add DIST 1 (Tube, Mix 40%) on the Main bus before COMP 1 for a dirtier, more aggressive hit.",
+   "Change the RES 1 Profile to Plate for a metallic slam.",
+   "Set ENV 3 Decay to 2 s for a long, falling \"downer\" boom."
+  ],
+  "arp": null,
+  "macros": {
+   "A": "Tone: brighter crack",
+   "B": "Motion: longer drop",
+   "C": "Space: hall",
+   "D": "Character: bigger body"
+  }
+ },
+ {
+  "num": 21,
+  "name": "Wyrm Roar",
+  "preset": "21 Wyrm Roar",
+  "part": "Part 3: Film and Fantasy",
+  "title": "A creature roar",
+  "goal": "A dragon-like roar: saw and noise through a formant filter, with a rising-and-falling pitch and vowel, a growling jitter from a sample-and-hold LFO and folding distortion.",
+  "learn": [
+   "Noise as breath",
+   "A one-shot MSEG for a gesture",
+   "Sample-and-hold jitter",
+   "Wavefolding"
+  ],
+  "steps": [
+   {
+    "lead": "Voice and breath.",
+    "parts": [
+     "INIT.",
+     "<b>OSC 1</b>: Wave <b>57%</b>, Tune <b>-12 st</b>, Unison <b>3</b>, Detune <b>20%</b>.",
+     "Click lane 1, slot 3 and choose <b>VCF 1</b> (it moves from lane 1, slot 2).",
+     "Click lane 1, slot 2 and choose <b>NOISE 1</b>.",
+     "<b>NOISE 1</b>: Type <b>Pink</b>, Volume <b>45%</b>."
+    ],
+    "why": null,
+    "tip": null
+   },
+   {
+    "lead": "A throat.",
+    "parts": [
+     "<b>VCF 1</b>: Model <b>Formant</b>, Cutoff <b>500 Hz</b>, Reso <b>60%</b>, Keytrack <b>0%</b>."
+    ],
+    "why": null,
+    "tip": null
+   },
+   {
+    "lead": "Fold it.",
+    "parts": [
+     "Click lane 1, slot 4 and choose <b>SHAPE 1</b>.",
+     "<b>SHAPE 1</b>: Mode <b>Asym Fold</b>, Drive <b>45%</b>, Output <b>-4.0 dB</b>."
+    ],
+    "why": "Folding wraps the waveform back on itself instead of clipping it, adding harsh, screaming upper harmonics that move as the input changes.",
+    "tip": null
+   },
+   {
+    "lead": "The roar gesture.",
+    "parts": [
+     "Open <b>MSEG 1</b>, right-click and choose <b>Rise and fall</b>.",
+     "<b>MSEG 1</b>: Loop <b>One Shot</b>, Time <b>1.50x</b>.",
+     "Time 1.5x makes the gesture 3 seconds long: 1.5 s up, 1.5 s down.",
+     "Add these routings (right-click each target, Modulate with, then set the Amount in the MATRIX): <b>MSEG 1</b> to <b>OSC 1 Tune</b> at <b>+6%</b>; <b>MSEG 1</b> to <b>VCF 1 Cutoff</b> at <b>+35%</b>."
+    ],
+    "why": "The pitch rises about 6 semitones while the throat opens from \"ooh\" to \"aah\", then both fall back: the shape of a roar.",
+    "tip": null
+   },
+   {
+    "lead": "Growl jitter.",
+    "parts": [
+     "<b>LFO 1</b>: Wave <b>S&H</b>, Rate <b>18.0 Hz</b>, Mode <b>Free</b>.",
+     "Add these routings (right-click each target, Modulate with, then set the Amount in the MATRIX): <b>LFO 1</b> to <b>OSC 1 Tune</b> at <b>+1.5%</b>; <b>LFO 1</b> to <b>VCF 1 Cutoff</b> at <b>+8%</b>."
+    ],
+    "why": "Sample and hold jumps to a new random value 18 times a second. Small random pitch and throat jumps make the rough, rattling texture of a growl.",
+    "tip": null
+   },
+   {
+    "lead": "Envelope.",
+    "parts": [
+     "<b>ENV 1</b>: Attack <b>150 ms</b>, Decay <b>2.00 s</b>, Sustain <b>60%</b>, Release <b>800 ms</b>."
+    ],
+    "why": null,
+    "tip": null
+   },
+   {
+    "lead": "Distort and place it in a cavern.",
+    "parts": [
+     "On the EFFECTS page, click <b>Main</b> slot 1 and choose <b>DIST 1</b>.",
+     "<b>DIST 1</b>: Mode <b>Fuzz</b>, Drive <b>30%</b>, Tone <b>50%</b>, Mix <b>50%</b>.",
+     "<b>REVERB 1</b>: Model <b>Classic</b>, Size <b>90%</b>, Decay <b>3.50 s</b>, Mix <b>100%</b>.",
+     "<b>Lane 1</b> mixer: Aux 1 <b>30%</b>."
+    ],
+    "why": null,
+    "tip": null
+   },
+   {
+    "lead": "Map the controls.",
+    "parts": [
+     "<b>Ctrl A</b> (tone: throat): <b>VCF 1 Cutoff</b> at <b>+25%</b>.",
+     "<b>Ctrl B</b> (motion: faster growl): <b>LFO 1 Rate</b> at <b>+25%</b>.",
+     "<b>Ctrl C</b> (space: cavern): <b>Lane 1 Send Aux 1</b> at <b>+30%</b>.",
+     "<b>Ctrl D</b> (grit: fold): <b>SHAPE 1 Drive</b> at <b>+40%</b>."
+    ],
+    "why": null,
+    "tip": null
+   },
+   {
+    "lead": "Set the output level.",
+    "parts": [
+     "<b>Voice &amp; Output panel</b>: Master <b>-11.5 dB</b>."
+    ],
+    "why": "Every Recipes preset is level-matched to the factory presets, so set Master (in the Voice &amp; Output panel on the SYNTH page) to this value to hear your version at the same loudness as the finished preset.",
+    "tip": null
+   }
+  ],
+  "grid": [
+   "Lane 1: OSC 1 &gt; NOISE 1 &gt; VCF 1 &gt; SHAPE 1"
+  ],
+  "play": "Hold one low note (E1 to E2) for two or three seconds. Layer two notes a fifth apart for a bigger beast.",
+  "further": [
+   "Lower OSC 1 Tune to -24 for a giant, or raise it to 0 for a smaller creature.",
+   "Add RING 1 under VCF 1 (Source Sine, Tune -5 st, Mix 30%) for an alien voice.",
+   "Set MSEG 1 Time to 0.5x for short barks."
+  ],
+  "arp": null,
+  "macros": {
+   "A": "Tone: throat",
+   "B": "Motion: faster growl",
+   "C": "Space: cavern",
+   "D": "Grit: fold"
+  }
+ },
+ {
+  "num": 22,
+  "name": "Faerie Dust",
+  "preset": "22 Faerie Dust",
+  "part": "Part 3: Film and Fantasy",
+  "title": "Magic sparkle: random arps and shimmer",
+  "goal": "Glittering, magical sparkles: high FM bell tones scattered by a random 32nd-note arpeggio, flung around the stereo field and turned into a shimmering halo by the granular TextureVerb pitched up an octave.",
+  "learn": [
+   "The arp in Random order with Hold",
+   "Random per note to scatter pan",
+   "TextureVerb as a shimmer effect",
+   "Three aux buses at once"
+  ],
+  "steps": [
+   {
+    "lead": "A small FM bell.",
+    "parts": [
+     "INIT.",
+     "Right-click lane 1, slot 1 and choose <b>FM 1</b> (OSC 1 leaves the grid).",
+     "<b>FM 1</b>: Ratio <b>3.50x</b>, Depth <b>25%</b>, Feedback <b>10%</b>, Volume <b>60%</b>.",
+     "<b>VCF 1</b>: Model <b>SVF</b>, Response <b>HP 12</b>, Cutoff <b>1.00 kHz</b>, Reso <b>10%</b>, Keytrack <b>0%</b>.",
+     "<b>ENV 1</b>: Attack <b>1.0 ms</b>, Decay <b>400 ms</b>, Sustain <b>0%</b>, Release <b>600 ms</b>."
+    ],
+    "why": null,
+    "tip": null
+   },
+   {
+    "lead": "Scatter it.",
+    "parts": [
+     "<b>ARP page</b>: press <b>ARP ON</b>, Order <b>Random</b>, Octaves <b>2</b>, Rate <b>1/32</b>, Steps <b>8</b>, Gate <b>50%</b>, press <b>HOLD</b>.",
+     "Right-click <b>FM 1 Pan</b> &gt; Modulate with &gt; Performance &gt; <b>Random</b>, then set matrix slot 1 Amount to <b>+70%</b>."
+    ],
+    "why": "Random order across two octaves at 32nd notes, with Hold so the sparkle keeps going after you let go. Random gives each note a new value, so every sparkle lands somewhere different in the stereo field.",
+    "tip": null
+   },
+   {
+    "lead": "Shimmer, sparkle and echo on the three aux buses.",
+    "parts": [
+     "On the EFFECTS page, click <b>Aux 3</b> slot 1 and choose <b>TEXTURE 1</b>.",
+     "<b>TEXTURE 1</b>: Grain <b>90 ms</b>, Density <b>70%</b>, Pitch <b>+12 st</b>, Spread <b>60%</b>, Reverse <b>30%</b>, Feedback <b>60%</b>, Mix <b>100%</b>.",
+     "<b>REVERB 1</b>: Model <b>Lush</b>, Size <b>80%</b>, Decay <b>5.00 s</b>, Mix <b>100%</b>.",
+     "<b>DELAY 1</b>: Mode <b>Ping Pong</b>, Sync <b>On</b>, Time L <b>1/8</b>, Time R <b>1/8</b>, Feedback <b>40%</b>, Mix <b>100%</b>.",
+     "<b>Lane 1</b> mixer: Aux 1 <b>30%</b>, Aux 2 <b>20%</b>, Aux 3 <b>40%</b>."
+    ],
+    "why": "TextureVerb chops the sound into grains, plays them an octave up, scatters and reverses some, and feeds the result back into itself: each pass climbs another octave, which is the classic shimmer.",
+    "tip": null
+   },
+   {
+    "lead": "Map the controls.",
+    "parts": [
+     "<b>Ctrl A</b> (tone: bell brightness): <b>FM 1 Depth</b> at <b>+25%</b>.",
+     "<b>Ctrl B</b> (motion: shimmer feedback): <b>TEXTURE 1 Feedback</b> at <b>+30%</b>.",
+     "<b>Ctrl C</b> (space: hall): <b>Lane 1 Send Aux 1</b> at <b>+30%</b>.",
+     "<b>Ctrl D</b> (character: grain scatter): <b>TEXTURE 1 Spread</b> at <b>+35%</b>; <b>TEXTURE 1 Density</b> at <b>+20%</b>."
+    ],
+    "why": null,
+    "tip": null
+   },
+   {
+    "lead": "Set the output level.",
+    "parts": [
+     "<b>Voice &amp; Output panel</b>: Master <b>-6.0 dB</b>."
+    ],
+    "why": "Every Recipes preset is level-matched to the factory presets, so set Master (in the Voice &amp; Output panel on the SYNTH page) to this value to hear your version at the same loudness as the finished preset.",
+    "tip": null
+   }
+  ],
+  "grid": [
+   "Lane 1: FM 1 &gt; VCF 1"
+  ],
+  "play": "Hold a high chord briefly; Hold keeps it sparkling. Press HOLD on the ARP page off and on to stop it.",
+  "further": [
+   "Change the arp Rate to 1/16 for a gentler twinkle.",
+   "Set TEXTURE 1 Pitch to +7 for a fifth-up halo.",
+   "Use FM 1 Ratio 2 for a purer, glassy sparkle."
+  ],
+  "arp": null,
+  "macros": {
+   "A": "Tone: bell brightness",
+   "B": "Motion: shimmer feedback",
+   "C": "Space: hall",
+   "D": "Character: grain scatter"
+  }
+ },
+ {
+  "num": 23,
+  "name": "Abyssal Drone",
+  "preset": "23 Abyssal Drone",
+  "part": "Part 3: Film and Fantasy",
+  "title": "A tension drone that never repeats",
+  "goal": "A deep, uneasy drone for horror and suspense: dark wavetables ring-modulated at a tritone, under a resonant filter, all drifting on slow random LFOs at unrelated speeds.",
+  "learn": [
+   "Ring modulation for unease",
+   "Several slow Smooth Rnd LFOs at unrelated rates",
+   "Very long envelopes",
+   "A long Lush reverb"
+  ],
+  "steps": [
+   {
+    "lead": "The dark source.",
+    "parts": [
+     "INIT.",
+     "<b>OSC 1</b>: Table <b>Dark Pad</b>, Wave <b>50%</b>, Tune <b>-24 st</b>, Unison <b>4</b>, Detune <b>30%</b>.",
+     "Right-click lane 1, slot 2 and choose <b>OSC 2</b> (VCF 1 leaves the grid).",
+     "<b>OSC 2</b>: Table <b>Ghost</b>, Wave <b>0%</b>, Tune <b>-12 st</b>, Volume <b>40%</b>."
+    ],
+    "why": null,
+    "tip": null
+   },
+   {
+    "lead": "Ring it at a tritone.",
+    "parts": [
+     "Click lane 1, slot 3 and choose <b>RING 1</b>.",
+     "<b>RING 1</b>: Source <b>Sine</b>, Tune <b>+6 st</b>, Mix <b>30%</b>."
+    ],
+    "why": "A ring modulator multiplies the signal by a sine, producing sum and difference frequencies. At 6 semitones, the tritone, those land on the most unstable intervals there are: instant unease.",
+    "tip": null
+   },
+   {
+    "lead": "A resonant filter.",
+    "parts": [
+     "Click lane 1, slot 4 and choose <b>VCF 1</b>.",
+     "<b>VCF 1</b>: Cutoff <b>300 Hz</b>, Reso <b>45%</b>, Keytrack <b>0%</b>."
+    ],
+    "why": null,
+    "tip": null
+   },
+   {
+    "lead": "Let everything drift.",
+    "parts": [
+     "<b>LFO 1</b>: Wave <b>Smooth Rnd</b>, Rate <b>0.08 Hz</b>, Mode <b>Free</b>.",
+     "<b>LFO 2</b>: Wave <b>Smooth Rnd</b>, Rate <b>0.05 Hz</b>, Mode <b>Free</b>.",
+     "<b>LFO 3</b>: Wave <b>Smooth Rnd</b>, Rate <b>0.11 Hz</b>, Mode <b>Free</b>.",
+     "Add these routings (right-click each target, Modulate with, then set the Amount in the MATRIX): <b>LFO 1</b> to <b>VCF 1 Cutoff</b> at <b>+15%</b>; <b>LFO 2</b> to <b>OSC 1 Wave</b> at <b>+30%</b>; <b>LFO 3</b> to <b>RING 1 Mix</b> at <b>+20%</b>."
+    ],
+    "why": "Three random LFOs at rates with no common multiple never line up the same way twice, so the drone keeps changing for as long as it plays.",
+    "tip": null
+   },
+   {
+    "lead": "Endless envelopes.",
+    "parts": [
+     "<b>ENV 1</b>: Attack <b>3.00 s</b>, Decay <b>2.00 s</b>, Sustain <b>100%</b>, Release <b>6.00 s</b>."
+    ],
+    "why": null,
+    "tip": null
+   },
+   {
+    "lead": "A vast, cold space.",
+    "parts": [
+     "<b>REVERB 1</b>: Model <b>Lush</b>, Size <b>90%</b>, Decay <b>12.00 s</b>, Damping <b>60%</b>, Mix <b>100%</b>.",
+     "<b>Lane 1</b> mixer: Aux 1 <b>40%</b>."
+    ],
+    "why": null,
+    "tip": null
+   },
+   {
+    "lead": "Map the controls.",
+    "parts": [
+     "<b>Ctrl A</b> (tone: filter): <b>VCF 1 Cutoff</b> at <b>+25%</b>.",
+     "<b>Ctrl B</b> (motion: stiller drift as you turn it up): <b>LFO 1 Amount</b> at <b>-50%</b>; <b>LFO 2 Amount</b> at <b>-50%</b>.",
+     "<b>Ctrl C</b> (space: depth): <b>Lane 1 Send Aux 1</b> at <b>+35%</b>.",
+     "<b>Ctrl D</b> (character: dissonance): <b>RING 1 Mix</b> at <b>+40%</b>."
+    ],
+    "why": null,
+    "tip": null
+   },
+   {
+    "lead": "Set the output level.",
+    "parts": [
+     "<b>Voice &amp; Output panel</b>: Master <b>-8.0 dB</b>."
+    ],
+    "why": "Every Recipes preset is level-matched to the factory presets, so set Master (in the Voice &amp; Output panel on the SYNTH page) to this value to hear your version at the same loudness as the finished preset.",
+    "tip": null
+   }
+  ],
+  "grid": [
+   "Lane 1: OSC 1 &gt; OSC 2 &gt; RING 1 &gt; VCF 1"
+  ],
+  "play": "Hold one or two low notes (A0 to E2) for as long as the scene needs. Then press HAUNT in the toolbar (Depth 40%, Speed 25%) and the whole patch begins to wander as well.",
+  "further": [
+   "Set RING 1 Tune to +1 st for a grinding, close dissonance, or +7 st for something nobler.",
+   "Add TEXTURE 1 on Aux 3 with Pitch -12 and Freeze for a frozen sub layer.",
+   "Change OSC 1 Table to Metallic for an industrial drone."
+  ],
+  "arp": null,
+  "macros": {
+   "A": "Tone: filter",
+   "B": "Motion: stiller drift as you turn it up",
+   "C": "Space: depth",
+   "D": "Character: dissonance"
+  }
+ },
+ {
+  "num": 24,
+  "name": "Tidal Glass",
+  "preset": "24 Tidal Glass",
+  "part": "Part 4: Ambient and Sound Design",
+  "title": "An evolving wavetable pad",
+  "goal": "A glassy pad that slowly changes colour like light through water: a looping MSEG morphs one wavetable while a slow LFO morphs another, with echoes and a huge reverb.",
+  "learn": [
+   "Wavetable morphing as the main movement",
+   "A looping MSEG and an LFO at different speeds",
+   "Panning with a random LFO",
+   "Delay into reverb"
+  ],
+  "steps": [
+   {
+    "lead": "Two wavetables.",
+    "parts": [
+     "INIT.",
+     "<b>OSC 1</b>: Table <b>Glass</b>, Wave <b>0%</b>, Unison <b>5</b>, Detune <b>20%</b>, Width <b>100%</b>.",
+     "Click lane 1, slot 3 and choose <b>VCF 1</b> (it moves from lane 1, slot 2).",
+     "Click lane 1, slot 2 and choose <b>OSC 2</b>.",
+     "<b>OSC 2</b>: Table <b>Spline Shapes</b>, Wave <b>50%</b>, Tune <b>+12 st</b>, Volume <b>35%</b>."
+    ],
+    "why": null,
+    "tip": null
+   },
+   {
+    "lead": "Morph OSC 1 with a looping MSEG.",
+    "parts": [
+     "Open <b>MSEG 1</b>, right-click and choose <b>Rise and fall</b>.",
+     "<b>MSEG 1</b>: Loop <b>Repeat</b>, Time <b>3.00x</b>.",
+     "With Repeat and Time 3x the hump takes 6 seconds and repeats.",
+     "Right-click <b>OSC 1 Wave</b> &gt; Modulate with &gt; MSEGs &gt; <b>MSEG 1</b>, then set matrix slot 1 Amount to <b>+80%</b>."
+    ],
+    "why": null,
+    "tip": null
+   },
+   {
+    "lead": "Morph OSC 2 with a slower LFO.",
+    "parts": [
+     "<b>LFO 1</b>: Wave <b>Triangle</b>, Rate <b>0.07 Hz</b>, Mode <b>Free</b>.",
+     "<b>LFO 2</b>: Wave <b>Smooth Rnd</b>, Rate <b>0.20 Hz</b>, Mode <b>Free</b>.",
+     "Add these routings (right-click each target, Modulate with, then set the Amount in the MATRIX): <b>LFO 1</b> to <b>OSC 2 Wave</b> at <b>+40%</b>; <b>LFO 2</b> to <b>OSC 2 Pan</b> at <b>+50%</b>."
+    ],
+    "why": "A 6-second MSEG against a 14-second LFO means the two layers drift in and out of step, so the blend keeps changing over minutes.",
+    "tip": null
+   },
+   {
+    "lead": "Soft filter and slow envelope.",
+    "parts": [
+     "<b>VCF 1</b>: Model <b>SVF</b>, Response <b>LP 12</b>, Cutoff <b>2.40 kHz</b>, Reso <b>20%</b>, Keytrack <b>30%</b>.",
+     "<b>ENV 1</b>: Attack <b>1.50 s</b>, Decay <b>3.00 s</b>, Sustain <b>85%</b>, Release <b>4.00 s</b>."
+    ],
+    "why": null,
+    "tip": null
+   },
+   {
+    "lead": "Echoes into a huge reverb.",
+    "parts": [
+     "<b>DELAY 1</b>: Mode <b>Ping Pong</b>, Sync <b>On</b>, Time L <b>1/4</b>, Time R <b>1/4</b>, Feedback <b>45%</b>, High Cut <b>4.00 kHz</b>, Mix <b>100%</b>.",
+     "<b>REVERB 1</b>: Model <b>Lush</b>, Size <b>90%</b>, Decay <b>8.00 s</b>, Mix <b>100%</b>.",
+     "<b>Lane 1</b> mixer: Aux 1 <b>45%</b>, Aux 2 <b>25%</b>."
+    ],
+    "why": null,
+    "tip": null
+   },
+   {
+    "lead": "Map the controls.",
+    "parts": [
+     "<b>Ctrl A</b> (tone: filter): <b>VCF 1 Cutoff</b> at <b>+25%</b>.",
+     "<b>Ctrl B</b> (motion: faster tide): <b>MSEG 1 Time</b> at <b>-30%</b>; <b>LFO 1 Rate</b> at <b>+15%</b>.",
+     "<b>Ctrl C</b> (space: echoes and reverb): <b>Lane 1 Send Aux 1</b> at <b>+30%</b>; <b>Lane 1 Send Aux 2</b> at <b>+25%</b>.",
+     "<b>Ctrl D</b> (character: shimmer): <b>OSC 2 Volume</b> at <b>+30%</b>."
+    ],
+    "why": null,
+    "tip": null
+   },
+   {
+    "lead": "Set the output level.",
+    "parts": [
+     "<b>Voice &amp; Output panel</b>: Master <b>-9.0 dB</b>."
+    ],
+    "why": "Every Recipes preset is level-matched to the factory presets, so set Master (in the Voice &amp; Output panel on the SYNTH page) to this value to hear your version at the same loudness as the finished preset.",
+    "tip": null
+   }
+  ],
+  "grid": [
+   "Lane 1: OSC 1 &gt; OSC 2 &gt; VCF 1"
+  ],
+  "play": "Hold rich chords (add the 7th or 9th) and let them evolve. It shines on long, sparse ambient parts.",
+  "further": [
+   "Change OSC 1 to the Bell Partials table for a chiming pad.",
+   "Switch OSC 1 Engine to Additive and set Stretch to +0.2 for an inharmonic, glassy shimmer.",
+   "Draw your own MSEG shape: a fast rise and long fall makes a \"breathing\" pad."
+  ],
+  "arp": null,
+  "macros": {
+   "A": "Tone: filter",
+   "B": "Motion: faster tide",
+   "C": "Space: echoes and reverb",
+   "D": "Character: shimmer"
+  }
+ },
+ {
+  "num": 25,
+  "name": "Frozen Breath",
+  "preset": "25 Frozen Breath",
+  "part": "Part 4: Ambient and Sound Design",
+  "title": "A granular cloud",
+  "goal": "A cloud of breathy, frozen texture: a filtered noise-and-choir source fed into TextureVerb, which scatters, reverses and smears it into a granular haze you can freeze.",
+  "learn": [
+   "TextureVerb: Grain, Density, Spread, Jitter and Reverse",
+   "Freeze",
+   "An effect chain on an aux bus",
+   "Macros on effects"
+  ],
+  "steps": [
+   {
+    "lead": "A breathy source.",
+    "parts": [
+     "INIT.",
+     "<b>OSC 1</b>: Table <b>Choir</b>, Wave <b>20%</b>.",
+     "Click lane 1, slot 3 and choose <b>VCF 1</b> (it moves from lane 1, slot 2).",
+     "Click lane 1, slot 2 and choose <b>NOISE 1</b>.",
+     "<b>NOISE 1</b>: Type <b>Pink</b>, Volume <b>30%</b>.",
+     "<b>VCF 1</b>: Model <b>SVF</b>, Response <b>BP 12</b>, Cutoff <b>1.20 kHz</b>, Reso <b>45%</b>, Keytrack <b>50%</b>.",
+     "<b>ENV 1</b>: Attack <b>2.00 s</b>, Decay <b>2.00 s</b>, Sustain <b>100%</b>, Release <b>5.00 s</b>."
+    ],
+    "why": null,
+    "tip": null
+   },
+   {
+    "lead": "Build the cloud on Aux 3.",
+    "parts": [
+     "On the EFFECTS page, click <b>Aux 3</b> slot 1 and choose <b>TEXTURE 1</b>.",
+     "<b>TEXTURE 1</b>: Grain <b>220 ms</b>, Density <b>80%</b>, Pitch <b>0 st</b>, Spread <b>50%</b>, Reverse <b>50%</b>, Feedback <b>70%</b>, Jitter <b>60%</b>, Damping <b>40%</b>, Mix <b>100%</b>.",
+     "On the EFFECTS page, click <b>Aux 3</b> slot 2 and choose <b>REVERB 2</b>.",
+     "<b>REVERB 2</b>: Model <b>Lush</b>, Size <b>80%</b>, Decay <b>8.00 s</b>, Mix <b>40%</b>.",
+     "<b>Lane 1</b> mixer: Aux 3 <b>60%</b>."
+    ],
+    "why": "Grain is how long each fragment is, Density how many overlap, Spread how far apart in time they are taken, Jitter how irregular the timing is and Reverse how many play backwards. Feedback recirculates the cloud so it builds. REVERB 2 after it on the same bus melts the grains together.",
+    "tip": null
+   },
+   {
+    "lead": "Freeze it.",
+    "parts": [
+     "Turn on <b>Freeze</b> on TEXTURE 1 while a chord is sounding, then let go of the keys. The cloud keeps churning on what it last heard. Play new notes over it, then turn Freeze off to let it fade. (Freeze is a switch, so it is left off in the preset; automate it in REAPER for timed freezes.)"
+    ],
+    "why": null,
+    "tip": null
+   },
+   {
+    "lead": "Map the controls.",
+    "parts": [
+     "<b>Ctrl A</b> (tone: source band): <b>VCF 1 Cutoff</b> at <b>+30%</b>.",
+     "<b>Ctrl B</b> (motion: grains pitch up, to +12 st): <b>TEXTURE 1 Pitch</b> at <b>+25%</b>.",
+     "<b>Ctrl C</b> (space: cloud): <b>Lane 1 Send Aux 3</b> at <b>+30%</b>; <b>TEXTURE 1 Feedback</b> at <b>+20%</b>.",
+     "<b>Ctrl D</b> (character: longer grains): <b>TEXTURE 1 Grain</b> at <b>+30%</b>."
+    ],
+    "why": null,
+    "tip": null
+   },
+   {
+    "lead": "Set the output level.",
+    "parts": [
+     "<b>Voice &amp; Output panel</b>: Master <b>-6.0 dB</b>."
+    ],
+    "why": "Every Recipes preset is level-matched to the factory presets, so set Master (in the Voice &amp; Output panel on the SYNTH page) to this value to hear your version at the same loudness as the finished preset.",
+    "tip": null
+   }
+  ],
+  "grid": [
+   "Lane 1: OSC 1 &gt; NOISE 1 &gt; VCF 1"
+  ],
+  "play": "Play slow chords, freeze, then play a melody over the frozen cloud.",
+  "further": [
+   "Set TEXTURE 1 Pitch to -12 for a dark, subterranean cloud.",
+   "Feed a plucked recipe (lesson 17) into the same TextureVerb settings for a granular harp.",
+   "Set Grain to 30 ms and Jitter to 100% for a crackling, insect-like texture."
+  ],
+  "arp": null,
+  "macros": {
+   "A": "Tone: source band",
+   "B": "Motion: grains pitch up, to +12 st",
+   "C": "Space: cloud",
+   "D": "Character: longer grains"
+  }
+ },
+ {
+  "num": 26,
+  "name": "Ascension Riser",
+  "preset": "26 Ascension Riser",
+  "part": "Part 4: Ambient and Sound Design",
+  "title": "A tempo-free riser",
+  "goal": "An eight-second riser: detuned saws and noise climb an octave while the filter opens, the detune widens and the reverb grows, all driven by one MSEG ramp.",
+  "learn": [
+   "Drawing a custom MSEG shape",
+   "One modulator driving five targets",
+   "Modulating sends",
+   "Building tension with several parameters at once"
+  ],
+  "steps": [
+   {
+    "lead": "The source.",
+    "parts": [
+     "INIT.",
+     "<b>OSC 1</b>: Wave <b>57%</b>, Unison <b>7</b>, Detune <b>15%</b>, Width <b>100%</b>.",
+     "Click lane 1, slot 3 and choose <b>VCF 1</b> (it moves from lane 1, slot 2).",
+     "Click lane 1, slot 2 and choose <b>NOISE 1</b>.",
+     "<b>NOISE 1</b>: Type <b>White</b>, Volume <b>10%</b>.",
+     "<b>VCF 1</b>: Cutoff <b>200 Hz</b>, Reso <b>40%</b>, Keytrack <b>0%</b>."
+    ],
+    "why": null,
+    "tip": null
+   },
+   {
+    "lead": "Draw an eight-second ramp.",
+    "parts": [
+     "Open <b>MSEG 1</b>. Right-click and choose <b>Ramp down (saw)</b>, which draws a line from top to bottom. Drag the first point to the bottom and the last point to the top: now it ramps up.",
+     "<b>MSEG 1</b>: Loop <b>One Shot</b>, Time <b>8.00x</b>.",
+     "The ramp is one grid unit long; Time 8x makes it last 8 seconds."
+    ],
+    "why": null,
+    "tip": null
+   },
+   {
+    "lead": "Let the ramp drive everything.",
+    "parts": [
+     "Add these routings (right-click each target, Modulate with, then set the Amount in the MATRIX): <b>MSEG 1</b> to <b>VCF 1 Cutoff</b> at <b>+60%</b>; <b>MSEG 1</b> to <b>OSC 1 Tune</b> at <b>+12.5%</b>; <b>MSEG 1</b> to <b>NOISE 1 Volume</b> at <b>+40%</b>; <b>MSEG 1</b> to <b>OSC 1 Detune</b> at <b>+30%</b>; <b>MSEG 1</b> to <b>Lane 1 Send Aux 1</b> at <b>+40%</b>."
+    ],
+    "why": "Tension comes from many things rising together: pitch (one octave), brightness, noise, width and space. Any one alone sounds like a filter sweep; all five sound like something is coming.",
+    "tip": null
+   },
+   {
+    "lead": "Envelope.",
+    "parts": [
+     "<b>ENV 1</b>: Attack <b>500 ms</b>, Decay <b>1.00 s</b>, Sustain <b>100%</b>, Release <b>3.00 s</b>."
+    ],
+    "why": null,
+    "tip": null
+   },
+   {
+    "lead": "Space.",
+    "parts": [
+     "<b>REVERB 1</b>: Model <b>Lush</b>, Size <b>85%</b>, Decay <b>6.00 s</b>, Mix <b>100%</b>.",
+     "<b>DELAY 1</b>: Mode <b>Ping Pong</b>, Sync <b>On</b>, Time L <b>1/8</b>, Time R <b>1/8</b>, Feedback <b>50%</b>, Mix <b>100%</b>.",
+     "<b>Lane 1</b> mixer: Aux 1 <b>10%</b>, Aux 2 <b>15%</b>."
+    ],
+    "why": null,
+    "tip": null
+   },
+   {
+    "lead": "Map the controls.",
+    "parts": [
+     "<b>Ctrl A</b> (tone: filter): <b>VCF 1 Cutoff</b> at <b>+20%</b>.",
+     "<b>Ctrl B</b> (motion: faster rise): <b>MSEG 1 Time</b> at <b>-40%</b>.",
+     "<b>Ctrl C</b> (space: echoes): <b>Lane 1 Send Aux 2</b> at <b>+30%</b>.",
+     "<b>Ctrl D</b> (grit: more noise): <b>NOISE 1 Volume</b> at <b>+30%</b>."
+    ],
+    "why": null,
+    "tip": null
+   },
+   {
+    "lead": "Set the output level.",
+    "parts": [
+     "<b>Voice &amp; Output panel</b>: Master <b>-7.5 dB</b>."
+    ],
+    "why": "Every Recipes preset is level-matched to the factory presets, so set Master (in the Voice &amp; Output panel on the SYNTH page) to this value to hear your version at the same loudness as the finished preset.",
+    "tip": null
+   }
+  ],
+  "grid": [
+   "Lane 1: OSC 1 &gt; NOISE 1 &gt; VCF 1"
+  ],
+  "play": "Start the note eight seconds before the drop. Release on the downbeat and let the reverb tail carry it.",
+  "further": [
+   "For a downlifter, drag the MSEG points back the other way (start high, end low) so everything falls.",
+   "Turn on MSEG 1 Sync and set Time to 4x: the one-unit ramp then lasts four beats, exactly one bar of 4/4 at the host tempo (8x makes it two bars), so it always lands on the downbeat.",
+   "Add LFO 1 (Square, synced, 1/16) to Lane 1 Volume via MSEG 1 for a stuttering, accelerating gate."
+  ],
+  "arp": null,
+  "macros": {
+   "A": "Tone: filter",
+   "B": "Motion: faster rise",
+   "C": "Space: echoes",
+   "D": "Grit: more noise"
+  }
+ },
+ {
+  "num": 27,
+  "name": "Northwind",
+  "preset": "27 Northwind",
+  "part": "Part 4: Ambient and Sound Design",
+  "title": "Wind and weather from noise",
+  "goal": "A convincing, ever-changing wind: whistling band-passed noise and a low rumble, gusting on random LFOs, with a diffuse comb adding eerie overtones.",
+  "learn": [
+   "Noise colours",
+   "Resonant band-pass for whistling",
+   "Random LFOs as weather",
+   "The Diffuse comb mode",
+   "Filter Spread for stereo"
+  ],
+  "steps": [
+   {
+    "lead": "The whistle.",
+    "parts": [
+     "INIT.",
+     "Right-click lane 1, slot 1 and choose <b>NOISE 1</b> (OSC 1 leaves the grid).",
+     "<b>NOISE 1</b>: Type <b>Pink</b>, Volume <b>60%</b>, Width <b>100%</b>.",
+     "<b>VCF 1</b>: Model <b>SVF</b>, Response <b>BP 12</b>, Cutoff <b>700 Hz</b>, Reso <b>75%</b>, Keytrack <b>0%</b>."
+    ],
+    "why": null,
+    "tip": null
+   },
+   {
+    "lead": "Gusts.",
+    "parts": [
+     "<b>LFO 1</b>: Wave <b>Smooth Rnd</b>, Rate <b>0.25 Hz</b>, Mode <b>Free</b>.",
+     "<b>LFO 2</b>: Wave <b>Smooth Rnd</b>, Rate <b>0.13 Hz</b>, Mode <b>Free</b>.",
+     "<b>LFO 3</b>: Wave <b>Smooth Rnd</b>, Rate <b>0.40 Hz</b>, Mode <b>Free</b>.",
+     "Add these routings (right-click each target, Modulate with, then set the Amount in the MATRIX): <b>LFO 1</b> to <b>VCF 1 Cutoff</b> at <b>+25%</b>; <b>LFO 2</b> to <b>NOISE 1 Volume</b> at <b>+25%</b>; <b>LFO 3</b> to <b>VCF 1 Spread</b> at <b>+50%</b>."
+    ],
+    "why": "The whistle wanders in pitch, the level gusts on a slower cycle, and Spread separates the left and right filters so the wind moves across the stereo field.",
+    "tip": null
+   },
+   {
+    "lead": "Eerie overtones.",
+    "parts": [
+     "Click lane 1, slot 3 and choose <b>COMB 1</b>.",
+     "<b>COMB 1</b>: Mode <b>Diffuse</b>, Feedback <b>+0.60</b>, Damping <b>50%</b>, Mix <b>30%</b>."
+    ],
+    "why": "Diffuse mode spreads the comb across four delay lines, a small metallic space that rings faintly in the wind like air across a chimney.",
+    "tip": null
+   },
+   {
+    "lead": "A low rumble.",
+    "parts": [
+     "Click lane 2, slot 1 and choose <b>NOISE 2</b>.",
+     "<b>NOISE 2</b>: Type <b>Brown</b>, Volume <b>40%</b>.",
+     "Click lane 2, slot 2 and choose <b>VCF 2</b>.",
+     "<b>VCF 2</b>: Model <b>Ladder</b>, Cutoff <b>250 Hz</b>, Reso <b>10%</b>, Keytrack <b>0%</b>."
+    ],
+    "why": null,
+    "tip": null
+   },
+   {
+    "lead": "Envelope and space.",
+    "parts": [
+     "<b>ENV 1</b>: Attack <b>1.50 s</b>, Decay <b>1.00 s</b>, Sustain <b>100%</b>, Release <b>3.00 s</b>.",
+     "<b>REVERB 1</b>: Model <b>Classic</b>, Size <b>80%</b>, Decay <b>4.00 s</b>, Mix <b>100%</b>.",
+     "<b>Lane 1</b> mixer: Aux 1 <b>30%</b>."
+    ],
+    "why": null,
+    "tip": null
+   },
+   {
+    "lead": "Map the controls.",
+    "parts": [
+     "<b>Ctrl A</b> (tone: whistle pitch): <b>VCF 1 Cutoff</b> at <b>+25%</b>.",
+     "<b>Ctrl B</b> (motion: stronger gusts): <b>LFO 1 Rate</b> at <b>+20%</b>; <b>LFO 2 Rate</b> at <b>+20%</b>.",
+     "<b>Ctrl C</b> (space: open plain): <b>Lane 1 Send Aux 1</b> at <b>+30%</b>.",
+     "<b>Ctrl D</b> (character: from whistling breeze to roaring storm): <b>VCF 1 Reso</b> at <b>-40%</b>; <b>NOISE 2 Volume</b> at <b>+30%</b>."
+    ],
+    "why": null,
+    "tip": null
+   },
+   {
+    "lead": "Set the output level.",
+    "parts": [
+     "<b>Voice &amp; Output panel</b>: Master <b>0.0 dB</b>."
+    ],
+    "why": "Every Recipes preset is level-matched to the factory presets, so set Master (in the Voice &amp; Output panel on the SYNTH page) to this value to hear your version at the same loudness as the finished preset.",
+    "tip": null
+   }
+  ],
+  "grid": [
+   "Lane 1: NOISE 1 &gt; VCF 1 &gt; COMB 1",
+   "Lane 2: NOISE 2 &gt; VCF 2"
+  ],
+  "play": "Hold any key: pitch does not matter. Layer two notes for two independent winds.",
+  "further": [
+   "Change NOISE 1 to Crackle (Density 30%) and lower VCF 1 to 2 kHz for rain on a roof.",
+   "Set VCF 1 Reso to 90% for a howling, ghostly wind.",
+   "Map the mod wheel to VCF 1 Cutoff and perform the gusts by hand."
+  ],
+  "arp": null,
+  "macros": {
+   "A": "Tone: whistle pitch",
+   "B": "Motion: stronger gusts",
+   "C": "Space: open plain",
+   "D": "Character: from whistling breeze to roaring storm"
+  }
+ },
+ {
+  "num": 28,
+  "name": "Broken Automaton",
+  "preset": "28 Broken Automaton",
+  "part": "Part 4: Ambient and Sound Design",
+  "title": "A glitch rhythm from step sequencers",
+  "goal": "A stuttering, broken-machine rhythm: a mapper gates the volume in a sixteen-step pattern, a second mapper jumps the pitch, and a synced sample-and-hold LFO crushes and morphs every step differently.",
+  "learn": [
+   "A mapper as a rhythmic gate",
+   "A second mapper as a pitch sequencer",
+   "Synced sample-and-hold",
+   "The Decimate shaper for lo-fi crunch",
+   "A synced square LFO for ping-pong panning"
+  ],
+  "steps": [
+   {
+    "lead": "A digital source, crunched.",
+    "parts": [
+     "INIT.",
+     "<b>OSC 1</b>: Table <b>Digital Bits</b>, Wave <b>40%</b>.",
+     "Click lane 1, slot 3 and choose <b>VCF 1</b> (it moves from lane 1, slot 2).",
+     "Click lane 1, slot 2 and choose <b>SHAPE 1</b>.",
+     "<b>SHAPE 1</b>: Mode <b>Decimate</b>, Drive <b>40%</b>, Mix <b>100%</b>.",
+     "<b>VCF 1</b>: Model <b>SVF</b>, Response <b>LP 12</b>, Cutoff <b>4.00 kHz</b>, Reso <b>20%</b>."
+    ],
+    "why": "Decimate holds samples to lower the effective sample rate: deliberately aliased, metallic crunch.",
+    "tip": null
+   },
+   {
+    "lead": "A sixteen-step gate.",
+    "parts": [
+     "Open <b>MAP 1</b>.",
+     "<b>MAP 1</b>: Mode <b>Step Seq</b>, Steps <b>16</b>, Division <b>1/16</b>.",
+     "Draw the 16 bars: on the steps marked \"down\" pull the bar to the bottom, leave the others at the centre line. Pattern: on, down, on, on, down, on, down, down, on, on, down, on, down, on, on, down.",
+     "Right-click <b>Lane 1 Volume</b> &gt; Modulate with &gt; Mappers &gt; <b>Map 1</b>, then set matrix slot 1 Amount to <b>+60%</b>."
+    ],
+    "why": "A bar at the centre leaves the lane at full volume; a bar at the bottom pulls it down by 60% of the volume range, which is effectively silence. The result is a stuttering rhythmic gate.",
+    "tip": null
+   },
+   {
+    "lead": "A pitch sequence.",
+    "parts": [
+     "Open <b>MAP 2</b>, right-click and choose <b>Random</b>.",
+     "<b>MAP 2</b>: Mode <b>Step Seq</b>, Steps <b>12</b>, Division <b>1/16</b>.",
+     "The finished preset has its own random pattern; yours will differ, which is the point. Steps 12 makes it cycle against the 16-step gate.",
+     "Right-click <b>OSC 1 Tune</b> &gt; Modulate with &gt; Mappers &gt; <b>Map 2</b>, then set matrix slot 2 Amount to <b>+12.5%</b>."
+    ],
+    "why": "With +12.5% (12 semitones) a full bar is an octave up. Intervals that fall between semitones sound broken and mechanical, which suits this patch.",
+    "tip": null
+   },
+   {
+    "lead": "Crush and morph every step.",
+    "parts": [
+     "<b>LFO 1</b>: Wave <b>S&H</b>, Sync <b>On</b>, Division <b>1/16</b>, Mode <b>Retrig</b>.",
+     "<b>LFO 2</b>: Wave <b>Square</b>, Sync <b>On</b>, Division <b>1/8</b>, Mode <b>Retrig</b>.",
+     "Add these routings (right-click each target, Modulate with, then set the Amount in the MATRIX): <b>LFO 1</b> to <b>SHAPE 1 Drive</b> at <b>+30%</b>; <b>LFO 1</b> to <b>OSC 1 Wave</b> at <b>+40%</b>; <b>LFO 2</b> to <b>Lane 1 Pan</b> at <b>+40%</b>."
+    ],
+    "why": "LFO 1 picks a new random value on every sixteenth, so each step has its own crunch and timbre. LFO 2, a synced square, throws the lane left and right every eighth note.",
+    "tip": null
+   },
+   {
+    "lead": "Envelope and echoes.",
+    "parts": [
+     "<b>ENV 1</b>: Attack <b>1.0 ms</b>, Decay <b>1.00 s</b>, Sustain <b>100%</b>, Release <b>200 ms</b>.",
+     "<b>DELAY 1</b>: Mode <b>Ping Pong</b>, Sync <b>On</b>, Time L <b>1/16</b>, Time R <b>1/16</b>, Feedback <b>30%</b>, Mix <b>100%</b>.",
+     "<b>Lane 1</b> mixer: Aux 2 <b>20%</b>."
+    ],
+    "why": null,
+    "tip": null
+   },
+   {
+    "lead": "Map the controls.",
+    "parts": [
+     "<b>Ctrl A</b> (tone: filter): <b>VCF 1 Cutoff</b> at <b>+25%</b>.",
+     "<b>Ctrl B</b> (motion: fewer pitch jumps as you turn it up): <b>MAP 2 Amount</b> at <b>-60%</b>.",
+     "<b>Ctrl C</b> (space: echoes): <b>Lane 1 Send Aux 2</b> at <b>+30%</b>.",
+     "<b>Ctrl D</b> (grit: crunch): <b>SHAPE 1 Drive</b> at <b>+35%</b>."
+    ],
+    "why": null,
+    "tip": null
+   },
+   {
+    "lead": "Set the output level.",
+    "parts": [
+     "<b>Voice &amp; Output panel</b>: Master <b>-12.0 dB</b>."
+    ],
+    "why": "Every Recipes preset is level-matched to the factory presets, so set Master (in the Voice &amp; Output panel on the SYNTH page) to this value to hear your version at the same loudness as the finished preset.",
+    "tip": null
+   }
+  ],
+  "grid": [
+   "Lane 1: OSC 1 &gt; SHAPE 1 &gt; VCF 1"
+  ],
+  "play": "Hold one note; change notes on the bar. Works from 90 to 160 BPM.",
+  "further": [
+   "Set MAP 1 Division to 1/32 for a buzzing, tape-stop-like stutter.",
+   "Set Map 2 Steps to 7 for an even more irregular melody.",
+   "Change OSC 1 to an FM module (Ratio 2.5) for metallic glitches."
+  ],
+  "arp": null,
+  "macros": {
+   "A": "Tone: filter",
+   "B": "Motion: fewer pitch jumps as you turn it up",
+   "C": "Space: echoes",
+   "D": "Grit: crunch"
+  }
+ },
+ {
+  "num": 29,
+  "name": "Clockwork Rain",
+  "preset": "29 Clockwork Rain",
+  "part": "Part 4: Ambient and Sound Design",
+  "title": "A generative physical-modelling texture",
+  "goal": "A gently self-playing texture of tiny glass and metal strikes, like rain on a clockwork machine: a patterned exciter strikes a glass resonator, and random LFOs keep changing the strike and the body.",
+  "learn": [
+   "The Pattern exciter mode",
+   "Random modulation of physical parameters",
+   "Comb Diffuse as a small metal room",
+   "Generative patches"
+  ],
+  "steps": [
+   {
+    "lead": "Repeated strikes.",
+    "parts": [
+     "INIT.",
+     "Right-click lane 1, slot 1 and choose <b>EXC 1</b> (OSC 1 leaves the grid).",
+     "<b>EXC 1</b>: Mode <b>Pattern</b>, Rate <b>9.00 Hz</b>, Decay <b>5.0 ms</b>, Color <b>+0.50</b>, Level <b>70%</b>."
+    ],
+    "why": "Pattern mode strikes again and again at Rate, 9 times a second here, for as long as you hold the key.",
+    "tip": null
+   },
+   {
+    "lead": "A glass body.",
+    "parts": [
+     "Right-click lane 1, slot 2 and choose <b>RES 1</b> (VCF 1 leaves the grid).",
+     "<b>RES 1</b>: Profile <b>Glass</b>, Decay <b>1.80 s</b>, Damping <b>30%</b>, Spread <b>40%</b>, Mix <b>100%</b>."
+    ],
+    "why": null,
+    "tip": null
+   },
+   {
+    "lead": "A small metal room.",
+    "parts": [
+     "Click lane 1, slot 3 and choose <b>COMB 1</b>.",
+     "<b>COMB 1</b>: Mode <b>Diffuse</b>, Feedback <b>+0.75</b>, Damping <b>40%</b>, Mix <b>35%</b>.",
+     "Click lane 1, slot 4 and choose <b>VCF 1</b>.",
+     "<b>VCF 1</b>: Model <b>SVF</b>, Response <b>LP 12</b>, Cutoff <b>9.00 kHz</b>, Reso <b>0%</b>, Keytrack <b>0%</b>."
+    ],
+    "why": null,
+    "tip": null
+   },
+   {
+    "lead": "Make every strike different.",
+    "parts": [
+     "<b>LFO 1</b>: Wave <b>S&H</b>, Rate <b>2.70 Hz</b>, Mode <b>Free</b>.",
+     "<b>LFO 2</b>: Wave <b>S&H</b>, Rate <b>3.90 Hz</b>, Mode <b>Free</b>.",
+     "<b>LFO 3</b>: Wave <b>Smooth Rnd</b>, Rate <b>0.30 Hz</b>, Mode <b>Free</b>.",
+     "Add these routings (right-click each target, Modulate with, then set the Amount in the MATRIX): <b>LFO 1</b> to <b>RES 1 Bright</b> at <b>+40%</b>; <b>LFO 2</b> to <b>EXC 1 Color</b> at <b>+50%</b>; <b>LFO 3</b> to <b>EXC 1 Rate</b> at <b>+15%</b>."
+    ],
+    "why": "Two sample-and-hold LFOs at unrelated rates change the body's brightness and the strike's hardness, while a slow random LFO speeds up and slows down the rain. Nothing repeats.",
+    "tip": null
+   },
+   {
+    "lead": "Envelope and space.",
+    "parts": [
+     "<b>ENV 1</b>: Attack <b>200 ms</b>, Decay <b>1.00 s</b>, Sustain <b>100%</b>, Release <b>3.00 s</b>.",
+     "<b>REVERB 1</b>: Model <b>Classic</b>, Size <b>60%</b>, Decay <b>3.00 s</b>, Mix <b>100%</b>.",
+     "<b>DELAY 1</b>: Mode <b>Ping Pong</b>, Sync <b>On</b>, Time L <b>1/8.</b>, Time R <b>1/8.</b>, Feedback <b>40%</b>, Mix <b>100%</b>.",
+     "<b>Lane 1</b> mixer: Aux 1 <b>30%</b>, Aux 2 <b>25%</b>."
+    ],
+    "why": null,
+    "tip": null
+   },
+   {
+    "lead": "Map the controls.",
+    "parts": [
+     "<b>Ctrl A</b> (tone: brightness): <b>VCF 1 Cutoff</b> at <b>+15%</b>; <b>RES 1 Bright</b> at <b>+30%</b>.",
+     "<b>Ctrl B</b> (motion: heavier rain): <b>EXC 1 Rate</b> at <b>+25%</b>.",
+     "<b>Ctrl C</b> (space: echoes): <b>Lane 1 Send Aux 1</b> at <b>+25%</b>; <b>Lane 1 Send Aux 2</b> at <b>+25%</b>.",
+     "<b>Ctrl D</b> (character: metal): <b>COMB 1 Mix</b> at <b>+40%</b>."
+    ],
+    "why": null,
+    "tip": null
+   },
+   {
+    "lead": "Set the output level.",
+    "parts": [
+     "<b>Voice &amp; Output panel</b>: Master <b>-2.0 dB</b>."
+    ],
+    "why": "Every Recipes preset is level-matched to the factory presets, so set Master (in the Voice &amp; Output panel on the SYNTH page) to this value to hear your version at the same loudness as the finished preset.",
+    "tip": null
+   }
+  ],
+  "grid": [
+   "Lane 1: EXC 1 &gt; RES 1 &gt; COMB 1 &gt; VCF 1"
+  ],
+  "play": "Hold two or three high notes, a fifth or an octave apart, and leave them. Each note is its own tuned body.",
+  "further": [
+   "Change RES 1 Profile to Marimba for wooden rain.",
+   "Set EXC 1 Rate to 2 Hz for a slow, music-box-like drip.",
+   "Route Key Follow to EXC 1 Rate (+20%) so higher notes rain faster."
+  ],
+  "arp": null,
+  "macros": {
+   "A": "Tone: brightness",
+   "B": "Motion: heavier rain",
+   "C": "Space: echoes",
+   "D": "Character: metal"
+  }
+ },
+ {
+  "num": 30,
+  "name": "Seance Room",
+  "preset": "30 Seance Room",
+  "part": "Part 4: Ambient and Sound Design",
+  "title": "A haunted texture, and Haunt",
+  "goal": "A ghostly, inharmonic texture: additive partials stretched off the harmonic series, ring-modulated and phased, with a reversed, octave-down TextureVerb shadow. Then Haunt makes the whole patch wander.",
+  "learn": [
+   "The Additive engine and Stretch",
+   "The Phaser filter model",
+   "TextureVerb pitched down and reversed",
+   "Haunt with Follow and Capture"
+  ],
+  "steps": [
+   {
+    "lead": "Stretched partials.",
+    "parts": [
+     "INIT.",
+     "<b>OSC 1</b>: Table <b>Ghost</b>, Engine <b>Additive</b>, Partials <b>24</b>, Stretch <b>-0.30</b>, Wave <b>30%</b>."
+    ],
+    "why": "The Additive engine rebuilds the table from sine partials. Negative Stretch squeezes them below the harmonic series, so the tone sounds hollow, ghostly and slightly out of this world.",
+    "tip": null
+   },
+   {
+    "lead": "Ring and phase.",
+    "parts": [
+     "Click lane 1, slot 3 and choose <b>VCF 1</b> (it moves from lane 1, slot 2).",
+     "Click lane 1, slot 2 and choose <b>RING 1</b>.",
+     "<b>RING 1</b>: Source <b>Triangle</b>, Tune <b>+6 st</b>, Fine <b>+50 ct</b>, Mix <b>40%</b>.",
+     "<b>VCF 1</b>: Model <b>Phaser</b>, Cutoff <b>800 Hz</b>, Reso <b>60%</b>, Keytrack <b>0%</b>."
+    ],
+    "why": "The Phaser model is eight all-pass stages with feedback: sweeping notches rather than a slope.",
+    "tip": null
+   },
+   {
+    "lead": "Drift.",
+    "parts": [
+     "<b>LFO 1</b>: Wave <b>Smooth Rnd</b>, Rate <b>0.10 Hz</b>, Mode <b>Free</b>.",
+     "Add these routings (right-click each target, Modulate with, then set the Amount in the MATRIX): <b>LFO 1</b> to <b>VCF 1 Cutoff</b> at <b>+20%</b>; <b>LFO 1</b> to <b>RING 1 Fine</b> at <b>+20%</b>."
+    ],
+    "why": null,
+    "tip": null
+   },
+   {
+    "lead": "Slow envelope and a reversed shadow.",
+    "parts": [
+     "<b>ENV 1</b>: Attack <b>2.00 s</b>, Decay <b>1.00 s</b>, Sustain <b>100%</b>, Release <b>5.00 s</b>.",
+     "On the EFFECTS page, click <b>Aux 3</b> slot 1 and choose <b>TEXTURE 1</b>.",
+     "<b>TEXTURE 1</b>: Pitch <b>-12 st</b>, Reverse <b>60%</b>, Feedback <b>50%</b>, Grain <b>200 ms</b>, Mix <b>100%</b>.",
+     "<b>REVERB 1</b>: Model <b>Lush</b>, Size <b>85%</b>, Decay <b>7.00 s</b>, Mix <b>100%</b>.",
+     "<b>Lane 1</b> mixer: Aux 1 <b>35%</b>, Aux 3 <b>35%</b>."
+    ],
+    "why": null,
+    "tip": null
+   },
+   {
+    "lead": "Map the controls.",
+    "parts": [
+     "<b>Ctrl A</b> (tone: phaser): <b>VCF 1 Cutoff</b> at <b>+25%</b>.",
+     "<b>Ctrl B</b> (motion: drift): <b>LFO 1 Rate</b> at <b>+20%</b>.",
+     "<b>Ctrl C</b> (space: shadow and hall): <b>Lane 1 Send Aux 3</b> at <b>+30%</b>; <b>Lane 1 Send Aux 1</b> at <b>+25%</b>.",
+     "<b>Ctrl D</b> (character: stranger): <b>RING 1 Mix</b> at <b>+40%</b>; <b>OSC 1 Stretch</b> at <b>-20%</b>."
+    ],
+    "why": null,
+    "tip": null
+   },
+   {
+    "lead": "Now haunt it.",
+    "parts": [
+     "Press <b>HAUNT</b> in the toolbar and set <b>Depth</b> to about 45% and <b>Speed</b> to about 30%. Every unlocked control starts to wander around its setting; pale blue ghost pointers show where each knob has drifted. Turn on <b>FOLLOW</b> and the drift grows when you play hard and settles when you stop. When it lands somewhere you love, press <b>CAPTURE</b> to keep it. (Haunt is a performance setting, so it is not stored in the preset.)"
+    ],
+    "why": null,
+    "tip": null
+   },
+   {
+    "lead": "Set the output level.",
+    "parts": [
+     "<b>Voice &amp; Output panel</b>: Master <b>-5.0 dB</b>."
+    ],
+    "why": "Every Recipes preset is level-matched to the factory presets, so set Master (in the Voice &amp; Output panel on the SYNTH page) to this value to hear your version at the same loudness as the finished preset.",
+    "tip": null
+   }
+  ],
+  "grid": [
+   "Lane 1: OSC 1 &gt; RING 1 &gt; VCF 1"
+  ],
+  "play": "Hold a cluster or a tritone in the middle of the keyboard and let it breathe. With Follow on, dig in to make it stir.",
+  "further": [
+   "Set OSC 1 Stretch to +0.4 for a brighter, bell-like ghost.",
+   "Close the Modulators padlock before haunting so only the sound, not the movement, wanders.",
+   "Set TEXTURE 1 Pitch to -24 and Feedback to 80% for a deep, bottomless shadow."
+  ],
+  "arp": null,
+  "macros": {
+   "A": "Tone: phaser",
+   "B": "Motion: drift",
+   "C": "Space: shadow and hall",
+   "D": "Character: stranger"
+  }
+ },
+ {
+  "num": 31,
+  "name": "Wanderer Compass",
+  "preset": "31 Wanderer Compass",
+  "part": "Part 4: Ambient and Sound Design",
+  "title": "A one-hand morph on the XY pads",
+  "goal": "A pad designed to be played with the mouse as much as the keys: XY 1 morphs the tone between four characters (dark, bright, resonant and folded) and XY 2 moves it through space.",
+  "learn": [
+   "Assigning several targets to an XY pad",
+   "Designing for four corners",
+   "XY pads as global performance sources"
+  ],
+  "steps": [
+   {
+    "lead": "The sound at the centre.",
+    "parts": [
+     "INIT.",
+     "<b>OSC 1</b>: Table <b>Phase Warp</b>, Wave <b>0%</b>, Unison <b>3</b>, Detune <b>15%</b>.",
+     "Right-click lane 1, slot 2 and choose <b>OSC 2</b> (VCF 1 leaves the grid).",
+     "<b>OSC 2</b>: Table <b>Organ Bars</b>, Wave <b>50%</b>, Tune <b>+12 st</b>, Volume <b>40%</b>.",
+     "Click lane 1, slot 3 and choose <b>VCF 1</b>.",
+     "<b>VCF 1</b>: Cutoff <b>1.20 kHz</b>, Reso <b>25%</b>, Keytrack <b>50%</b>.",
+     "Click lane 1, slot 4 and choose <b>SHAPE 1</b>.",
+     "<b>SHAPE 1</b>: Mode <b>Wavefold</b>, Drive <b>50%</b>, Mix <b>0%</b>.",
+     "<b>ENV 1</b>: Attack <b>400 ms</b>, Decay <b>1.50 s</b>, Sustain <b>90%</b>, Release <b>1.50 s</b>."
+    ],
+    "why": null,
+    "tip": null
+   },
+   {
+    "lead": "XY 1: left to right is dark to bright.",
+    "parts": [
+     "Open the XY page.",
+     "XY 1 X axis, target box 1: <b>OSC 1 Wave</b> at <b>+60%</b>.",
+     "XY 1 X axis, target box 2: <b>VCF 1 Cutoff</b> at <b>+35%</b>."
+    ],
+    "why": "The centre of a pad is the sound as stored. Moving right pushes each X target up by its amount, moving left pushes it down by the same amount.",
+    "tip": null
+   },
+   {
+    "lead": "XY 1: bottom to top is smooth to resonant and folded.",
+    "parts": [
+     "XY 1 Y axis, target box 1: <b>VCF 1 Reso</b> at <b>+30%</b>.",
+     "XY 1 Y axis, target box 2: <b>SHAPE 1 Mix</b> at <b>+60%</b>."
+    ],
+    "why": "Now the four corners are four different sounds: dark and smooth bottom left, bright and smooth bottom right, dark and folded top left, bright, folded and screaming top right.",
+    "tip": null
+   },
+   {
+    "lead": "XY 2: space.",
+    "parts": [
+     "<b>REVERB 1</b>: Model <b>Lush</b>, Size <b>80%</b>, Decay <b>5.00 s</b>, Mix <b>100%</b>.",
+     "<b>DELAY 1</b>: Mode <b>Ping Pong</b>, Sync <b>On</b>, Time L <b>1/8.</b>, Time R <b>1/8.</b>, Feedback <b>45%</b>, Mix <b>100%</b>.",
+     "<b>Lane 1</b> mixer: Aux 1 <b>20%</b>, Aux 2 <b>10%</b>.",
+     "XY 2 X axis, target box 1: <b>Lane 1 Send Aux 1</b> at <b>+50%</b>.",
+     "XY 2 Y axis, target box 1: <b>Lane 1 Send Aux 2</b> at <b>+40%</b>."
+    ],
+    "why": null,
+    "tip": null
+   },
+   {
+    "lead": "Map the controls.",
+    "parts": [
+     "<b>Ctrl A</b> (tone: filter): <b>VCF 1 Cutoff</b> at <b>+25%</b>.",
+     "<b>LFO 1</b>: Wave <b>Triangle</b>, Rate <b>0.20 Hz</b>, Mode <b>Free</b>.",
+     "Right-click <b>OSC 1 Wave</b> &gt; Modulate with &gt; LFOs &gt; <b>LFO 1</b>, then set matrix slot 2 Amount to <b>+25%</b> and its Via to <b>Macro B</b>.",
+     "<b>Ctrl C</b> (space: reverb): <b>Lane 1 Send Aux 1</b> at <b>+30%</b>.",
+     "<b>Ctrl D</b> (grit: fold): <b>SHAPE 1 Mix</b> at <b>+50%</b>."
+    ],
+    "why": null,
+    "tip": null
+   },
+   {
+    "lead": "Set the output level.",
+    "parts": [
+     "<b>Voice &amp; Output panel</b>: Master <b>-10.5 dB</b>."
+    ],
+    "why": "Every Recipes preset is level-matched to the factory presets, so set Master (in the Voice &amp; Output panel on the SYNTH page) to this value to hear your version at the same loudness as the finished preset.",
+    "tip": null
+   }
+  ],
+  "grid": [
+   "Lane 1: OSC 1 &gt; OSC 2 &gt; VCF 1 &gt; SHAPE 1"
+  ],
+  "play": "Hold a chord with the left hand and drag the XY 1 dot slowly around the corners with the mouse. Record the movement as automation of XY 1 X and XY 1 Y in REAPER.",
+  "further": [
+   "Assign OSC 2 Volume (+40%) to XY 1 Y as well, so the top of the pad adds the organ layer.",
+   "Use XY 1 X as a modulation source in the MATRIX (for example to LFO 1 Rate) so the pad position also changes the speed of movement.",
+   "Link the pads to a hardware XY controller with REAPER's parameter learn."
+  ],
+  "arp": null,
+  "macros": {
+   "A": "Tone: filter",
+   "B": "Motion: slow wavetable sweep",
+   "C": "Space: reverb",
+   "D": "Grit: fold"
+  }
+ }
+]

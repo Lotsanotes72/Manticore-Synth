@@ -129,7 +129,12 @@ juce::String ParamDef::format (float v) const
     }
     if (unit == "dB") return (v <= min + 0.01f && min <= -59.0f) ? juce::String ("-inf dB") : (v > 0.05f ? "+" : "") + num (v, 1) + " dB";
     if (unit == "%") return num (v * 100.0f, 0) + "%";
-    if (unit == "%b") return (v > 0.005f ? "+" : "") + num (v * 100.0f, 0) + "%";
+    if (unit == "%b")
+    {
+        // small amounts (vibrato depths) keep one decimal so 0.4% does not read as 0%
+        const bool fine = std::abs (v * 1000.0f - (float) juce::roundToInt (v * 100.0f) * 10.0f) > 0.5f;
+        return (v > 0.0005f ? "+" : "") + num (v * 100.0f, fine ? 1 : 0) + "%";
+    }
     if (unit == "st") return (v > 0.005f ? "+" : "") + num (v, step >= 1.0f ? 0 : 2) + " st";
     if (unit == "ct") return (v > 0.05f ? "+" : "") + num (v, 0) + " ct";
     if (unit == "ms") return v >= 1000.0f ? num (v / 1000.0f, 2) + " s" : num (v, v < 10.0f ? 1 : 0) + " ms";
@@ -457,7 +462,7 @@ void modModules (Builder& B, Catalogue& cat)
         B.c (mathp::srcB, "srcb", "Source B", mathSrc, 0, "Second input (or the control amount for Lag and Quantize).");
         B.c (mathp::opr, "op", "Operation", { "A + B", "A - B", "A x B", "Max", "Min", "Average", "Lag A by B", "Quantize A by B", "Abs A", "Invert A" }, 0,
              "How A and B are combined.");
-        B.f (mathp::amount, "amount", "Amount", -1, 1, 1, "bp", "Output scaling (negative inverts).");
+        B.f (mathp::amount, "amount", "Amount", -1, 1, 1, "%b", "Output scaling (negative inverts).");
     }
 }
 
@@ -624,7 +629,7 @@ void globalParams (Builder& B)
         B.gc (id::mtx (i, "src"), M + "Source", "Source", srcs, 0, "Modulation source.");
         B.gc (id::mtx (i, "via"), M + "Via", "Via", srcs, 0, "Optional second source that scales this connection (for example Mod Wheel).");
         B.gc (id::mtx (i, "dst"), M + "Target", "Target", { "None" }, 0, "Parameter being modulated.");   // filled after the catalogue is complete
-        B.gf (id::mtx (i, "amt"), M + "Amount", "Amount", -1, 1, 0, "bp", "Modulation depth (negative inverts). 100% sweeps the full range of the target.");
+        B.gf (id::mtx (i, "amt"), M + "Amount", "Amount", -1, 1, 0, "%b", "Modulation depth (negative inverts). 100% sweeps the full range of the target.");
     }
 
     // macros and voice
@@ -672,7 +677,7 @@ void globalParams (Builder& B)
             {
                 const auto T = P + axisName[a] + " Target " + juce::String (k + 1) + " ";
                 B.gc (id::xyTarget (n, a, k, "dst"), T + "Param", "Target", { "None" }, 0, "Parameter moved by this axis of the pad.");
-                B.gf (id::xyTarget (n, a, k, "amt"), T + "Amount", "Amount", -1, 1, 0, "bp",
+                B.gf (id::xyTarget (n, a, k, "amt"), T + "Amount", "Amount", -1, 1, 0, "%b",
                       "How far the target moves when the pad is at the edge (negative moves it the other way).");
             }
     }

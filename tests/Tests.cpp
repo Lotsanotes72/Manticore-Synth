@@ -1054,6 +1054,69 @@ int main (int argc, char** argv)
         writeWav (b, 48000.0, juce::File (argv[3]));
         std::cout << "peak " << st.peak << " loudest " << st.loudest << "\n";
     }
+    else if (cmd == "audition")
+    {
+        // audition <presets.json> <outdir>: renders the standard phrase (stats like 'render') and, when a preset has an
+        // "aud" object {len, notes: [[time, note, dur, vel]...], mw: mod wheel}, that phrase too
+        auto arr = juce::JSON::parse (juce::File (argv[2]));
+        juce::File out (argv[3]);
+        out.createDirectory();
+        juce::String stats = "[";
+        for (int i = 0; i < arr.size(); ++i)
+        {
+            const auto& v = arr[i];
+            ManticoreProcessor p;
+            p.applyPresetVar (v);
+            juce::AudioBuffer<float> b;
+            auto st = renderPhrase (p, 48000.0, &b, true);
+            writeWav (b, 48000.0, out.getChildFile (juce::String (i) + "_std.wav"));
+            stats << (i ? "," : "") << "{\"name\":" << juce::JSON::toString (v["name"]) << ",\"peak\":" << st.peak
+                  << ",\"loudest\":" << st.loudest << ",\"finite\":" << (st.finite ? "true" : "false") << "}";
+            const auto aud = v["aud"];
+            if (aud.isObject())
+            {
+                ManticoreProcessor q;
+                q.applyPresetVar (v);
+                const double sr = 48000.0;
+                const int total = (int) (sr * (double) aud["len"]);
+                q.prepareToPlay (sr, 256);
+                if (aud.hasProperty ("macros"))
+                    for (int k = 0; k < 4; ++k)
+                        if (auto* prm = q.apvts.getParameter (juce::String ("macro_") + juce::String::charToString ((juce::juce_wchar) ('a' + k))))
+                            prm->setValueNotifyingHost ((float) (double) aud["macros"][k]);
+                juce::AudioBuffer<float> o (2, total), buf (2, 256);
+                o.clear();
+                struct E { int pos; int note; int vel; bool on; };
+                std::vector<E> ev;
+                if (auto* ns = aud["notes"].getArray())
+                    for (auto& nv : *ns)
+                    {
+                        const int t0 = (int) (sr * (double) nv[0]);
+                        ev.push_back ({ t0, (int) nv[1], (int) nv[3], true });
+                        ev.push_back ({ t0 + (int) (sr * (double) nv[2]), (int) nv[1], 0, false });
+                    }
+                const float mw = aud.hasProperty ("mw") ? (float) (double) aud["mw"] : 0.0f;
+                for (int pos = 0; pos < total; pos += 256)
+                {
+                    const int n = juce::jmin (256, total - pos);
+                    buf.setSize (2, n, false, false, true);
+                    buf.clear();
+                    juce::MidiBuffer midi;
+                    if (pos == 0 && mw > 0) midi.addEvent (juce::MidiMessage::controllerEvent (1, 1, juce::roundToInt (mw * 127)), 0);
+                    for (auto& e : ev)
+                        if (e.pos >= pos && e.pos < pos + n)
+                            midi.addEvent (e.on ? juce::MidiMessage::noteOn (1, e.note, (juce::uint8) e.vel) : juce::MidiMessage::noteOff (1, e.note), e.pos - pos);
+                    q.processBlock (buf, midi);
+                    for (int c = 0; c < 2; ++c) o.copyFrom (c, pos, buf, c, 0, n);
+                }
+                writeWav (o, sr, out.getChildFile (juce::String (i) + "_aud.wav"));
+            }
+            std::cout << "." << std::flush;
+        }
+        stats << "]";
+        out.getChildFile ("stats.json").replaceWithText (stats);
+        std::cout << "\n";
+    }
     juce::DeletedAtShutdown::deleteAll();
     return failures == 0 ? 0 : 1;
 }

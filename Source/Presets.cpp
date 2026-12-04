@@ -11,7 +11,7 @@ PresetBank& PresetBank::get()
 juce::StringArray PresetBank::categories()
 {
     return { "Pads", "Atmospheres", "Leads", "Bass", "Keys & Bells", "Plucks", "Arps & Sequences", "Brass & Strings",
-             "Choirs & Voices", "Drones", "Cinematic FX", "Textures" };
+             "Choirs & Voices", "Drones", "Cinematic FX", "Textures", "Recipes" };
 }
 
 juce::StringArray PresetBank::genres() { return { "Rock", "Metal", "Prog", "Cinematic", "Ambient", "Game" }; }

@@ -114,6 +114,6 @@ def cover(c, doc):
     c.line(W / 2 - 1.6 * inch, H - 6.25 * inch, W / 2 + 1.6 * inch, H - 6.25 * inch)
     c.setFillColor(colors.HexColor('#86a09f'))
     c.setFont('RajSemi', 16)
-    c.drawCentredString(W / 2, H - 6.65 * inch, 'User Manual  \u00b7  Version 1.0')
+    c.drawCentredString(W / 2, H - 6.65 * inch, 'User Manual  \u00b7  Version 1.2.1')
     c.setFont('Raj', 12)
     c.drawCentredString(W / 2, 1.0 * inch, 'Modular grid synthesizer for Windows VST3 hosts')
